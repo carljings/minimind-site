@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="860" viewBox="0 0 1280 860" role="img" aria-labelledby="title desc">
+  <title id="title">SFT 的输入、标签遮罩与错位预测</title>
+  <desc id="desc">用户消息和助手角色头可作为输入，但标签设为负一百。助手正文、结束标记和其后的换行保留标签。位置 i 的 Logits 预测位置 i 加一的 Label。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#2d8067"/></marker>
+    <style>
+      text{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#173f35}
+      .title{font-size:36px;font-weight:700}.sub{font-size:19px;fill:#62766e}.tag{font-size:15px;font-weight:700;letter-spacing:2px}.label{font-size:22px;font-weight:650}.body{font-size:18px}.small{font-size:16px;fill:#62766e}.cell{font-size:19px;text-anchor:middle}.mono{font-family:"SFMono-Regular",Consolas,monospace;font-size:17px}.flow{fill:none;stroke:#2d8067;stroke-width:2.5;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="1280" height="860" rx="24" fill="#faf9f6"/>
+  <text x="64" y="57" class="tag">MINIMIND · 02 / SFT LABELS</text>
+  <text x="64" y="109" class="title">题目要读，答案才评分</text>
+  <text x="64" y="145" class="sub">input_ids 提供全部上下文；labels 决定哪些位置参加 Loss。</text>
+  <rect x="64" y="181" width="1152" height="54" rx="12" fill="#e9f1eb"/>
+  <text x="88" y="216" class="body">示例：用户问“中国的首都是哪里？”，Assistant 回答“北京”。角色头部已合并简化。</text>
+
+  <text x="64" y="294" class="label">input_ids</text><text x="64" y="322" class="small">全部可被模型读取</text>
+  <g stroke="#d7e2dc" stroke-width="1.5" fill="#ffffff">
+    <rect x="256" y="270" width="116" height="70" rx="10"/><rect x="388" y="270" width="116" height="70" rx="10"/>
+    <rect x="520" y="270" width="116" height="70" rx="10"/><rect x="652" y="270" width="116" height="70" rx="10"/>
+    <rect x="784" y="270" width="116" height="70" rx="10"/><rect x="916" y="270" width="116" height="70" rx="10"/>
+    <rect x="1048" y="270" width="116" height="70" rx="10"/>
+  </g>
+  <text x="314" y="311" class="cell">用户片段…</text>
+  <text x="446" y="299" class="cell">助手头</text><text x="446" y="324" class="cell">末尾 ↵</text>
+  <text x="578" y="311" class="cell">北</text><text x="710" y="311" class="cell">京</text>
+  <text x="842" y="311" class="cell">EOS</text><text x="974" y="311" class="cell">↵</text><text x="1106" y="311" class="cell">PAD</text>
+  <path class="flow" d="M446 347L570 425"/><path class="flow" d="M578 347L702 425"/>
+  <path class="flow" d="M710 347L834 425"/><path class="flow" d="M842 347L966 425"/>
+  <text x="64" y="385" class="small">评分时右移一格</text>
+  <text x="64" y="456" class="label">labels</text><text x="64" y="484" class="small">−100 的目标不评分</text>
+  <g stroke="#d7e2dc" stroke-width="1.5">
+    <rect x="256" y="436" width="116" height="64" rx="10" fill="#eeefec"/>
+    <rect x="388" y="436" width="116" height="64" rx="10" fill="#eeefec"/>
+    <rect x="520" y="436" width="116" height="64" rx="10" fill="#dfeee3"/>
+    <rect x="652" y="436" width="116" height="64" rx="10" fill="#dfeee3"/>
+    <rect x="784" y="436" width="116" height="64" rx="10" fill="#dfeee3"/>
+    <rect x="916" y="436" width="116" height="64" rx="10" fill="#dfeee3"/>
+    <rect x="1048" y="436" width="116" height="64" rx="10" fill="#eeefec"/>
+  </g>
+  <text x="314" y="475" class="cell">−100</text><text x="446" y="475" class="cell">−100</text>
+  <text x="578" y="475" class="cell">ID(北)</text><text x="710" y="475" class="cell">ID(京)</text>
+  <text x="842" y="475" class="cell">ID(EOS)</text><text x="974" y="475" class="cell">ID(↵)</text><text x="1106" y="475" class="cell">−100</text>
+  <text x="710" y="538" text-anchor="middle" class="mono">logits[i] → labels[i + 1]</text>
+
+  <g>
+    <rect x="64" y="581" width="550" height="157" rx="16" fill="#ffffff" stroke="#d7e2dc"/>
+    <text x="88" y="620" class="label">第一个答案 Token 怎样学会？</text>
+    <text x="88" y="657" class="body">模型读到 Assistant 头部末尾的换行，</text>
+    <text x="88" y="687" class="body">就要预测“北”。下一位置再预测“京”。</text>
+    <text x="88" y="717" class="small">图中每根斜箭头代表一个参与评分的预测。</text>
+    <rect x="636" y="581" width="580" height="157" rx="16" fill="#173f35"/>
+    <text x="660" y="620" class="label" style="fill:#ffffff">User 的 −100 没有删除题目</text>
+    <text x="660" y="657" class="body" style="fill:#edf3ee">Assistant 仍通过 Attention 读取用户上下文。</text>
+    <text x="660" y="687" class="body" style="fill:#edf3ee">回答的 Loss 仍能沿着这些联系影响参数。</text>
+    <text x="660" y="717" class="small" style="fill:#bfd3c8">遮罩的是监督目标，不是注意力可见性。</text>
+  </g>
+  <circle cx="71" cy="783" r="6" fill="#d97955"/>
+  <text x="88" y="790" class="small">EOS 在此指 &lt;|im_end|&gt;。当前实现还监督其后的换行，帮助模型学习消息边界。</text>
+  <text x="64" y="826" class="small">依据 SFTDataset.generate_labels() 与 MiniMindForCausalLM.forward()。示意单元不对应真实 Token 切分。</text>
+</svg>

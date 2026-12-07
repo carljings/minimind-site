@@ -1,0 +1,73 @@
+// 浏览器验收：用实际页面操作检查遮罩、缓存、播放、阅读导航和移动端。
+// npm ci 后可运行；首次使用先 npx playwright install chromium。
+import { chromium } from '@playwright/test';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import assert from 'node:assert/strict';
+import path from 'node:path';
+const url = process.env.SITE_URL || 'http://127.0.0.1:5186/minimind/';
+const artifacts = path.resolve(process.env.QA_DIR || 'artifacts/v3');
+await mkdir(artifacts, {recursive:true});
+const browser = await chromium.launch({headless:true});
+const context = await browser.newContext({viewport:{width:1440,height:1050},deviceScaleFactor:1});
+await context.addInitScript(()=>localStorage.setItem('minimind-theme','dark'));
+const page = await context.newPage();
+page.setDefaultNavigationTimeout(45000);
+const errors=[], failed=[], checks=[];
+async function capture(target, name) {
+  if (process.env.QA_NO_SCREENSHOTS === '1') return;
+  await target.evaluate(()=>{window.scrollTo(0,0);document.activeElement?.blur?.();});
+  await target.screenshot({path:path.join(artifacts,name),fullPage:true,animations:'disabled'});
+}
+page.on('pageerror', e=>errors.push(e.message));
+page.on('response', r=>{if(r.status()>=400 && r.url().startsWith(url.split('#')[0]))failed.push({url:r.url(),status:r.status()});});
+// 外部字体失败不应阻塞功能。发布包后续会提供本地字体。
+await page.goto(url,{waitUntil:'networkidle',timeout:45000});
+assert.equal(await page.locator('html').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(8, 13, 18)');
+await capture(page,'home-desktop.png');
+assert.equal(await page.locator('#menu-button').isVisible(),true);
+assert.equal(await page.locator('.course-card').count(),4); checks.push('首页四条学习路线');
+await page.locator('[data-neural-stage="2"]').click();assert.match(await page.locator('.neural-stage-detail').innerText(),/概率分布/);
+assert.equal(await page.locator('.neural-scene').getAttribute('data-running'),'false');
+await page.getByRole('button',{name:'播放模型动画',exact:true}).click();
+assert.equal(await page.locator('.neural-scene').getAttribute('data-running'),'true');
+await page.getByRole('button',{name:'暂停模型动画',exact:true}).click();
+const frozenProgress=await page.locator('.neural-scene').getAttribute('data-progress');await page.waitForTimeout(160);assert.equal(await page.locator('.neural-scene').getAttribute('data-progress'),frozenProgress);
+await page.getByRole('button',{name:'播放模型动画',exact:true}).click();checks.push('V3模型：阶段切换、暂停及恢复');
+await page.goto(url+'#/lab/labels');
+await page.getByRole('button',{name:'下一步',exact:true}).click({clickCount:1});
+for(let i=0;i<7;i++)await page.getByRole('button',{name:'下一步',exact:true}).click();
+assert.match(await page.locator('.alignment-card').innerText(),/labels\[9\]/);
+assert.match(await page.locator('.score-status').innerText(),/计入/);
+checks.push('SFT：Assistant头最后位置预测首个回答Token');
+await capture(page,'labels-desktop.png');
+await page.goto(url+'#/lab/attention');
+await page.locator('[data-query="1"]').first().click();
+assert.equal(await page.locator('.heat-cell.selected-row.masked').count(),4);
+const weights=await page.locator('.heat-cell.selected-row').evaluateAll(nodes=>nodes.map(n=>parseFloat(n.style.getPropertyValue('--weight'))));
+assert.ok(Math.abs(weights.reduce((a,b)=>a+b,0)-1)<1e-9);checks.push('因果Attention：未来遮罩与归一化');
+await capture(page,'attention-desktop.png');
+await page.goto(url+'#/lab/cache');
+await page.getByRole('button',{name:'下一步',exact:true}).click();
+let stats=await page.locator('.cache-stats strong').allTextContents();assert.deepEqual(stats,['5','1','5']);
+await page.getByRole('button',{name:'关闭缓存',exact:true}).click();
+stats=await page.locator('.cache-stats strong').allTextContents();assert.deepEqual(stats,['5','5','9']);
+await page.locator('[data-field="length"]').fill('32768');
+assert.match(await page.locator('.memory-result').innerText(),/384.0/);
+await page.locator('[data-field="heads"]').selectOption('8');assert.match(await page.locator('.memory-result').innerText(),/768.0/);checks.push('KV缓存：开关计算量与显存公式');
+await capture(page,'cache-desktop.png');
+await page.goto(url+'#/lab/tokens');await page.locator('[data-field="sample"]').selectOption('你好');assert.match(await page.locator('.token-id').innerText(),/1968/);checks.push('真实词表：你好合为1968');
+await page.goto(url+'#/lab/training');await page.getByRole('button',{name:'播放动画',exact:true}).click();
+await page.waitForTimeout(1950);assert.match(await page.locator('.step-counter').innerText(),/02/);await page.getByRole('button',{name:'暂停动画',exact:true}).click();const frozen=await page.locator('.step-counter').innerText();await page.waitForTimeout(1900);assert.equal(await page.locator('.step-counter').innerText(),frozen);checks.push('动画可播放、暂停与单步');
+await page.goto(url+'#/read/n-17-3');await page.locator('.prose').waitFor();assert.ok(await page.locator('.prose img').count()>0);await page.locator('[data-complete]').click();await page.reload();assert.match(await page.locator('[data-complete]').innerText(),/已读/);checks.push('阅读进度本机保存');
+await capture(page,'reader-desktop.png');
+await page.locator('#lesson-search').fill('KV Cache');assert.ok(await page.locator('.nav-lesson').count()>0);await page.locator('#lesson-search').fill('');checks.push('全文搜索导航');
+const data=JSON.parse(await readFile('src/content.json','utf8'));
+for(const lesson of data.lessons){await page.goto(url+'#/read/'+lesson.id,{waitUntil:'domcontentloaded'});await page.waitForFunction(title=>document.querySelector('.reader-heading h1')?.textContent===title,lesson.title);if(lesson.markdown.includes('```mermaid')){await page.waitForFunction(()=>document.querySelector('.diagram-source')||document.querySelector('.mermaid-diagram svg')&&!document.querySelector('.diagram-loading'),{},{timeout:45000});assert.equal(await page.locator('.diagram-source').count(),0,`${lesson.id} 图表解析失败`);assert.ok(await page.locator('.mermaid-diagram svg').count()>0);}assert.ok((await page.locator('.prose').innerText()).trim().length>10);}
+checks.push(`${data.lessons.length}篇笔记全部可读取`);
+const mobile=await context.newPage();await mobile.setViewportSize({width:390,height:844});await mobile.goto(url,{waitUntil:'networkidle'});await capture(mobile,'home-mobile.png');
+assert.ok(await mobile.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'移动版首页溢出');
+await mobile.getByRole('button',{name:'打开章节目录'}).click();assert.ok(await mobile.locator('body').evaluate(el=>el.classList.contains('menu-open')));await mobile.getByRole('link',{name:/交互实验室/}).click();await mobile.waitForFunction(()=>!document.body.classList.contains('menu-open'));checks.push('移动端目录开关与导航');
+for(const id of ['tokens','training','attention','labels','cache']){await mobile.goto(url+'#/lab/'+id);await mobile.locator('.lab-panel').waitFor();assert.ok(await mobile.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),`移动端 ${id} 溢出`);await capture(mobile,`${id}-mobile.png`);}checks.push('五个实验移动端无页面横向溢出');
+await mobile.emulateMedia({reducedMotion:'reduce'});await mobile.goto(url);await mobile.locator('.neural-scene').waitFor();assert.equal(await mobile.getByRole('button',{name:'播放模型动画',exact:true}).getAttribute('aria-pressed'),'true');checks.push('减少动态效果偏好');
+await browser.close();
+const result={url,checks,errors,failed,checkedAt:new Date().toISOString()};await writeFile(path.join(artifacts,'qa.json'),JSON.stringify(result,null,2));console.log(JSON.stringify(result,null,2));assert.equal(errors.length,0,'存在运行时错误');assert.equal(failed.length,0,'存在站内资源错误');

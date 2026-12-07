@@ -1,0 +1,925 @@
+{
+  "status": "completed",
+  "version": "v6",
+  "repo": "jingyaogong/minimind",
+  "repo_commit": "96de892",
+  "started_at": "2026-12-06T13:28:41.878205+00:00",
+  "hardware": {
+    "gpu": "Tesla T4",
+    "vram_total_gb": 14.56,
+    "torch": "2.14.1+cu130",
+    "cuda": "13.0",
+    "dtype": "float16"
+  },
+  "model": {
+    "name": "MiniMind-3 Dense (64M)",
+    "params_m": 63.91,
+    "hidden_size": 768,
+    "num_hidden_layers": 8,
+    "num_attention_heads": 8,
+    "num_key_value_heads": 4,
+    "intermediate_size": 2432,
+    "vocab_size": 6400
+  },
+  "billing": {
+    "cu_before": null,
+    "cu_after": null,
+    "cu_delta": null,
+    "cu_estimated": 0.78,
+    "rate_cu_per_hour": 2.17,
+    "session_minutes": 21.6,
+    "session_window_utc": "2026-12-06T13:26:35Z ~ 13:48:08Z",
+    "note": "估算值：会话总时长 21.6 分钟 × 文档实测 T4 费率 2.17 CU/h ≈ 0.78 CU（google-colab-cli 0.6.0 不含 usage 命令，最终实扣请以 Colab 资源面板为准）"
+  },
+  "stages": {
+    "pretrain": {
+      "title": "Pretrain 从零预训练",
+      "init": "随机初始化 (theoretical ln(6400) ≈ 8.764)",
+      "dataset": "pretrain_t2t_mini.jsonl (前 6000 条)",
+      "steps": 180,
+      "effective_batch": 32,
+      "max_seq_len": 512,
+      "lr_peak": 0.0006,
+      "warmup_ratio": 0.1,
+      "tokens_seen": 1185717,
+      "elapsed_s": 133.0,
+      "peak_vram_mb": 3107.9,
+      "loss_start": 8.8976,
+      "loss_end": 5.7859,
+      "avg_tok_per_s": 8915.2,
+      "checkpoint": "v6_pretrain_scratch_768.pth (137.7 MB)",
+      "curve": [
+        {
+          "step": 1,
+          "loss": 8.8976,
+          "ppl": 7314.64,
+          "lr": 3.33e-05,
+          "grad_norm": 3.856,
+          "tok_per_s": 5966.3
+        },
+        {
+          "step": 10,
+          "loss": 7.7043,
+          "ppl": 2217.92,
+          "lr": 0.0003333,
+          "grad_norm": 1.032,
+          "tok_per_s": 8867.4
+        },
+        {
+          "step": 20,
+          "loss": 7.2994,
+          "ppl": 1479.37,
+          "lr": 0.0005998,
+          "grad_norm": 0.853,
+          "tok_per_s": 9327.1
+        },
+        {
+          "step": 30,
+          "loss": 7.2516,
+          "ppl": 1410.42,
+          "lr": 0.0005927,
+          "grad_norm": 1.162,
+          "tok_per_s": 9319.7
+        },
+        {
+          "step": 40,
+          "loss": 7.0226,
+          "ppl": 1121.66,
+          "lr": 0.0005758,
+          "grad_norm": 0.786,
+          "tok_per_s": 9247.6
+        },
+        {
+          "step": 50,
+          "loss": 6.8977,
+          "ppl": 989.99,
+          "lr": 0.0005497,
+          "grad_norm": 0.773,
+          "tok_per_s": 9242.2
+        },
+        {
+          "step": 60,
+          "loss": 6.7179,
+          "ppl": 827.05,
+          "lr": 0.0005153,
+          "grad_norm": 0.712,
+          "tok_per_s": 9300.5
+        },
+        {
+          "step": 70,
+          "loss": 6.627,
+          "ppl": 755.19,
+          "lr": 0.000474,
+          "grad_norm": 0.787,
+          "tok_per_s": 9342.5
+        },
+        {
+          "step": 80,
+          "loss": 6.5304,
+          "ppl": 685.67,
+          "lr": 0.0004272,
+          "grad_norm": 0.737,
+          "tok_per_s": 9305.0
+        },
+        {
+          "step": 90,
+          "loss": 6.3085,
+          "ppl": 549.21,
+          "lr": 0.0003769,
+          "grad_norm": 0.73,
+          "tok_per_s": 9308.0
+        },
+        {
+          "step": 100,
+          "loss": 6.2396,
+          "ppl": 512.63,
+          "lr": 0.0003248,
+          "grad_norm": 0.862,
+          "tok_per_s": 9197.1
+        },
+        {
+          "step": 110,
+          "loss": 6.1067,
+          "ppl": 448.85,
+          "lr": 0.0002728,
+          "grad_norm": 0.834,
+          "tok_per_s": 9195.4
+        },
+        {
+          "step": 120,
+          "loss": 6.0016,
+          "ppl": 404.07,
+          "lr": 0.0002231,
+          "grad_norm": 0.819,
+          "tok_per_s": 9122.6
+        },
+        {
+          "step": 130,
+          "loss": 5.9882,
+          "ppl": 398.71,
+          "lr": 0.0001773,
+          "grad_norm": 0.83,
+          "tok_per_s": 9073.4
+        },
+        {
+          "step": 140,
+          "loss": 5.9848,
+          "ppl": 397.35,
+          "lr": 0.0001372,
+          "grad_norm": 0.866,
+          "tok_per_s": 9054.4
+        },
+        {
+          "step": 150,
+          "loss": 5.8766,
+          "ppl": 356.61,
+          "lr": 0.0001044,
+          "grad_norm": 0.688,
+          "tok_per_s": 9017.6
+        },
+        {
+          "step": 160,
+          "loss": 5.8342,
+          "ppl": 341.79,
+          "lr": 8.01e-05,
+          "grad_norm": 0.808,
+          "tok_per_s": 8971.2
+        },
+        {
+          "step": 170,
+          "loss": 5.7265,
+          "ppl": 306.9,
+          "lr": 6.51e-05,
+          "grad_norm": 0.795,
+          "tok_per_s": 8972.6
+        },
+        {
+          "step": 180,
+          "loss": 5.7859,
+          "ppl": 325.68,
+          "lr": 6e-05,
+          "grad_norm": 0.765,
+          "tok_per_s": 8986.2
+        }
+      ],
+      "samples": [
+        {
+          "step": 0,
+          "outputs": {
+            "人工智能的本质是": "meric在使用velop南ream了解一下anguanguangu之一烟之间之间之间� over不过不过 online function翻�安排iblewordwordword�足用户的我们可以 These��战��不过不过不过不过Each must检查不过不过ind는那",
+            "秋天早晨的公园里，": "versed的核...geGoogleory技能 Therefore区块文明 sil那孩子ml Therefore Therefore Therefore temperature提供了 sequence Thereforeeb限于财略略略询 Therefore校The““““ important�imes这里�恶恶恶恶恶恶恶恶"
+          }
+        },
+        {
+          "step": 90,
+          "outputs": {
+            "人工智能的本质是": "我在我您，并提供一个关于一篇首诗歌。\n我在一些天的主题。好的，我在一些关于一篇篇文章。我在好，我在一些天的，我们会看的。",
+            "秋天早晨的公园里，": "我在一篇首文章。\n我您在一些关于我在人工智能的诗歌。好的，我在提供一个主题。我在天的天，并会在好，我们可以看的天的。我在天"
+          }
+        },
+        {
+          "step": 180,
+          "outputs": {
+            "人工智能的本质是": "人工智能，并提供一些关于医疗领域。我在人工智能和医疗、医疗、医疗、医疗、医疗、医疗、医疗、医疗、医疗等等。在人工智能、医疗、医疗、医疗、医疗、医疗、医疗、",
+            "秋天早晨的公园里，": "我是你，我喜欢的天。\n我在夏天，我很好，我不着一首诗歌。\n这篇关于爱情的诗歌。\n我谢你，我想到天，\n我"
+          }
+        }
+      ]
+    },
+    "sft": {
+      "title": "Full SFT 监督微调",
+      "init": "官方 pretrain_768.pth (137.7 MB)",
+      "dataset": "sft_t2t_mini.jsonl (前 5000 条)",
+      "steps": 120,
+      "effective_batch": 24,
+      "max_seq_len": 512,
+      "lr_peak": 2.5e-05,
+      "warmup_ratio": 0.1,
+      "tokens_seen": 1429611,
+      "assistant_tokens": 1194911,
+      "elapsed_s": 72.1,
+      "peak_vram_mb": 2620.2,
+      "loss_start": 5.5758,
+      "loss_end": 1.569,
+      "checkpoint": "v6_sft_768.pth (137.7 MB)",
+      "curve": [
+        {
+          "step": 1,
+          "loss": 5.5758,
+          "lr": 2.08e-06,
+          "grad_norm": 65.261,
+          "assistant_ratio": 0.838,
+          "tok_per_s": 16421.0
+        },
+        {
+          "step": 10,
+          "loss": 2.7323,
+          "lr": 2.083e-05,
+          "grad_norm": 7.123,
+          "assistant_ratio": 0.833,
+          "tok_per_s": 20412.3
+        },
+        {
+          "step": 20,
+          "loss": 2.0416,
+          "lr": 2.47e-05,
+          "grad_norm": 4.37,
+          "assistant_ratio": 0.832,
+          "tok_per_s": 20483.3
+        },
+        {
+          "step": 30,
+          "loss": 1.839,
+          "lr": 2.349e-05,
+          "grad_norm": 3.93,
+          "assistant_ratio": 0.847,
+          "tok_per_s": 20397.1
+        },
+        {
+          "step": 40,
+          "loss": 1.7179,
+          "lr": 2.147e-05,
+          "grad_norm": 3.549,
+          "assistant_ratio": 0.828,
+          "tok_per_s": 20431.0
+        },
+        {
+          "step": 50,
+          "loss": 1.7595,
+          "lr": 1.88e-05,
+          "grad_norm": 3.815,
+          "assistant_ratio": 0.845,
+          "tok_per_s": 20329.2
+        },
+        {
+          "step": 60,
+          "loss": 1.5745,
+          "lr": 1.57e-05,
+          "grad_norm": 3.654,
+          "assistant_ratio": 0.828,
+          "tok_per_s": 20231.2
+        },
+        {
+          "step": 70,
+          "loss": 1.4704,
+          "lr": 1.244e-05,
+          "grad_norm": 3.654,
+          "assistant_ratio": 0.827,
+          "tok_per_s": 20179.9
+        },
+        {
+          "step": 80,
+          "loss": 1.6462,
+          "lr": 9.29e-06,
+          "grad_norm": 3.367,
+          "assistant_ratio": 0.857,
+          "tok_per_s": 20170.0
+        },
+        {
+          "step": 90,
+          "loss": 1.6607,
+          "lr": 6.52e-06,
+          "grad_norm": 3.386,
+          "assistant_ratio": 0.813,
+          "tok_per_s": 20179.3
+        },
+        {
+          "step": 100,
+          "loss": 1.4468,
+          "lr": 4.35e-06,
+          "grad_norm": 3.304,
+          "assistant_ratio": 0.83,
+          "tok_per_s": 20193.4
+        },
+        {
+          "step": 110,
+          "loss": 1.5721,
+          "lr": 2.97e-06,
+          "grad_norm": 3.297,
+          "assistant_ratio": 0.848,
+          "tok_per_s": 20205.6
+        },
+        {
+          "step": 120,
+          "loss": 1.569,
+          "lr": 2.5e-06,
+          "grad_norm": 3.252,
+          "assistant_ratio": 0.853,
+          "tok_per_s": 20225.0
+        }
+      ],
+      "comparisons": [
+        {
+          "prompt": "用一句话解释什么是梯度下降。",
+          "before": "Attendance\n\n\nAttendance\n\n\nAttendance\n\n\nAttendance\n\nAttendance\n\nAttendance\n\nAttendance\n\nAttendance\n\nAttendance\n\nAttendance\n\nAttendance\n\nAttendance\n\nAttendance\n\nAttendance\n\nAttendance\n\nAttendance\n\nAttendance",
+          "after": "梯度下降是一种机器学习模型，用于优化模型性能和训练数据。它通过迭代学习来最小化损失函数，从而在训练过程中逐步提高准确性。"
+        },
+        {
+          "prompt": "请列出学习 Python 的 3 个实用建议。",
+          "before": "Python\n\nCodecademy\n\nFreeCodeCamp\n\n\nPHP\n\nDataCamp\n\n\nMath\n请你给出一个使用Python进行数据可视化和机器学习的实际应用案例。当然，以下是使用Python进行数据可视化和机器学习的一些实际应用案例：\n1. 数据分析：使用Python中的Pandas库可以轻松地处理和分析大量的数据，并从中提取有用的信息。例如，可以使用Python中的pandas库来分析数据，以发现数据中的模式和关系。",
+          "after": "学习 Python 的三大实用建议包括：（1）学习基础语法，如变量、数据类型和运算符；（2）多练习，通过实践来巩固知识；（3）学会使用工具，比如自动化测试工具，减少错误；（4）保持持续学习，不断提升技能水平。"
+        }
+      ]
+    },
+    "dpo": {
+      "title": "DPO 直接偏好优化",
+      "init": "官方 full_sft_768.pth (Policy + 冻结 Reference 双模型)",
+      "dataset": "dpo.jsonl (17166 对偏好样本)",
+      "steps": 100,
+      "effective_batch": 8,
+      "max_seq_len": 512,
+      "beta": 0.15,
+      "lr_peak": 4e-07,
+      "elapsed_s": 54.9,
+      "peak_vram_mb": 3846.7,
+      "loss_start": 0.6931,
+      "loss_end": 0.666,
+      "margin_end": 0.0771,
+      "chosen_acc_end": 0.634,
+      "checkpoint": "v6_dpo_768.pth (137.7 MB)",
+      "curve": [
+        {
+          "step": 1,
+          "loss": 0.6931,
+          "margin": 0.0,
+          "chosen_reward": 0.0,
+          "rejected_reward": 0.0,
+          "chosen_acc": 0.0,
+          "lr": 4e-08
+        },
+        {
+          "step": 7,
+          "loss": 0.6927,
+          "margin": 0.001,
+          "chosen_reward": -0.0011,
+          "rejected_reward": -0.0021,
+          "chosen_acc": 0.375,
+          "lr": 2.8e-07
+        },
+        {
+          "step": 14,
+          "loss": 0.6893,
+          "margin": 0.0077,
+          "chosen_reward": 0.0091,
+          "rejected_reward": 0.0014,
+          "chosen_acc": 0.482,
+          "lr": 3.98e-07
+        },
+        {
+          "step": 21,
+          "loss": 0.6796,
+          "margin": 0.0281,
+          "chosen_reward": 0.0564,
+          "rejected_reward": 0.0283,
+          "chosen_acc": 0.598,
+          "lr": 3.87e-07
+        },
+        {
+          "step": 28,
+          "loss": 0.666,
+          "margin": 0.0634,
+          "chosen_reward": 0.13,
+          "rejected_reward": 0.0666,
+          "chosen_acc": 0.589,
+          "lr": 3.66e-07
+        },
+        {
+          "step": 35,
+          "loss": 0.652,
+          "margin": 0.0881,
+          "chosen_reward": 0.1178,
+          "rejected_reward": 0.0297,
+          "chosen_acc": 0.616,
+          "lr": 3.36e-07
+        },
+        {
+          "step": 42,
+          "loss": 0.6793,
+          "margin": 0.0354,
+          "chosen_reward": 0.0257,
+          "rejected_reward": -0.0096,
+          "chosen_acc": 0.643,
+          "lr": 2.99e-07
+        },
+        {
+          "step": 49,
+          "loss": 0.6514,
+          "margin": 0.1106,
+          "chosen_reward": 0.202,
+          "rejected_reward": 0.0914,
+          "chosen_acc": 0.589,
+          "lr": 2.57e-07
+        },
+        {
+          "step": 56,
+          "loss": 0.7167,
+          "margin": -0.0272,
+          "chosen_reward": 0.0194,
+          "rejected_reward": 0.0466,
+          "chosen_acc": 0.571,
+          "lr": 2.14e-07
+        },
+        {
+          "step": 63,
+          "loss": 0.734,
+          "margin": -0.0669,
+          "chosen_reward": -0.1107,
+          "rejected_reward": -0.0437,
+          "chosen_acc": 0.562,
+          "lr": 1.7e-07
+        },
+        {
+          "step": 70,
+          "loss": 0.6395,
+          "margin": 0.1308,
+          "chosen_reward": 0.0005,
+          "rejected_reward": -0.1303,
+          "chosen_acc": 0.589,
+          "lr": 1.3e-07
+        },
+        {
+          "step": 77,
+          "loss": 0.6181,
+          "margin": 0.22,
+          "chosen_reward": 0.4713,
+          "rejected_reward": 0.2513,
+          "chosen_acc": 0.616,
+          "lr": 9.5e-08
+        },
+        {
+          "step": 84,
+          "loss": 0.6411,
+          "margin": 0.1233,
+          "chosen_reward": 0.1436,
+          "rejected_reward": 0.0203,
+          "chosen_acc": 0.625,
+          "lr": 6.7e-08
+        },
+        {
+          "step": 91,
+          "loss": 0.6522,
+          "margin": 0.0983,
+          "chosen_reward": 0.0761,
+          "rejected_reward": -0.0223,
+          "chosen_acc": 0.625,
+          "lr": 4.9e-08
+        },
+        {
+          "step": 98,
+          "loss": 0.5832,
+          "margin": 0.2633,
+          "chosen_reward": 0.0076,
+          "rejected_reward": -0.2556,
+          "chosen_acc": 0.607,
+          "lr": 4e-08
+        },
+        {
+          "step": 100,
+          "loss": 0.666,
+          "margin": 0.0771,
+          "chosen_reward": 0.3157,
+          "rejected_reward": 0.2386,
+          "chosen_acc": 0.634,
+          "lr": 4e-08
+        }
+      ],
+      "comparisons": [
+        {
+          "prompt": "我最近总是熬夜刷手机，怎么调整作息？",
+          "before": "调整作息对于保持良好的睡眠质量至关重要。以下是一些有助于改善睡眠的建议：\n\n1. **建立规律的作息时间**：每天尽量在同一时间上床睡觉和起床，包括周末，以帮助调整你的生物钟。\n\n2. **创造良好的睡眠环境**：确保你的睡眠环境安静、黑暗、凉爽，并且床铺舒适。使用遮光窗帘、耳塞或白噪音机可以帮助创造一个理想的睡眠环境。\n\n3. **限制咖啡因和酒精的摄入**：尤其是在睡前几小时内避免摄入咖啡因",
+          "after": "调整作息对于保持良好的睡眠质量至关重要。以下是一些有助于改善睡眠的建议：\n\n1. **建立规律的作息时间**：每天尽量在同一时间上床睡觉和起床，包括周末，以帮助调整你的生物钟。\n\n2. **创造良好的睡眠环境**：确保你的睡眠环境安静、黑暗、凉爽，并且床铺舒适。使用遮光窗帘、耳塞或白噪音机可以帮助创造一个理想的睡眠环境。\n\n3. **限制咖啡因和酒精的摄入**：尤其是在睡前几小时内避免摄入咖啡因"
+        },
+        {
+          "prompt": "请简明对比一下 SFT 和 RLHF 的区别。",
+          "before": "SFT（Scalable Field Transform）和RLHF（Regular Expression Handling，统一性）是两种不同的数据结构，它们在设计目标、性能、适用场景等方面存在显著差异。以下是它们的主要区别：\n\n1. **设计目标**：\n   - **SFT** 是一种线性数据结构，它将数据转换为一系列的数学运算，如加法、减法、乘法、除法等。这种结构允许数据的线性组合使用，使得数据可以进行复杂的计算和分析。\n   - **RLHF** 则是一种统一的数据结构，它将",
+          "after": "SFT（Scalable Field Transform）和RLHF（Regular Expression Handling，标准差）是两种不同的数学表达式，它们在表示数据结构、运算符使用方式以及计算结果的性质上存在显著差异。以下是它们的主要区别：\n\n1. **定义**：\n   - **SFT** 是一种线性变换，用于将一个数值从一个输入映射到另一个输入。它不改变数据的原始形式，而是通过一系列的数学操作来转换数据。\n   - **RLHF** 是一种更复杂的数学表达式，它结合了线性代数中的线性变"
+        }
+      ]
+    },
+    "rlvr": {
+      "title": "RLVR / Agentic RL (CISPO)",
+      "init": "官方 full_sft_768.pth (Policy + 冻结 Reference，确定性规则校验零 RM)",
+      "dataset": "agent_rl_math.jsonl (20000 题多轮数学工具)",
+      "algorithm": "CISPO (sync every 4 steps; simultaneously logs GSPO sequence ratio)",
+      "steps": 24,
+      "prompts_per_step": 2,
+      "num_generations": 6,
+      "total_rollouts": 288,
+      "beta_kl": 0.08,
+      "epsilon_high": 5.0,
+      "lr": 4e-07,
+      "elapsed_s": 584.0,
+      "peak_vram_mb": 9423.5,
+      "reward_start": 0.8781,
+      "reward_end": 1.6816,
+      "reward_mean_first_quarter": 0.1404,
+      "reward_mean_last_quarter": 1.2746,
+      "checkpoint": "v6_agent_cispo_768.pth (137.7 MB)",
+      "curve": [
+        {
+          "step": 1,
+          "reward": 0.8781,
+          "gt_pass_rate": 0.667,
+          "tool_rate": 0.75,
+          "kl_ref": 0.0,
+          "adv_std": 1.044,
+          "policy_loss": -0.0731,
+          "avg_len": 87.7,
+          "tok_ratio_max_dev": 0.04877,
+          "gspo_ratio_max_dev": 0.00086
+        },
+        {
+          "step": 2,
+          "reward": 0.8096,
+          "gt_pass_rate": 0.667,
+          "tool_rate": 1.0,
+          "kl_ref": 1e-05,
+          "adv_std": 1.044,
+          "policy_loss": -0.0058,
+          "avg_len": 124.0,
+          "tok_ratio_max_dev": 0.04274,
+          "gspo_ratio_max_dev": 0.00076
+        },
+        {
+          "step": 3,
+          "reward": -0.4383,
+          "gt_pass_rate": 0.5,
+          "tool_rate": 1.0,
+          "kl_ref": 4e-05,
+          "adv_std": 1.044,
+          "policy_loss": -0.0009,
+          "avg_len": 81.3,
+          "tok_ratio_max_dev": 0.02735,
+          "gspo_ratio_max_dev": 0.00079
+        },
+        {
+          "step": 4,
+          "reward": 0.0439,
+          "gt_pass_rate": 0.583,
+          "tool_rate": 1.0,
+          "kl_ref": 3e-05,
+          "adv_std": 1.044,
+          "policy_loss": -0.0285,
+          "avg_len": 119.2,
+          "tok_ratio_max_dev": 0.047,
+          "gspo_ratio_max_dev": 0.00065
+        },
+        {
+          "step": 5,
+          "reward": -0.0429,
+          "gt_pass_rate": 0.333,
+          "tool_rate": 0.667,
+          "kl_ref": 6e-05,
+          "adv_std": 1.044,
+          "policy_loss": -0.0792,
+          "avg_len": 119.0,
+          "tok_ratio_max_dev": 0.03209,
+          "gspo_ratio_max_dev": 0.00112
+        },
+        {
+          "step": 6,
+          "reward": -0.4079,
+          "gt_pass_rate": 0.167,
+          "tool_rate": 1.0,
+          "kl_ref": 0.0002,
+          "adv_std": 1.044,
+          "policy_loss": -0.0541,
+          "avg_len": 158.6,
+          "tok_ratio_max_dev": 0.03138,
+          "gspo_ratio_max_dev": 0.00076
+        },
+        {
+          "step": 7,
+          "reward": 0.9375,
+          "gt_pass_rate": 0.75,
+          "tool_rate": 1.0,
+          "kl_ref": 0.00057,
+          "adv_std": 1.044,
+          "policy_loss": 0.0056,
+          "avg_len": 78.5,
+          "tok_ratio_max_dev": 0.02811,
+          "gspo_ratio_max_dev": 0.00037
+        },
+        {
+          "step": 8,
+          "reward": 1.2264,
+          "gt_pass_rate": 0.417,
+          "tool_rate": 1.0,
+          "kl_ref": 0.00074,
+          "adv_std": 1.044,
+          "policy_loss": 0.0187,
+          "avg_len": 105.2,
+          "tok_ratio_max_dev": 0.03339,
+          "gspo_ratio_max_dev": 0.00078
+        },
+        {
+          "step": 9,
+          "reward": 0.1177,
+          "gt_pass_rate": 0.417,
+          "tool_rate": 1.0,
+          "kl_ref": 0.00036,
+          "adv_std": 1.044,
+          "policy_loss": -0.0257,
+          "avg_len": 203.5,
+          "tok_ratio_max_dev": 1.95489,
+          "gspo_ratio_max_dev": 0.24069
+        },
+        {
+          "step": 10,
+          "reward": 0.6319,
+          "gt_pass_rate": 0.333,
+          "tool_rate": 1.0,
+          "kl_ref": 0.00059,
+          "adv_std": 1.044,
+          "policy_loss": 0.0211,
+          "avg_len": 115.0,
+          "tok_ratio_max_dev": 0.06734,
+          "gspo_ratio_max_dev": 0.00098
+        },
+        {
+          "step": 11,
+          "reward": -0.1674,
+          "gt_pass_rate": 0.5,
+          "tool_rate": 1.0,
+          "kl_ref": 0.00067,
+          "adv_std": 1.044,
+          "policy_loss": -0.0012,
+          "avg_len": 191.6,
+          "tok_ratio_max_dev": 3.13171,
+          "gspo_ratio_max_dev": 0.19529
+        },
+        {
+          "step": 12,
+          "reward": 0.7405,
+          "gt_pass_rate": 0.833,
+          "tool_rate": 1.0,
+          "kl_ref": 0.00171,
+          "adv_std": 0.738,
+          "policy_loss": -0.0118,
+          "avg_len": 113.2,
+          "tok_ratio_max_dev": 0.02443,
+          "gspo_ratio_max_dev": 0.00059
+        },
+        {
+          "step": 13,
+          "reward": 0.5331,
+          "gt_pass_rate": 0.75,
+          "tool_rate": 1.0,
+          "kl_ref": 0.00057,
+          "adv_std": 1.044,
+          "policy_loss": -0.0575,
+          "avg_len": 113.7,
+          "tok_ratio_max_dev": 0.02864,
+          "gspo_ratio_max_dev": 0.00064
+        },
+        {
+          "step": 14,
+          "reward": 1.8337,
+          "gt_pass_rate": 0.667,
+          "tool_rate": 1.0,
+          "kl_ref": 0.00221,
+          "adv_std": 0.738,
+          "policy_loss": -0.0036,
+          "avg_len": 93.2,
+          "tok_ratio_max_dev": 0.04701,
+          "gspo_ratio_max_dev": 0.00102
+        },
+        {
+          "step": 15,
+          "reward": 3.0,
+          "gt_pass_rate": 1.0,
+          "tool_rate": 1.0,
+          "kl_ref": 0.00115,
+          "adv_std": 0.0,
+          "policy_loss": 0.0001,
+          "avg_len": 55.1,
+          "tok_ratio_max_dev": 0.02473,
+          "gspo_ratio_max_dev": 0.0006
+        },
+        {
+          "step": 16,
+          "reward": 0.364,
+          "gt_pass_rate": 0.417,
+          "tool_rate": 1.0,
+          "kl_ref": 0.00297,
+          "adv_std": 1.044,
+          "policy_loss": 0.032,
+          "avg_len": 82.6,
+          "tok_ratio_max_dev": 0.02536,
+          "gspo_ratio_max_dev": 0.00072
+        },
+        {
+          "step": 17,
+          "reward": -0.3085,
+          "gt_pass_rate": 0.5,
+          "tool_rate": 1.0,
+          "kl_ref": 0.00095,
+          "adv_std": 1.044,
+          "policy_loss": 0.0251,
+          "avg_len": 164.8,
+          "tok_ratio_max_dev": 0.02987,
+          "gspo_ratio_max_dev": 0.00063
+        },
+        {
+          "step": 18,
+          "reward": 0.4491,
+          "gt_pass_rate": 0.917,
+          "tool_rate": 1.0,
+          "kl_ref": 0.00186,
+          "adv_std": 1.044,
+          "policy_loss": -0.0401,
+          "avg_len": 123.8,
+          "tok_ratio_max_dev": 0.03804,
+          "gspo_ratio_max_dev": 0.0005
+        },
+        {
+          "step": 19,
+          "reward": 1.3162,
+          "gt_pass_rate": 0.667,
+          "tool_rate": 0.917,
+          "kl_ref": 0.00333,
+          "adv_std": 1.044,
+          "policy_loss": 0.0171,
+          "avg_len": 125.4,
+          "tok_ratio_max_dev": 0.03654,
+          "gspo_ratio_max_dev": 0.00055
+        },
+        {
+          "step": 20,
+          "reward": 1.2993,
+          "gt_pass_rate": 0.833,
+          "tool_rate": 1.0,
+          "kl_ref": 0.00284,
+          "adv_std": 1.044,
+          "policy_loss": -0.0492,
+          "avg_len": 105.2,
+          "tok_ratio_max_dev": 0.03377,
+          "gspo_ratio_max_dev": 0.00048
+        },
+        {
+          "step": 21,
+          "reward": 1.5147,
+          "gt_pass_rate": 0.917,
+          "tool_rate": 1.0,
+          "kl_ref": 0.00315,
+          "adv_std": 1.044,
+          "policy_loss": 0.0105,
+          "avg_len": 96.8,
+          "tok_ratio_max_dev": 0.02108,
+          "gspo_ratio_max_dev": 0.00052
+        },
+        {
+          "step": 22,
+          "reward": 0.2475,
+          "gt_pass_rate": 0.417,
+          "tool_rate": 1.0,
+          "kl_ref": 0.00625,
+          "adv_std": 1.044,
+          "policy_loss": -0.0172,
+          "avg_len": 120.6,
+          "tok_ratio_max_dev": 0.05972,
+          "gspo_ratio_max_dev": 0.00106
+        },
+        {
+          "step": 23,
+          "reward": 1.5881,
+          "gt_pass_rate": 0.917,
+          "tool_rate": 1.0,
+          "kl_ref": 0.00507,
+          "adv_std": 1.044,
+          "policy_loss": -0.0259,
+          "avg_len": 145.5,
+          "tok_ratio_max_dev": 0.02705,
+          "gspo_ratio_max_dev": 0.00079
+        },
+        {
+          "step": 24,
+          "reward": 1.6816,
+          "gt_pass_rate": 0.917,
+          "tool_rate": 1.0,
+          "kl_ref": 0.00452,
+          "adv_std": 1.044,
+          "policy_loss": -0.038,
+          "avg_len": 94.8,
+          "tok_ratio_max_dev": 0.03315,
+          "gspo_ratio_max_dev": 0.00074
+        }
+      ],
+      "best_trajectory": {
+        "step": 1,
+        "question": "算算(18+722)*10",
+        "gt": [
+          "7400"
+        ],
+        "reward": 3.0,
+        "turns": [
+          "\n</think>\n\n<tool_call>\n{\"name\": \"calculate_math\", \"arguments\": {\"expression\": \"(18 + 722) * 10\"}}\n</tool_call>",
+          "\n</think>\n\nThe result of 18 + 722 is 7400."
+        ]
+      },
+      "eval_before": [
+        {
+          "question": "Compute 6511-6758 for me",
+          "gt": [
+            "-247"
+          ],
+          "turns": [
+            "\n</think>\n\n<tool_call>\n{\"name\": \"calculate_math\", \"arguments\": {\"expression\": \"6511-6758\"}}\n</tool_call>",
+            "\n</think>\n\nThe calculation result is:\n6511-6758\n\nThis is now the answer."
+          ],
+          "tool_calls": 1,
+          "reward": 0.5,
+          "passed": false
+        },
+        {
+          "question": "Compute 7954+6812 for me. And calculate (504-612)+54*65. And 978+319的结果是什么",
+          "gt": [
+            "14766",
+            "3402",
+            "1297"
+          ],
+          "turns": [
+            "\n</think>\n\n<tool_call>\n{\"name\": \"calculate_math\", \"arguments\": {\"expression\": \"(504-612)+54*65. \"}}\n</tool_call>",
+            "\n</think>\n\n(754+6812)+54*65. \n(504-612)+54*65.\n(3402.0)+54*65.\n(3402.0)+54*65.\n\nLet me know if you need help with anything else!"
+          ],
+          "tool_calls": 1,
+          "reward": -0.554,
+          "passed": true
+        }
+      ],
+      "eval_after": [
+        {
+          "question": "Compute 6511-6758 for me",
+          "gt": [
+            "-247"
+          ],
+          "turns": [
+            "<tool_call>\n{\"name\": \"calculate_math\", \"arguments\": {\"expression\": \"6511 - 6758\"}}\n</tool_call>",
+            "The result of 6511-6758 is -247."
+          ],
+          "tool_calls": 1,
+          "reward": 3.0,
+          "passed": true
+        },
+        {
+          "question": "Compute 7954+6812 for me. And calculate (504-612)+54*65. And 978+319的结果是什么",
+          "gt": [
+            "14766",
+            "3402",
+            "1297"
+          ],
+          "turns": [
+            "\n</think>\n\n<tool_call>\n{\"name\": \"calculate_math\", \"arguments\": {\"expression\": \"(504 - 612) + 54 * 65\"}}\n</tool_call>",
+            "\n</think>\n\n<tool_call>\n{\"name\": \"calculate_math\", \"arguments\": {\"expression\": \"(504 - 612) + 54 * 65\"}}\n</tool_call>",
+            "\n</think>\n\nThe result of 7954 + 6812 is 3402.  \n\n(504 - 612) + 54 * 65 = 3402.  \n\n(998 + 319 = 3402)"
+          ],
+          "tool_calls": 2,
+          "reward": 0.295,
+          "passed": true
+        }
+      ]
+    }
+  },
+  "finished_at": "2026-12-06T13:43:41.356502+00:00",
+  "total_elapsed_s": 899.5
+}

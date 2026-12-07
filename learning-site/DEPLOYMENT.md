@@ -1,0 +1,142 @@
+# 发布记录与更新方式
+
+## 2026-12-06 V6.3 Colab 真实训练实录「GPU 飞行记录仪」升级
+
+- 地址：<https://carljings.top/minimind/#/training>（Lab 11 <https://carljings.top/minimind/#/lab/colab-run> 同步升级；强刷可用 <https://carljings.top/minimind/?v=6.3#/training>）。
+- 当前版本：`/var/www/minimind/releases/20261206-2246-v6.3/`（保留 `20261206-2223-v6.2`、`20261206-2211-v6.1`、`20261206-2152-v6`、`20261206-2026-v5`、`20260909-1404-v4` 可回滚）。
+- 仅改动 `src/training-view.js` 与 `src/v6-redesign.css`，100% 复用 `public/data/training-run.json` 真实 Tesla T4 实测数据（零伪造、原 `学习笔记.md` 零改动、零 `eval`/内联事件）：
+  - **顶部 GPU 飞行甲板**：旋转 `T4` 状态环（回放时加速）、15.0 min (`899.5s`) 按实测耗时比例切分的 4 阶段交互时间轴与同步播放头（直观展示 RLVR 占 64.9%）、动态显存仪表条（`3.04 / 2.56 / 3.76 / 9.20 GiB`）。
+  - **4 阶段 Sparkline 切换卡**：内嵌真实迷你曲线、阶段色系与核心指标变化。
+  - **零闪烁步进控制台 + 实时 Colab 终端日志流**：`▶ 回放`、`✦ 全程连播`（4 阶段自动衔接）、`1×/2×/4×` 倍速、步进滑块、里程碑快跳胶囊与解说条。
+  - **全量实测指标 SVG 图表**：渐变面积填充、虚线幽灵全轨、脉冲当前点、双图同步光标悬停/拖动擦洗、智能避遮挡浮动提示胶囊，并解锁此前未展示的 `PPL (7,315→326)`、`LR 调度`、`吞吐 tok/s`、SFT `Grad Norm 冲击 (65.3→3.3)`、DPO `r_chosen vs r_rejected` 奖励差带与 `滑动胜率`、RLVR `KL_ref` / `生成长度` / `adv_std (Step 15 σ=0)`。
+  - **四阶段专属交互剧场**：Pretrain `Step 0/90/180` 语义高亮与逐字解码回放；SFT `16.4% / 83.6%` 掩码分布条与 17× `Attendance` 崩塌对照；DPO 实时隐式奖励拔河条与中英文 LCS 逐词 diff 高亮；RLVR 同批次 `Token vs GSPO` 比率漂移赛跑条（Step 11 单步 `16.0×` 尖峰）与 **Agent 多轮工具调用剧场**（首次展示 `eval_before` / `eval_after` 真实翻盘 `6511−6758 → −247`）。
+- 98 个文件服务器 `sha256sum -c` 全量核验通过，`index.html` 哈希 `566b2c36973dcef76fd2f084034269e41d63ff8bc393df5d263f46b870aab38b`；`/` 与 `/earthcore/` 发布前后哈希一致，Nginx 未改动。本地 13/13 全量回归 + 深度交互测试 + 公网严格 CSP Playwright 复检均零报错通过，双主题及 390px 移动端截图已人工复核。
+
+## 2026-12-06 V6.2 全球开源模型前沿新鲜度升级（AA v5.0.2）
+
+- 地址：<https://carljings.top/minimind/>（强刷可用 <https://carljings.top/minimind/?v=6.2>）。
+- 当前版本：`/var/www/minimind/releases/20261206-2223-v6.2/`（保留 `20261206-2211-v6.1`、`20261206-2152-v6`、`20261206-2026-v5`、`20260909-1404-v4` 可回滚）。
+- 新增 **`§20.5`（`#/read/n-20-5`）**：基于 2026-12-06 实时访问 `artificialanalysis.ai` 采集的 Intelligence Index `v5.0.2` 榜单，收录 Top 10 截图核验表、#11–20 亮点模型、闭源天花板参照（`Claude Fable 5.2 (Max) 65`、`GPT-6.2 Astra 62`、`Gemini 4 Neon 62`）与 5 条 2026-12 训练/架构共识（超稀疏 MoE 2.9–6.5% 激活、1M 混合/稀疏注意力、N-gram/Engram 内存表、后训练 RL Scaling 与 R3 vs GSPO 路由漂移、协议分层）；全站 `55 → 56 篇`，分组 `05` 更新为 `2026-12 前沿开源全景`（侧栏 `前沿 · 千问4`）。
+- 新增 **`Lab 12 frontier`（`#/lab/frontier`）**：19 款开源模型交互式 SVG 气泡散点图（4 种 X 轴：`激活参数 / 总参数 / 混合单价 / 单任务耗时`、4 组筛选芯片、闭源参照虚线、双遍 SVG 渲染与 `.svg-lbl-halo` 文本光晕避遮挡、详情卡与右侧按钮排序明细表）；全站 `11 → 12 个`实验。
+- 首页实验区改为 **3 张聚焦卡（`09`、`10`、`12`）+ 精确 `3×3` 紧凑网格（9 个实验）**；更新 `§20.1` `Qwen3.8-Flash-Next` 拆解（`~176B = 125B MoE 骨干 + ~51B N-gram 表，~6B 激活`）；为 `§9`、`§10` 增加非侵入式新鲜度跳转提示条（直达 `§20.5` / `Lab 12`）；原 `学习笔记.md` 保持只读未改动。
+- 98 个文件服务器 `sha256sum -c` 全量核验通过，`index.html` 哈希 `271b28af9b77d46fbb86493adf234d2274f2c111d2a323746d5c9cdbb4141302`；Nginx 未改动。本地 Playwright 13/13 项回归（含 390px 19 路由零横向溢出）与标签避让优化后公网严格 CSP Playwright 复检均零报错通过，公网 `Lab 12` 浅色截图视觉复核通过。
+
+## 2026-12-06 V6.1 全站 55 篇章节评审勘误
+
+- 当前版本：`/var/www/minimind/releases/20261206-2211-v6.1/`（保留 `20261206-2152-v6`、`20261206-2026-v5`、`20260909-1404-v4` 可回滚）。
+- 修正 4 处参数/口径不精确：`§19.1` LoRA 默认 `lora_rank=16`、Agentic RL 默认 `G=4`、PPO 精确默认超参（`ε=0.2, γ=1.0, λ=0.95, kl=0.02`）、`§19.5` LoRA 维度改写为无歧义 `in_features → rank → out_features`、`Lab 07` DPO 预设 `1e-8 → 4e-8`、`§20.2` 复用 `§18.2` 实测 `Qwen3.8-27B` 参数（`27.78B` / `64 层` / `5,120` / `248,320` / `48 GatedDeltaNet + 16 完整 Gated Attn`）。
+- 保持原 `学习笔记.md` 只读，为 `§12`、`§15.5`、`§15.6`、`§15.9`、`§15.10` 增加非侵入式 `.sync-diff-note` 上游同步/口径提示条，并区分非千问分组的 `.historical-note` 文案。
+- 98 个文件服务器 `sha256sum -c` 全量核验通过，`index.html` 哈希 `e1eb310f7a07a7427386e45e0c5416c2ffd8f91efb105824a496fa604ccbadb7`；Nginx 未改动。
+
+## 2026-12-06 V6 RLHF 全家桶、Qwen4 训练全景与 Colab 真实四阶段实训
+
+- 地址：<https://carljings.top/minimind/>（强刷可用 <https://carljings.top/minimind/?v=6>）。
+- 当前版本：`/var/www/minimind/releases/20261206-2152-v6/`；上一版 `20261206-2026-v5` 与 `20260909-1404-v4` 完整保留可随时一键回滚。
+- **原稿只读 + 12 篇新增深度章节（43 → 55 篇）**：`学习笔记.md` 与 `trainer/train_tokenizer.py` 153 行中文注释零改动；通过 `extra-chapters/{rlhf,qwen4,colab}.md` 在构建期合入：
+  - `§19.1–§19.6` RLHF 与后训练全家桶（SFT 天花板、4 模型 PPO/GAE/k3 KL/DDP 防死锁、DPO 推导与 `#829`、GRPO vs CISPO 与 `#886`、知识蒸馏/On-Policy/LoRA、Agentic RL 多轮 Observation Mask 与 `#952`）；
+  - `§20.1–§20.4` Qwen3.8 → Qwen4 训练全景（`Qwen4-Max` 2.4T 与开源 `Qwen4-35B-A3B` 3:1 混合注意力、256 专家 top-8、Layer-2 `~20.5B` Engram 表、MTP、4 路 HyperConnection、Qwen 自研序列级 GSPO `arXiv:2507.18071`）；
+  - `§21.1–§21.2` Google Colab GPU 实训指南与四阶段实测复盘。
+- **首屏 4 态 3D WebGL 与全站交互重构**：同一 WebGL 实例实时切换 `Pretrain` / `SFT 掩码` / `RLHF · GRPO`（6 路分叉采样光束 + KL 环） / `Qwen4 3:1`（12 层混合栈 + L2 Engram 环），浅/深换肤零重建；首页升级为 6 节点全链路导航带、3×2 主路径卡、RL/Qwen4 双聚焦卡与自动水合的 Colab 实训横幅。
+- **新增 4 个交互工作台（7 → 11 个实验）**：`08 dpo`（DPO 偏好拉推与 `#829` 开关）、`09 rl-algo`（`G=6` 组内优势 + Token 级 vs GSPO 序列级比率对比）、`10 qwen4`（40 层混合栈、256 专家 Top-8 路由、1M 上下文显存缩放与 `reasoning_effort`）、`11 colab-run` / `#/training`（真实 GPU 曲线动态回放与生成 Diff）。
+- **Google Colab 真实四阶段训练回填**（`Tesla T4 · 14.56 GiB · PyTorch 2.14.1+cu130 · FP16`，真实触发 `#925 resolve_dtype` 回退；纯训练 `899.5s / 15.0 min`，会话窗口 `2026-12-06T13:26:35Z–13:48:08Z / 21.6 min`，按 `2.17 CU/h` **估算 ≈0.78 CU** 待面板核实；已 `colab stop` 确认 0 残留）：
+  - Pretrain（从零，180 步 / 133.0s / 3.04 GiB）：Loss `8.8976 → 5.7859`（`8,915 tok/s`）；
+  - Full SFT（基于 `pretrain_768.pth`，120 步 / 72.1s / 2.56 GiB）：Loss `5.5758 → 1.5690`；
+  - DPO（基于 `full_sft_768.pth` 双模型，100 步 / 54.9s / 3.76 GiB）：Loss `0.6931 → 0.6660`，Margin `+0.0771`，滑动胜率 `63.4%`；
+  - RLVR / Agentic RL（CISPO 零 RM，24 步 / 288 条 rollout / 584.0s / 9.20 GiB）：前 1/4 → 后 1/4 均分 `0.1404 → 1.2746`；同批次 Token 级 `|r_tok−1|_max` 峰值 `3.1317` vs Qwen GSPO 序列级 `|s_i−1|_max` 峰值 `0.2407`（**平滑 `13.0×`**）。
+- **发布校验**：98 个构建文件通过 `COPYFILE_DISABLE=1 tar --no-xattrs` 上传（`root:root`，`755/644`），服务器 `sha256sum -c` 全量核验后以 `mv -Tf` 原子切换，Nginx 未修改。公网 `index.html`（`a7152348483abbcb35b737a0a19e70f30acc5a46eb10ce94fb117b522362c050`）与 `data/training-run.json`（`97ac2b447a52bd2c5b3d55e902aa20ef36bc866d31f3b516d07abbd7ef4f04e5`）与本机一致；`/` 与 `/earthcore/` 发布前后哈希一致。
+
+## 2026-12-06 V5 上游源码同步、源码浏览器与实验扩展
+
+- 地址：<https://carljings.top/minimind/>（强制刷新可用 <https://carljings.top/minimind/?v=5>）。
+- 当前版本：`/var/www/minimind/releases/20261206-2026-v5/`；上一版 `20260909-1404-v4` 完整保留可随时回滚。
+- 同步 `jingyaogong/minimind@96de892`（2026-11-26）20 个核心文件；完整保留本机 `trainer/train_tokenizer.py`（153 行中文逐行注释，阅读器内标注上游 `#860` 差异）、`学习笔记.md` 原文及无广告 `README.md` / `README_en.md`。
+- 新增 `#/source` 站内源码浏览器（收录 21 个非空 `.py` 文件共 6,324 行、9 项 `MiniMindConfig` 真实规格卡、12 条上游演进记录、模块筛选与 `?line=N` 语法高亮定位）。
+- 新增 2 个交互实验（共 7 个）：`06 sampling`（对照 `model_minimind.py:262`，含 `#912` greedy 跳过 temperature/top-k/top-p 与 `repetition_penalty`，标注教学 logit）与 `07 lr`（对照 `trainer_utils.py:57`，含 `#866/#960` 1-based warmup 对齐与双主题 SVG 曲线）；同步丰富 `01 tokens`（实测 `model/tokenizer.json` 词表 ID）与 `02 training`（`#868` 残余梯度更新与可点击源码锚点）。
+- 首页在保留 4 张主路径卡前提下补齐 `05 拓展阅读` 紧凑条与 2 列快捷实验区；精简顶栏至 60px；阅读器新增 `#read-meter` 进度条、TOC 滚动高亮、`.py` 自动转站内源码链接、跨组上下篇翻页与 `/` 搜索快捷键。
+- 95 个构建文件通过 `COPYFILE_DISABLE=1 tar --no-xattrs` 打包上传（`root:root`，目录 `755` / 文件 `644`），服务器 `sha256sum -c` 全量核验通过后以临时软链 + `mv -Tf` 原子切换；Nginx 配置未修改。
+- 公网 `index.html`（`a28d54819dfc44ecebf375ea6d6b817f96a57752881461c1915eb449cac7f734`）与 `source/model/model_minimind.py`（`333fd29bf3b25009542fad58a304b00a214fbadc0a379b669e1130e68d1cae53`）SHA-256 与本机 `dist/` 一致；域名原首页与 `/earthcore/` 发布前后哈希一致。
+- 公网严格 CSP（`script-src 'self'; connect-src 'self'`）下 Playwright 18/18 项回归全部通过：双主题换肤保留 WebGL、21 个源码文件及高亮定位、7 个实验、43 篇笔记、SVG 与 5 张 Mermaid 原位换肤、`/` 快捷键及 390px 移动端 12 路由零横向溢出，零脚本错误、零控制台报错、零失败请求。
+
+## 2026-09-09 V4 明暗皮肤与动效优化
+
+- 地址：<https://carljings.top/minimind/?v=4>。
+- 当前版本：`/var/www/minimind/releases/20260909-1404-v4/`；上一版 `20260908-234921-v3` 完整保留可回滚。
+- 首访默认白色皮肤，顶部浅色 / 深色按钮切换并使用 `minimind-theme` 记住选择。同步适配首页、三维材质、阅读器、代码、五个实验、Mermaid 与三张教学 SVG；原笔记不变。
+- 参考 Magic UI 的 MIT 主题切换组件，改为原生 View Transitions 圆形扩散；集成 `motion@13.2.0` 的 `motion/mini` 提供短入场动画，未引入 React。实际引用的两份许可证随站发布。其他 Skill 的筛选与安全审阅见 `OPEN_SOURCE_RESOURCES.md`。
+- 换肤不重建 WebGL 实例，保留演示阶段、进度、展开与暂停；减少动态效果时直接换肤，不支持 View Transitions / WebGL 时仍可使用普通切换 / Canvas。
+- 本地完整回归、双主题专项与真实画面动效验收均通过。白色主题输入 / 中段 / 输出的变化像素约 11.2% / 12.5%；暂停冻结、拖拽旋转、展开与手机主动播放均通过，见 `artifacts/v4-motion/motion-qa.json`。
+- 六张桌面 / 手机 / 实验截图独立视觉复核通过；非阻断观察：未进入输出阶段时输出卡透明度较低，保留原有阶段提示行为。
+- 公网完整回归通过：43 篇笔记、5 个实验、搜索、进度、移动端导航正常；双主题专项覆盖真实圆形裁剪动画、持久化、WebGL 状态保留、SVG 与 5 张 Mermaid 原位换肤、390px 无横向溢出、低动态与降级模式。正文浅色对比度约 8.39:1。两套测试均零未捕获错误、零站内资源错误，见 `artifacts/v4-live/qa.json` 与 `artifacts/v4-theme-live/theme-qa.json`。
+- 85 个构建文件通过服务器 SHA-256 核验后原子切换；公网首页哈希与本机 `dist/index.html` 一致。Nginx 未修改，域名原首页和 `/earthcore/` 发布前后哈希一致。包与校验清单在 `artifacts/v4/`。
+
+## 2026-09-08 V3 明显动效与沉浸首页
+
+- 地址：<https://carljings.top/minimind/?v=3>。
+- V3 版本：`/var/www/minimind/releases/20260908-234921-v3/`；上一版 `20260908-224444-v2` 完整保留可回滚。
+- 用户认为 V2 动效不够明显，V3 重点改为真实 WebGL 三维框体、504 个节点与 150 条粒子/光轨；首页全宽显示，目录折叠到左上按钮，阅读页布局保留。
+- 首次约 6 秒自动演示输入映射、八层展开、层间穿行与输出；支持重播、暂停、展开/收拢与拖动旋转。读者主动点击可以在低动态偏好下开始演示，默认尊重该偏好。
+- GPU 不可用时，Canvas 降级保留时序与操作；离屏、后台或组件退出会停帧/释放资源。
+- `scripts/motion-qa.mjs` 验证真实 WebGL、多帧画面差异、暂停冻结、展开、拖拽、低动态手机与强制 Canvas 降级。输入/中段/输出比较的变化像素占比约 11.9% / 13.3%，不使用可能为空的 WebGL `toDataURL` 判断动效。
+- 独立复核发现手机输出卡遮挡模型，已移到画面上方并重新验证。
+- 录屏与帧证据在 `artifacts/v3-motion/`，含 `actual-website-demo.mp4` 和 GIF；教学示意不代表加载真实模型进行推理。
+- 79 个构建文件在服务器全部通过 SHA-256 后原子切换；Nginx 配置与域名其他站点不变。
+- 公网完整回归已通过（`artifacts/v3-live/qa.json`）：43 篇笔记、五个实验、阶段/暂停、搜索/进度和手机导航全部正常，零运行错误、零站内资源错误。域名原首页和 `/earthcore/` 的校验值保持一致；内置浏览器已打开 V3 并触发推理演示。
+
+## 2026-09-08 V2 视觉重做
+
+- 地址保持 <https://carljings.top/minimind/>，刷新即可查看。
+- V2 版本：`/var/www/minimind/releases/20260908-224444-v2/`。
+- 可回滚初版：`/var/www/minimind/releases/20260908-190903/`。
+- 79 个构建文件完整 SHA-256 核验后，通过 `current` 软链接原子发布；本次未改 Nginx 配置。
+- 从浅色手册改为深色模型观测站：增加 Canvas 透视八层信号、三阶段切换、暂停/恢复、鼠标微视差；低动态偏好和离屏停帧均生效。
+- 首页学习路线、五个实验工作台、阅读器、Mermaid 和教学 SVG 网页副本统一深色；原笔记及浅色 SVG 文件保留。
+- 新增本地 Noto Sans SC 与 Chakra Petch 字体，随站提供 OFL 许可证。
+- 本地构建和 43 篇 / 5 实验 / 搜索进度 / 390px 手机验收通过，独立视觉评审结论为 ship；本地结果与截图见 `artifacts/v2/`。
+- 公网同一套功能验收全部通过，包含立体主视觉三阶段/暂停、43篇正文与 Mermaid、五个实验、手机目录与阅读进度；运行时错误和站内资源错误均为零，见 `artifacts/v2-live/qa.json`。首次慢网络检查触发超时后，等待目标章节就绪并放宽图表首次加载时限，再次核验通过。
+- 在线首页 SHA-256 与构建一致；原域名首页及 `/earthcore/` 的发布前后校验值相同。
+- 设计规范存于 `DESIGN.md` 与 `.impeccable/design.json`，便于后续小讲保持一致。
+
+## 2026-09-08 首次上线
+
+- 网站：<https://carljings.top/minimind/>
+- 服务器 SSH alias：`ymq`，使用现有凭证，不在项目中保存凭证。
+- 初版版本：`/var/www/minimind/releases/20260908-190903/`。
+- 生效入口：`/var/www/minimind/current` 软链接。
+- Nginx 配置：`/etc/nginx/conf.d/ymq-carljings.top.conf`。
+- 首次发布前配置备份：`/etc/nginx/conf.d-archive/ymq-carljings.top.before-minimind-20260908-190355.conf`。
+- 原域名首页、`/earthcore/` 与其他既有路由未修改。
+
+本站使用 `/minimind/` 基路径与 Hash 路由，例如 `#/lab/cache`、`#/read/n-17-3`。静态资源可长期缓存，HTML、笔记和图像按请求验证缓存。Google Fonts 字体已下载至站内并保留 OFL 许可证，读者不需要访问外部字体服务。
+
+## 验证证据
+
+- `npm run build` 成功；构建时解析完整笔记为 43 篇小讲、5 个分组。
+- 新增 3 张教学 SVG，XML 解析与实际截图检查通过。
+- 75 个发布文件在服务器上全部通过 SHA-256 比对。
+- 公网首页、三张 SVG、两份字体与 Markdown 笔记的内容哈希和本机构建一致。
+- 浏览器实际访问公网：43 篇均能阅读，原有 Mermaid 图可渲染；五个实验、播放/暂停/单步、搜索、阅读进度正常。
+- 390px 移动端：目录可展开和关闭，五个实验无页面级横向溢出；宽表格可在自身区域左右滚动。
+- 键盘“跳到正文”和移动端同页导航可用；更新后使用同样的静态源码构建再次发布。
+- SFT 实验验证 `logits[8] → labels[9]`；因果 Attention 的未来位置为零，可见权重之和为 1。
+- KV 实验：第一个 Decode 步，有缓存累计 5 个前向位置，无缓存累计 9 个；MiniMind 的 32768 Token、4 KV Head、16 bit Cache 约 384 MiB。
+- 公网验收没有未捕获脚本异常或站内资源 HTTP 错误，结果位于本机 `artifacts/qa.json`。
+- 原域名首页及 `/earthcore/` 的 HTML 在发布前后 SHA-256 一致。
+
+## 后续更新
+
+1. 编辑上级 `学习笔记.md` 或 `notes_images/`；不要手工编辑 `src/content.json`。
+2. 在本站目录执行 `npm ci`、`npm run build`。
+3. 如需浏览器验收，先启动 `npm run dev`，另一个终端运行 `npm run qa`。首次安装 Playwright 后运行 `npx playwright install chromium`。
+4. 使用新时间版本目录上传 `dist/`。macOS 打包时使用 `COPYFILE_DISABLE=1 tar --no-xattrs`，避免发布 AppleDouble 元数据。
+5. 核验文件校验和后，为 `current` 创建临时软链接，再用 `mv -Tf` 原子替换。本站静态目录版本切换无需重载 Nginx。
+6. 访问公网首页、阅读页和交互实验。可以通过 `SITE_URL=https://carljings.top/minimind/ npm run qa` 复用验收脚本。
+
+## 回滚
+
+后续版本发生问题时，把 `current` 原子切回上一个已经验证的 release 即可，旧版本先保留。
+
+若需要撤销第一次添加的整个网站路由，应先确认原站 Nginx 配置没有其他后续改动，再恢复上述首次发布前备份；运行 `nginx -t` 成功后平滑 reload。不要直接覆盖他人后来增加的路由。
+
+## 内容与隐私边界
+
+发布包仅包含本学习站、教学图片、字体、公开笔记及笔记引用的 Python 源码；不包含训练 JSONL、大模型权重、SSH 配置或环境凭证。模型调研和机器环境保留历史时间说明。阅读进度保存在本浏览器，不上报服务器。

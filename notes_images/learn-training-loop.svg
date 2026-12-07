@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="820" viewBox="0 0 1280 820" role="img" aria-labelledby="title desc">
+  <title id="title">MiniMind 训练闭环：从文本到参数更新</title>
+  <desc id="desc">上排从原始文本经过 Tokenizer 和模型得到 Logits，下排依次计算 Loss、反向传播和更新参数，再读取下一批数据。反向传播计算梯度，优化器才修改参数。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#2d8067"/></marker>
+    <style>
+      text{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#173f35}
+      .title{font-size:36px;font-weight:700}.sub{font-size:19px;fill:#62766e}.tag{font-size:15px;font-weight:700;letter-spacing:2px}.label{font-size:24px;font-weight:650}.body{font-size:18px}.small{font-size:16px;fill:#62766e}.num{font-size:17px;font-weight:700;fill:#2d8067}.flow{fill:none;stroke:#2d8067;stroke-width:3;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="1280" height="820" rx="24" fill="#faf9f6"/>
+  <text x="64" y="57" class="tag">MINIMIND · 01 / TRAINING</text>
+  <text x="64" y="109" class="title">模型怎样从一次错误中学习？</text>
+  <text x="64" y="145" class="sub">一次循环的主线：做预测 → 计算误差 → 求梯度 → 调整参数</text>
+
+  <g fill="#ffffff" stroke="#d7e2dc" stroke-width="1.5">
+    <rect x="64" y="204" width="264" height="164" rx="16"/>
+    <rect x="360" y="204" width="264" height="164" rx="16"/>
+    <rect x="656" y="204" width="264" height="164" rx="16"/>
+    <rect x="952" y="204" width="264" height="164" rx="16"/>
+    <rect x="952" y="464" width="264" height="164" rx="16"/>
+    <rect x="656" y="464" width="264" height="164" rx="16"/>
+    <rect x="360" y="464" width="264" height="164" rx="16"/>
+    <rect x="64" y="464" width="264" height="164" rx="16"/>
+  </g>
+  <g>
+    <text x="88" y="239" class="num">01</text><text x="88" y="276" class="label">取一批训练文本</text>
+    <text x="88" y="315" class="body">“春天来了，天气变暖。”</text><text x="88" y="344" class="small">原文也提供下一个 Token 答案</text>
+    <text x="384" y="239" class="num">02</text><text x="384" y="276" class="label">准备模型输入</text>
+    <text x="384" y="315" class="body">Tokenizer → input_ids</text><text x="384" y="344" class="small">生成 labels，组装成 Batch</text>
+    <text x="680" y="239" class="num">03</text><text x="680" y="276" class="label">模型前向传播</text>
+    <text x="680" y="315" class="body">Embedding → Transformer</text><text x="680" y="344" class="small">LM Head 为词表中各项打分</text>
+    <text x="976" y="239" class="num">04</text><text x="976" y="276" class="label">得到 Logits</text>
+    <text x="976" y="315" class="body">每个位置一组候选分数</text><text x="976" y="344" class="small">目标：预测下一个 Token</text>
+
+    <text x="976" y="499" class="num">05</text><text x="976" y="536" class="label">计算 Loss</text>
+    <text x="976" y="575" class="body">Logits 与 labels 错开一位</text><text x="976" y="604" class="small">Cross Entropy 衡量预测误差</text>
+    <text x="680" y="499" class="num">06</text><text x="680" y="536" class="label">反向传播</text>
+    <text x="680" y="575" class="body">backward() 求每个参数梯度</text><text x="680" y="604" class="small">按配置累计多个 Batch 的梯度</text>
+    <text x="384" y="499" class="num">07</text><text x="384" y="536" class="label">更新模型参数</text>
+    <text x="384" y="575" class="body">梯度裁剪 → AdamW step</text><text x="384" y="604" class="small">此时权重才真正发生变化</text>
+    <text x="88" y="499" class="num">08</text><text x="88" y="536" class="label">继续下一批</text>
+    <text x="88" y="575" class="body">更新后清空已使用的梯度</text><text x="88" y="604" class="small">反复循环，并定期保存权重</text>
+  </g>
+  <path class="flow" d="M328 286H353"/><path class="flow" d="M624 286H649"/><path class="flow" d="M920 286H945"/>
+  <path class="flow" d="M1084 368V454"/>
+  <text x="934" y="416" text-anchor="end" class="small">正确答案来自原文 / Assistant 示范</text>
+  <path class="flow" d="M952 546H927"/><path class="flow" d="M656 546H631"/><path class="flow" d="M360 546H335"/>
+  <path class="flow" d="M196 464V378"/>
+  <rect x="64" y="681" width="1152" height="87" rx="16" fill="#e9f1eb"/>
+  <circle cx="94" cy="713" r="6" fill="#d97955"/>
+  <text x="116" y="720" class="body">backward() 计算“怎样改”；optimizer.step() 执行“真正改”。</text>
+  <text x="116" y="749" class="small">预训练对有效正文评分；SFT 主要对 Assistant 内容评分。未到累计步数时，只累计梯度并继续取数据。</text>
+  <text x="64" y="797" class="small">依据当前 trainer/train_pretrain.py · model/model_minimind.py；图为流程示意，不代表真实 Token 切分。</text>
+</svg>

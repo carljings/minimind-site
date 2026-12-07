@@ -1,0 +1,7 @@
+node_modules/
+dist/
+public/notes_images/
+public/source/
+public/learning-notes.md
+src/content.json
+artifacts/
