@@ -1,5 +1,25 @@
 # 发布记录与更新方式
 
+## 2026-12-08 V9.0 旗舰版：Distill.pub 正文原位直嵌 + 课程顺理 + 4 台新仪器（`19` Labs / `40` 铜版 Mermaid）
+
+- 地址：<https://carljings.top/minimind/?v=9.0> · <https://carljings.top/minimind/?v=9.0#/labs> · <https://carljings.top/minimind/?v=9.0#/read/c-02-0>。
+- 当前版本：`/var/www/minimind/releases/20261208-1519-v9.0/`（保留 `20261208-1441-v8.2`、`20261208-1415-v8.1`、`20261208-1217-v8.0`、`20261208-1134-v7.1`、`20261208-1121-v7.0`、`20261208-1039-v6.4` 可一键回滚）。
+- **新增 4 台瑞士铜版全景 SVG 交互仪器**（新增 [src/labs-v9.js](src/labs-v9.js)，全站 **`15 → 19` 台**，首页聚焦 `3` + 紧凑 **`4×4 = 16`** 满格零孤行）：
+  - `Lab 16 · FIG. L16`（`#/lab/chat-template`）：Chat Template & Tool Call 控制符拼装器（100% 实测自 `model/tokenizer.json` `#1/#2/#21–#26` 原子 ID + Observation Mask 斜纹 `−100` 屏蔽 + 长词元流自动双行语义折行）。
+  - `Lab 17 · FIG. L17`（`#/lab/lora`）：LoRA 低秩旁路与参数压缩仪（真实 GQA `768/384` 维度、精确可训练参数占比 + 推理期零延迟权重合并切换）。
+  - `Lab 18 · FIG. L18`（`#/lab/paged-attn`）：vLLM PagedAttention 显存分页与 Prefix Caching（`64 tok/block`、`24` 物理块、连续预留碎片率对比）。
+  - `Lab 19 · FIG. L19`（`#/lab/vram-budget`）：训练与推理显存账本堆积仪（4 模型 / 4 卡型 / 量化精度 / AdamW 堆积塔与 OOM 红线）。
+- **逻辑顺序顺理（零断链）**：
+  - `#/labs` 目录按 **5 大真实教学阶段**（`core 5` / `pretrain 3` / `sft 3` / `align 2` / `inference 6`）分组并新增阶段筛选按钮（保留 `L01–L19` 与 `#/lab/<id>` 路由）。
+  - **Part 02** 顺理为 `§2.1→§2.7`（原 `§2.0` 归位 `§2.2`，`id: c-02-0` 等全部不变）；**Part 04** 顺理为 `§4.5 Agentic RLVR`（`c-04-6`）紧接 `GRPO/CISPO`，`§4.6 LoRA 与蒸馏`（`c-04-5`）收官；同步更新全书及 [src/labs-transformer.js](src/labs-transformer.js) 跨章引用，`61/61` 旧 `n-*` 重定向完整保留。
+- **全站目录/侧栏/正文三层实验直达 + Distill.pub 原位直嵌**：
+  - 首页 `3×2` 卡片新增 `.ch-lab-pill`（`32/32`），阅读器左目录新增 `.nav-lab-pill`（`32/32`），阅读器顶栏支持多实验 `labs: [...]` 卡片行（补齐原缺失的 `§3.5`，为 `c-01-3/c-03-2/c-03-4/c-03-5/c-05-4/c-06-3` 补全行内 `#/lab/` 链接）。
+  - 新增 `:::lab <id> | <caption>` Markdown 指令（`DOMPurify` 白名单 + `IntersectionObserver` 懒挂载 + 折叠按钮 + `宽屏独立打开 ↗` + 路由销毁清理），在全书关键叙事节点植入 **19 处**正文直嵌（覆盖 18 台独立仪器，`colab-run` 保持横幅/独立入口）；阅读器宽舞台升级为 `890px`（正文限制 `760px`，内嵌仪器满宽 `830px` 零横向滚动条），移动端 `.inst-seg` / `.katex-display` 内部平滑横滑零页面溢出。
+  - 全书 **40 张 Mermaid 流程图**统一装裱进 `.mermaid-plate.has-reg-marks` 铜版图框（自动编号 `FIG. X.Y.Z`、点阵纸底、双细线框、四角 `+` 准星、45° 底角斜纹）。
+- **产物体积与校验**：
+  - `index-Frer_D7m.js`：`1,668.64 kB`（`525.31 kB gzip`）；`index-BAl7OiI4.css`：`159.78 kB`（`26.87 kB gzip`）；`32` 篇章节 `~216k` 字，原 `学习笔记.md` 零改动。
+  - `102/102` 文件 `sha256sum -c` 通过，`0` 个 `._*` 文件；`index.html` SHA-256 `ee13e57e8d16dd2b3624d895c838d670fea329ec9fa15963f6fdf5de4c1abba5`；`ymq-h5` / `earthcore` / Nginx 配置哈希零变化。
+
 ## 2026-12-08 V8.2 补全 Transformer 基础架构、QKV 手算与多头注意力（`§2.0` + `Lab 13–15`）
 
 - 地址：<https://carljings.top/minimind/?v=8.2#/read/c-02-0> · <https://carljings.top/minimind/?v=8.2#/labs>。

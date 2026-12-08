@@ -9,24 +9,43 @@ import {
 } from './svg-plate.js';
 import { mountDpoLab, mountRlAlgoLab, mountQwen4Lab, mountFrontierLab } from './labs-v6.js';
 import { mountTransformerLab, mountQkvLab, mountMhaGqaLab } from './labs-transformer.js';
+import { mountChatTemplateLab, mountLoraLab, mountPagedAttnLab, mountVramBudgetLab } from './labs-v9.js';
 import { mountTrainingView } from './training-view.js';
 
+export const labStages = [
+  { id: 'core',      roman: 'I',   title: '分词与 Transformer 核心', sub: 'PART 01–02 · 从字节编码到 QKV、多头与 RoPE' },
+  { id: 'pretrain',  roman: 'II',  title: '预训练闭环与显存',        sub: 'PART 02 · 前向反向、学习率退火与显存账本' },
+  { id: 'sft',       roman: 'III', title: '对话微调与高效适配',      sub: 'PART 03–04 · ChatML 协议、−100 掩码与 LoRA' },
+  { id: 'align',     roman: 'IV',  title: '偏好对齐与强化学习',      sub: 'PART 04 · DPO 偏好拉推与 GRPO/CISPO/GSPO' },
+  { id: 'inference', roman: 'V',   title: '推理引擎、实训与前沿',    sub: 'PART 05–06 · 采样、KV 分页、Qwen4 与真实 T4 曲线' },
+];
+
+// 按真实教学先后顺序排列（保留原 no 编号与 id 路由，确保全站跨章引用零断链）
 export const experiments = [
-  { id: 'tokens', no: '01', title: '一个汉字，几个 Token？', short: 'Token 拆解', tag: 'UTF-8 / BPE', description: '把词句拆到字节与特殊标记，再沿铜版连线亲手拼回去。', lesson: 'c-01-2' },
-  { id: 'training', no: '02', title: '一次预测，怎样变成学习', short: '训练闭环', tag: 'FORWARD / BACKWARD', description: '沿前向与反向双轨闭环，观察张量形状、梯度回传与参数更新。', lesson: 'c-02-4' },
-  { id: 'attention', no: '03', title: '当前位置，能看见谁？', short: '因果注意力', tag: 'CAUSAL ATTENTION', description: '联动下三角掩码矩阵与贝塞尔因果弧，实时调节 √d_k 锐度。', lesson: 'c-02-2' },
-  { id: 'labels', no: '04', title: '题目不评分，答案才评分', short: 'SFT 评分区域', tag: 'LABELS / LOSS', description: '沿错位 1 格对角走廊，观察 −100 梯度闸门如何挡住题目反传。', lesson: 'c-03-3' },
-  { id: 'cache', no: '05', title: '每写一个字，都重读全文？', short: 'KV Cache', tag: 'PREFILL / DECODE', description: '对比逐词复用与全量重算，实时追踪 O(n) vs O(n²) 与显存标尺。', lesson: 'c-05-5' },
-  { id: 'sampling', no: '06', title: '温度与核采样，怎样选下一个字？', short: '采样解码', tag: 'TEMP / TOP-K / TOP-P', description: '五段式过滤漏斗：惩罚重排、Top-K 闸门、Top-P 核柱与随机抽样。', lesson: 'c-02-3' },
-  { id: 'lr', no: '07', title: 'Warmup 与余弦退火，学习率怎么走？', short: '学习率调度', tag: 'WARMUP / COSINE', description: '对照上游 get_lr()，联动余弦退火曲线与实时 cos(θ) 相位圆。', lesson: 'c-02-5' },
-  { id: 'dpo', no: '08', title: 'DPO 怎样拉高好回答、压低坏回答？', short: 'DPO 偏好拉推', tag: 'RLHF / BRADLEY-TERRY', description: '偏好拔河拓扑联动损失/梯度双曲线，演示双降退化与 #829 掩码。', lesson: 'c-04-3' },
-  { id: 'rl-algo', no: '09', title: 'PPO · GRPO · CISPO · GSPO 算法对照', short: 'RL 算法稳定性', tag: 'GRPO / CISPO / GSPO', description: 'G=6 实时优势桑基联动比率示波器，对比 Token 裁剪与序列几何平均。', lesson: 'c-04-4' },
-  { id: 'qwen4', no: '10', title: 'Qwen4-35B-A3B 混合架构与 256 专家路由', short: 'Qwen4 混合架构', tag: '3:1 HYBRID / 256E MOE', description: '可点击 40 层 3:1 全脊柱、256→8 扇形路由与 1M 显存缩放双曲线。', lesson: 'c-06-4' },
-  { id: 'colab-run', no: '11', title: 'Colab 四阶段真实训练曲线回放', short: 'Colab 实训回放', tag: 'REAL GPU TELEMETRY', description: '回放 Pretrain → SFT → DPO → RLVR 真实 GPU 指标、比率偏差与生成对比。', lesson: 'c-06-2' },
-  { id: 'frontier', no: '12', title: '2026-12 全球开源模型前沿图谱', short: '开源前沿图谱', tag: 'AA INDEX v5.0.2', description: '全景散点 + Pareto 效率前沿 + 右侧标本卡，对比 19 个前沿开源模型。', lesson: 'c-06-5' },
-  { id: 'transformer', no: '13', isNew: true, title: 'Transformer 架构全景与 RoPE 旋转', short: 'Block 与 RoPE', tag: 'DECODER / PRE-NORM / ROPE', description: '解剖单层 Block、对比 Pre/Post-Norm 与三大家族，拖动 m/n 验证 RoPE 相对旋转。', lesson: 'c-02-0' },
-  { id: 'qkv', no: '14', isNew: true, title: 'Q / K / V 矩阵投影与缩放点积手算', short: 'QKV 点积手算', tag: 'QKV / SOFTMAX / √d_k', description: '4 维精确小数逐步演算 Q·Kᵀ → ÷√d_k → Softmax → ×V，对比不缩放饱和与 x·xᵀ。', lesson: 'c-02-0' },
-  { id: 'mha-gqa', no: '15', isNew: true, title: '多头注意力：MHA · GQA · MQA', short: '多头与 GQA', tag: 'MHA / GQA / MQA / W_O', description: '切换 8Q:8KV / 8Q:4KV / 8Q:1KV，看 768d 切片、repeat_kv、8 头弧线与 W_o 融合。', lesson: 'c-02-0' },
+  // Stage I · 分词与 Transformer 核心 (5)
+  { id: 'tokens',        stage: 'core',      no: '01', title: '一个汉字，几个 Token？', short: 'Token 拆解', tag: 'UTF-8 / BPE', description: '把词句拆到字节与特殊标记，再沿铜版连线亲手拼回去。', lesson: 'c-01-2' },
+  { id: 'transformer',   stage: 'core',      no: '13', title: 'Transformer 架构全景与 RoPE 旋转', short: 'Block 与 RoPE', tag: 'DECODER / PRE-NORM / ROPE', description: '解剖单层 Block、对比 Pre/Post-Norm 与三大家族，拖动 m/n 验证 RoPE 相对旋转。', lesson: 'c-02-0' },
+  { id: 'qkv',           stage: 'core',      no: '14', title: 'Q / K / V 矩阵投影与缩放点积手算', short: 'QKV 点积手算', tag: 'QKV / SOFTMAX / √d_k', description: '4 维精确小数逐步演算 Q·Kᵀ → ÷√d_k → Softmax → ×V，对比不缩放饱和与 x·xᵀ。', lesson: 'c-02-0' },
+  { id: 'mha-gqa',       stage: 'core',      no: '15', title: '多头注意力：MHA · GQA · MQA', short: '多头与 GQA', tag: 'MHA / GQA / MQA / W_O', description: '切换 8Q:8KV / 8Q:4KV / 8Q:1KV，看 768d 切片、repeat_kv、8 头弧线与 W_o 融合。', lesson: 'c-02-0' },
+  { id: 'attention',     stage: 'core',      no: '03', title: '当前位置，能看见谁？', short: '因果注意力', tag: 'CAUSAL ATTENTION', description: '联动下三角掩码矩阵与贝塞尔因果弧，实时调节 √d_k 锐度。', lesson: 'c-02-2' },
+  // Stage II · 预训练闭环与显存 (3)
+  { id: 'training',      stage: 'pretrain',  no: '02', title: '一次预测，怎样变成学习', short: '训练闭环', tag: 'FORWARD / BACKWARD', description: '沿前向与反向双轨闭环，观察张量形状、梯度回传与参数更新。', lesson: 'c-02-4' },
+  { id: 'lr',            stage: 'pretrain',  no: '07', title: 'Warmup 与余弦退火，学习率怎么走？', short: '学习率调度', tag: 'WARMUP / COSINE', description: '对照上游 get_lr()，联动余弦退火曲线与实时 cos(θ) 相位圆。', lesson: 'c-02-5' },
+  { id: 'vram-budget',   stage: 'pretrain',  no: '19', isNew: true, title: '训练与推理显存账本堆积仪', short: '显存账本', tag: 'VRAM / ADAMW / OOM', description: '对比 MiniMind 至 Qwen4 在不同精度与 GPU 下的显存堆积塔与 OOM 红线。', lesson: 'c-02-6' },
+  // Stage III · 对话微调与高效适配 (3)
+  { id: 'chat-template', stage: 'sft',       no: '16', isNew: true, title: 'Chat Template & Tool Call 拼装器', short: '对话模板', tag: 'CHATML / #1–#26 / OBS', description: '实时看 JSON 对话编译成真实控制符流，并标注 tool_response 的 −100 掩码。', lesson: 'c-03-2' },
+  { id: 'labels',        stage: 'sft',       no: '04', title: '题目不评分，答案才评分', short: 'SFT 评分区域', tag: 'LABELS / LOSS', description: '沿错位 1 格对角走廊，观察 −100 梯度闸门如何挡住题目反传。', lesson: 'c-03-3' },
+  { id: 'lora',          stage: 'sft',       no: '17', isNew: true, title: 'LoRA 低秩旁路与参数压缩仪', short: 'LoRA 低秩', tag: 'LOW-RANK / MERGE', description: '拖动秩 r 与 α 看冻结主干与 A/B 瓶颈动态缩放，一键切换推理期零延迟合并。', lesson: 'c-04-5' },
+  // Stage IV · 偏好对齐与强化学习 (2)
+  { id: 'dpo',           stage: 'align',     no: '08', title: 'DPO 怎样拉高好回答、压低坏回答？', short: 'DPO 偏好拉推', tag: 'RLHF / BRADLEY-TERRY', description: '偏好拔河拓扑联动损失/梯度双曲线，演示双降退化与 #829 掩码。', lesson: 'c-04-3' },
+  { id: 'rl-algo',       stage: 'align',     no: '09', title: 'PPO · GRPO · CISPO · GSPO 算法对照', short: 'RL 算法稳定性', tag: 'GRPO / CISPO / GSPO', description: 'G=6 实时优势桑基联动比率示波器，对比 Token 裁剪与序列几何平均。', lesson: 'c-04-4' },
+  // Stage V · 推理引擎、实训与前沿 (6)
+  { id: 'sampling',      stage: 'inference', no: '06', title: '温度与核采样，怎样选下一个字？', short: '采样解码', tag: 'TEMP / TOP-K / TOP-P', description: '五段式过滤漏斗：惩罚重排、Top-K 闸门、Top-P 核柱与随机抽样。', lesson: 'c-02-3' },
+  { id: 'cache',         stage: 'inference', no: '05', title: '每写一个字，都重读全文？', short: 'KV Cache', tag: 'PREFILL / DECODE', description: '对比逐词复用与全量重算，实时追踪 O(n) vs O(n²) 与显存标尺。', lesson: 'c-05-5' },
+  { id: 'paged-attn',    stage: 'inference', no: '18', isNew: true, title: 'vLLM PagedAttention 显存分页', short: 'KV 分页', tag: '64-TOK BLOCK / PREFIX', description: '对比传统连续预留碎片浪费 vs vLLM 块表映射与 Prefix Caching 前缀共享。', lesson: 'c-05-5' },
+  { id: 'qwen4',         stage: 'inference', no: '10', title: 'Qwen4-35B-A3B 混合架构与 256 专家路由', short: 'Qwen4 混合架构', tag: '3:1 HYBRID / 256E MOE', description: '可点击 40 层 3:1 全脊柱、256→8 扇形路由与 1M 显存缩放双曲线。', lesson: 'c-06-4' },
+  { id: 'colab-run',     stage: 'inference', no: '11', title: 'Colab 四阶段真实训练曲线回放', short: 'Colab 实训回放', tag: 'REAL GPU TELEMETRY', description: '回放 Pretrain → SFT → DPO → RLVR 真实 GPU 指标、比率偏差与生成对比。', lesson: 'c-06-2' },
+  { id: 'frontier',      stage: 'inference', no: '12', title: '2026-12 全球开源模型前沿图谱', short: '开源前沿图谱', tag: 'AA INDEX v5.0.2', description: '全景散点 + Pareto 效率前沿 + 右侧标本卡，对比 19 个前沿开源模型。', lesson: 'c-06-5' },
 ];
 
 // =========================================================================
@@ -2018,6 +2037,10 @@ export function mountLab(root, id) {
   if (id === 'transformer') return mountTransformerLab(root);
   if (id === 'qkv') return mountQkvLab(root);
   if (id === 'mha-gqa') return mountMhaGqaLab(root);
+  if (id === 'chat-template') return mountChatTemplateLab(root);
+  if (id === 'lora') return mountLoraLab(root);
+  if (id === 'paged-attn') return mountPagedAttnLab(root);
+  if (id === 'vram-budget') return mountVramBudgetLab(root);
   if (id === 'colab-run') {
     let alive = true, stopInner = () => {};
     root.innerHTML = '<div id="training-stage-root"><p class="v6-loading">正在读取训练报告…</p></div>';

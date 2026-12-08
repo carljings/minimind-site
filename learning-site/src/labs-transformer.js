@@ -334,7 +334,7 @@ export function mountTransformerLab(container) {
       <div class="lp-detail-copy">
         <span class="lp-detail-tag">CROSS-REFERENCE</span>
         <h3>对应精读章节</h3>
-        <p>完整演进背景与三大家族对比见 <a href="#/read/c-02-0" style="color:var(--accent);font-weight:600">§2.0 Transformer 核心原理</a>；MiniMind 逐行 PyTorch 实现见 <a href="#/read/c-02-2" style="color:var(--accent);font-weight:600">§2.2 解剖 Transformer Block</a>。</p>
+        <p>完整演进背景与三大家族对比见 <a href="#/read/c-02-0" style="color:var(--accent);font-weight:600">§2.2 Transformer 核心原理</a>；MiniMind 逐行 PyTorch 实现见 <a href="#/read/c-02-2" style="color:var(--accent);font-weight:600">§2.3 解剖 Transformer Block</a>。</p>
       </div>`;
   }
 
@@ -561,8 +561,8 @@ export function mountQkvLab(container) {
     </div>
     <p class="lp-inline-note" data-caption aria-live="polite"></p>
     <div class="inst-foot">
-      <span class="inst-honesty">教学 4 维精确小数（与 <code>§2.0</code> 手算表完全一致，可直接用计算器复算）。真实 MiniMind 每头 <code>d_k = 96</code>，<code>√96 ≈ 9.798</code>。</span>
-      <span class="inst-foot-links"><a href="#/read/c-02-0">§2.0 完整手算推导 →</a></span>
+      <span class="inst-honesty">教学 4 维精确小数（与 <code>§2.2</code> 手算表完全一致，可直接用计算器复算）。真实 MiniMind 每头 <code>d_k = 96</code>，<code>√96 ≈ 9.798</code>。</span>
+      <span class="inst-foot-links"><a href="#/read/c-02-0">§2.2 完整手算推导 →</a></span>
     </div>
   </div>`;
 

@@ -150,6 +150,7 @@ function parseFrontmatter(text, fileLabel) {
 
 function stripMarkdownForSearch(md) {
   return md
+    .replace(/^:::lab\s+[^\n]*$/gim, ' ')
     .replace(/```mermaid[\s\S]*?```/g, ' ')
     .replace(/```[\s\S]*?```/g, ' ')
     .replace(/!\[([^\]]*)\]\([^)]*\)/g, ' $1 ')
@@ -171,6 +172,7 @@ for (const group of groups) {
   if (files.length === 0) {
     throw new Error(`篇章目录为空: ${group.dir}`);
   }
+  const groupLessons = [];
   for (const file of files) {
     const relLabel = `chapters/${group.dir}/${file}`;
     const rawText = await readFile(path.join(dirPath, file), 'utf8');
@@ -200,7 +202,12 @@ for (const group of groups) {
       ? Number(meta.readMin)
       : Math.max(4, Math.ceil(plain.length / 540));
 
-    lessons.push({
+    const labsList = Array.isArray(meta.labs)
+      ? meta.labs.filter(Boolean)
+      : meta.lab
+        ? [String(meta.lab)]
+        : [];
+    groupLessons.push({
       id: meta.id,
       number: String(meta.num),
       group: group.id,
@@ -209,7 +216,8 @@ for (const group of groups) {
       subtitle: meta.subtitle || '',
       summary: meta.summary,
       level: meta.level || '核心',
-      lab: meta.lab || '',
+      lab: labsList[0] || '',
+      labs: labsList,
       sources: Array.isArray(meta.sources) ? meta.sources : [],
       takeaways: Array.isArray(meta.takeaways) ? meta.takeaways : [],
       legacyIds,
@@ -219,6 +227,16 @@ for (const group of groups) {
       searchText: `${meta.num} ${meta.title} ${meta.subtitle || ''} ${meta.summary} ${(Array.isArray(meta.takeaways) ? meta.takeaways.join(' ') : '')} ${plain}`.slice(0, 6000),
     });
   }
+  const numKey = s => String(s).split('.').map(n => Number.parseInt(n, 10) || 0);
+  groupLessons.sort((a, b) => {
+    const ka = numKey(a.number), kb = numKey(b.number);
+    for (let i = 0; i < Math.max(ka.length, kb.length); i += 1) {
+      const diff = (ka[i] ?? 0) - (kb[i] ?? 0);
+      if (diff !== 0) return diff;
+    }
+    return a.id.localeCompare(b.id);
+  });
+  lessons.push(...groupLessons);
 }
 
 const missingLegacy = EXPECTED_LEGACY_IDS.filter(id => !legacyRedirects[id]);

@@ -1,6 +1,6 @@
 ---
-name: MiniMind 学习手册 V8.2
-description: 瑞士科学铜版仪器（Swiss Copperplate Scientific Instrument）风格，暖象牙/暖炭黑双主题，首页四态全景 SVG、15 台全铜版交互实验仪器与 32 篇精编双轨教程（含 Transformer 基础原理、QKV 手算与多头 MHA/GQA/MQA）。
+name: MiniMind 学习手册 V9.0
+description: Distill.pub 旗舰版 × 瑞士科学铜版仪器风格，暖象牙/暖炭黑双主题，首页四态全景 SVG、5 阶段 19 台全铜版交互仪器（含 19 处正文 :::lab 原位直嵌）、40 张铜版 Mermaid 图框与 32 篇顺理编号双轨教程。
 colors:
   light:
     bg: "#faf8f4"
@@ -33,21 +33,25 @@ typography:
   prose: "16px / 1.88"
 ---
 
-# Design System: MiniMind 学习手册 V8.0
+# Design System: MiniMind 学习手册 V9.0
 
 ## Overview
 
-**Creative North Star: "瑞士科学铜版仪器（Distill × Stripe Press × Ciechanowski × Anthropic Research）"**
+**Creative North Star: "瑞士科学铜版仪器 × Distill.pub 正文直嵌（Distill × Stripe Press × Ciechanowski × Anthropic Research）"**
 
-V8.0 在 V7.0 暖象牙/暖炭黑双主题与 5 模块 CSS 架构基础上，经 Antigravity 与 `claude-opus-5-5` 两轮评审定稿：拆掉首页「左文右卡」玻璃盒，升级为**杂志封面报头（含 `Token` 真实 BPE 活字下标）+ 全宽无框 `1200×410` 四态铜版全景 SVG 仪器（`FIG. 01A–D`）**，并以「印刷准星 `+` / 45° 铜版斜纹 / `FIG. NN` 图号 / 双细线标本卡 / 阅读页左缘注墨流线」作为贯穿全站的统一图形母题（Motif）。
+V9.0 在 V8.0–V8.2 瑞士科学铜版仪器（杂志封面报头含 `Token` 真实 BPE 活字下标 + 全宽 `1200×410` 四态全景 SVG + 15 台铜版仪器）基础上，完成 Distill.pub 旗舰图文动效混排升级：
+- 新增 4 台铜版全景仪器（`src/labs-v9.js`：`Lab 16` Chat Template / Tool Call、`Lab 17` LoRA 低秩旁路、`Lab 18` vLLM PagedAttention、`Lab 19` 训练/推理显存账本），全站共 **19 台**，按 **5 大真实教学阶段**分组筛选（保留 `L01–L19` 与 `#/lab/<id>` 零断链）。
+- 顺理 **Part 02**（`§2.1→§2.7`，原 `§2.0` 归位 `§2.2`）与 **Part 04**（`§4.5 Agentic RLVR` / `§4.6 LoRA 与蒸馏`），所有 chapter `id` 保持不变、零断链。
+- 支持 `:::lab <id> | <caption>` 正文原位直嵌（`IntersectionObserver` 懒挂载 + 折叠开关 + `宽屏独立打开 ↗` + 路由销毁清理），全书共 **19 处**正文直嵌（覆盖 18 台独立仪器），并将全部 **40 张 Mermaid 图**统一装裱进带 `FIG. X.Y.Z` 图号、点阵纸底与四角 `+` 准星的 `.mermaid-plate` 铜版图框。
+- 首页 `3×2` 课程卡（`.ch-lab-pill`）、阅读器左目录（`.nav-lab-pill`）与阅读器多实验顶栏（`.inline-labs-row.is-multi`）覆盖全部 `32/32` 章节。
 
 ## CSS Architecture (`src/styles/`)
 
 1. `tokens.css` — 暖象牙 / 暖炭黑双主题色板、字族、圆角、阴影、代码高亮变量，以及兼容保留交互模块（`labs.js` / `labs-v6.js` / `training-view.js` / `source-view.js`）的语义别名。
 2. `base.css` — 重置样式、4 组 100% 本地 OFL `@font-face`（零外链 CDN）、共享按钮、焦点环、`theme-switch` 滑块、View Transitions 圆形扩散换肤、Highlight.js 双主题语法色、`prefers-reduced-motion` 与打印样式。
-3. `layout.css` — 60px 粘性顶栏（Masthead）、杂志风分栏 Hero（左排文 + 右 `PLATE 01` 交互式数据流标本框）、6 步全链路导航带、对称 **`3×2` 六大篇课程网格**、`3` 张聚焦实验卡 + 等高 **`3×3`** 紧凑实验网格、Colab 实训横幅、归档底栏、`⌘K` 全文搜索弹窗与图片灯箱。
-4. `reader.css` — 顶部 2px `#read-meter` 进度条、Distill 三栏阅读器（`256px` 左可折叠目录 + `720px` 居中正文 + `196px` 右侧粘性 TOC 滚动追踪）、`KEY TAKEAWAYS` 卡片、内联实验条、5 类语义 Callout（`[!INTUITION]` / `[!NOTE]` / `[!TIP]` / `[!WARNING]` / `[!CHECK]`）、Booktabs 三线表、带语言头与复制按钮的代码块、白底圆角插图画框与双主题 Mermaid 容器。
-5. `interactive.css` — 12 个交互实验室、首页 4 态 2D 交互式真实数据流图解（`neural-scene.js` `.df-widget`，V7.1 起替代 Three.js 3D 线框，主包瘦身 −26%）、Colab Tesla T4 飞行记录仪（`training-view.js`）与 22 文件 Python 源码浏览器（`source-view.js`）的 V7 换肤与响应式断点（`390×844` 零横向溢出）。
+3. `layout.css` — 60px 粘性顶栏（Masthead）、杂志封面报头 + 全宽铜版 Hero 仪器、6 步全链路导航带、对称 **`3×2` 六大篇标本卡（含 `.ch-lab-pill` `Lxx` 直达徽章）**、`3` 张聚焦实验卡 + 等高 **`4×4`** 紧凑实验网格（共 19 台零孤行）、Colab 实训横幅、归档底栏、`⌘K` 全文搜索弹窗与图片灯箱。
+4. `reader.css` — 顶部 2px `#read-meter` 进度条、Distill 宽舞台三栏阅读器（`max-width: 1420px`：`248px` 左可折叠目录含 `.nav-lab-pill` + `890px` 宽舞台中栏，正文段宽限制 `760px` 舒适阅读而图表/内嵌仪器满宽 `~830px` 无横向滚动条 + `182px` 右侧粘性 TOC）、`KEY TAKEAWAYS` 卡片、单/多实验顶栏（`.inline-labs-row`）、`:::lab` 原位铜版图框（`.inline-lab-figure`）、Mermaid 铜版图框（`.mermaid-plate`）、5 类语义 Callout、Booktabs 三线表、带语言头与复制按钮的代码块、白底圆角插图画框。
+5. `interactive.css` — 5 阶段分组筛选实验室目录（`.lab-stage-filters` / `.lab-stage-block`）、19 台铜版全景交互仪器（`labs.js` / `labs-v6.js` / `labs-transformer.js` / `labs-v9.js`）、首页 4 态全景仪器（`neural-scene.js`）、Colab Tesla T4 飞行记录仪（`training-view.js`）与 22 文件 Python 源码浏览器（`source-view.js`）的响应式样式（`390×844` 零横向溢出，`.inst-seg` 与 `.katex-display` 内部平滑横滑）。
 
 ## Typography & Local Fonts
 
@@ -56,7 +60,7 @@ V8.0 在 V7.0 暖象牙/暖炭黑双主题与 5 模块 CSS 架构基础上，经
 
 ## Content & Compatibility Contract
 
-- `learning-site/chapters/01-foundations/` … `06-frontier/` 共 **6 大篇 31 篇**精编章节（`~206k` 字、`37` 张 Mermaid 图、`8` 张高清配图含 3 张双主题 SVG），每篇带 YAML-lite frontmatter 并由 `scripts/content.mjs` 校验编译。
+- `learning-site/chapters/01-foundations/` … `06-frontier/` 共 **6 大篇 32 篇**精编章节（`~216k` 字、`40` 张铜版装裱 Mermaid 图、`19` 处 `:::lab` 正文直嵌交互仪器、`8` 张高清配图含 3 张双主题 SVG），每篇带 YAML-lite frontmatter（`labs:` 数组向下兼容 `lab:`）并由 `scripts/content.mjs` 按数值 `num` 排序校验编译。
 - 仓库根目录 `学习笔记.md` 始终**只读零改动**，构建期脱敏复制到 `public/learning-notes.md` 供下载归档。
 - 全部 **61 条**历史 `#/read/n-*` 链接在 `content.json#legacyRedirects` 中零遗漏映射，访问时通过 `history.replaceState` 自动跳转并迁移 `localStorage` 已读进度。
 - 严格兼容 Nginx CSP：零外部 CDN、零 `eval()`、零内联 `onclick` 事件；Markdown 经 DOMPurify 清洗。

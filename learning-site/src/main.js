@@ -4,7 +4,7 @@ import { marked } from 'marked';
 import DOMPurify from 'dompurify';
 import hljs from 'highlight.js/lib/common';
 import content from './content.json';
-import { experiments, mountLab } from './labs.js';
+import { experiments, labStages, mountLab } from './labs.js';
 import { neuralSceneMarkup, mountNeuralScene } from './neural-scene.js';
 import { mountPageMotion } from './page-motion.js';
 import { themeControlsMarkup, mountThemeControls, currentTheme } from './theme.js';
@@ -120,7 +120,7 @@ root.innerHTML = `<div class="app-shell">
           <img src="${base}favicon.svg" alt="" width="28" height="28" />
           <span class="brand-title">MiniMind</span>
           <span class="brand-sep" aria-hidden="true"></span>
-          <span class="brand-edition">学习手册 · V8</span>
+          <span class="brand-edition">学习手册 · V9</span>
         </a>
       </div>
       <nav class="masthead-nav" id="masthead-nav" aria-label="主导航">
@@ -147,7 +147,7 @@ root.innerHTML = `<div class="app-shell">
   <main id="content" tabindex="-1"></main>
   <footer class="site-footer">
     <div class="site-footer-inner">
-      <span class="site-footer-meta">MINIMIND EDITION 8.2 · UPSTREAM ${esc(content.upstream?.commit || '96de892')} · ${content.groups.length} PARTS / ${content.lessons.length} CHAPTERS</span>
+      <span class="site-footer-meta">MINIMIND EDITION 9.0 · UPSTREAM ${esc(content.upstream?.commit || '96de892')} · ${content.groups.length} PARTS / ${content.lessons.length} CHAPTERS</span>
       <div class="site-footer-links">
         <a href="${base}learning-notes.md" download="MiniMind学习笔记.md">下载历史原始笔记</a>
         <a href="#/source">源码浏览器</a>
@@ -317,11 +317,11 @@ function homeMarkup() {
   return `<section class="hero-broadsheet">
     <div class="hero-masthead-row">
       <div class="hero-copy">
-        <span class="hero-issue"><i aria-hidden="true"></i>EDITION 8.2 · 6 PARTS · ${content.lessons.length} CHAPTERS · UPSTREAM ${esc(content.upstream?.commit || '96de892')}</span>
+        <span class="hero-issue"><i aria-hidden="true"></i>EDITION 9.0 · 6 PARTS · ${content.lessons.length} CHAPTERS · ${labCount} LABS · UPSTREAM ${esc(content.upstream?.commit || '96de892')}</span>
         <h1>从 <span class="token-type" tabindex="0" title="MiniMind-3 真实 BPE 切分：To #1671 · k #110 · en #327"><span class="tt-piece"><b>To</b><sub>1671</sub></span><span class="tt-piece"><b>k</b><sub>110</sub></span><span class="tt-piece"><b>en</b><sub>327</sub></span></span> 到推理引擎，<br/>把大模型彻底读透。</h1>
       </div>
       <div class="hero-aside">
-        <p class="hero-lead">以 64M MiniMind-3 真实 PyTorch 源码为骨架，融合直觉类比、手算账本与 ${labCount} 台铜版交互实验，一气贯通分词、Transformer（QKV / 多头 / RoPE）、SFT、RLHF、vLLM 与 Qwen4。</p>
+        <p class="hero-lead">以 64M MiniMind-3 真实 PyTorch 源码为骨架，融合直觉类比、手算账本与 ${labCount} 台正文直嵌铜版交互仪器，一气贯通分词、Transformer（QKV / 多头 / RoPE）、SFT、LoRA、RLHF、vLLM 分页与 Qwen4。</p>
         <div class="hero-actions">
           <a class="button primary" href="${navTo(resumeLesson.id)}">${icon('book')}${hasResume ? `继续阅读 §${esc(resumeLesson.number)}` : '开始阅读 §1.1'} ${icon('arrow')}</a>
           <a class="button ghost" href="#/labs">${icon('flask')}${labCount} 个实验室</a>
@@ -382,7 +382,10 @@ function homeMarkup() {
           </div>
           ${partSketch(g.id)}
           <ul class="course-chapters">
-            ${ls.map(l => `<li><a href="${navTo(l.id)}"><span class="ch-num">§${esc(l.number)}</span><span class="ch-title">${esc(l.title)}</span><i class="ch-dot ${completed.has(l.id) ? 'is-done' : ''}" aria-hidden="true"></i></a></li>`).join('')}
+            ${ls.map(l => {
+              const pLab = l.lab ? experiments.find(x => x.id === l.lab) : null;
+              return `<li><a class="ch-main-link" href="${navTo(l.id)}"><span class="ch-num">§${esc(l.number)}</span><span class="ch-title">${esc(l.title)}</span><i class="ch-dot ${completed.has(l.id) ? 'is-done' : ''}" aria-hidden="true"></i></a>${pLab ? `<a class="ch-lab-pill" href="#/lab/${pLab.id}" title="直达配套实验：Lab ${esc(pLab.no)} · ${esc(pLab.short)}">L${esc(pLab.no)}</a>` : ''}</li>`;
+            }).join('')}
           </ul>
           <div class="course-progress-track" aria-hidden="true"><i style="width:${pct}%"></i></div>
           <a class="course-bottom" href="${navTo(ls[0].id)}"><span>进入第 ${esc(g.number)} 篇</span>${icon('arrow')}</a>
@@ -649,6 +652,45 @@ function labEmblem(id) {
         <line x1="46" y1="21" x2="68" y2="21" class="em-line" />
         <rect x="68" y="5" width="15" height="20" rx="1.5" class="em-box" />
       </svg>`;
+    case 'chat-template':
+      return `<svg class="lab-emblem" viewBox="0 0 88 30" aria-hidden="true">
+        <rect x="3" y="4" width="22" height="6" rx="1" class="em-box" />
+        <rect x="3" y="12" width="22" height="6" rx="1" class="em-box-w" />
+        <rect x="3" y="20" width="22" height="6" rx="1" class="em-fill-ok" opacity="0.55" />
+        <path d="M25 7 L38 7 M25 15 L38 15 M25 23 L38 23" class="em-line" fill="none" />
+        <rect x="38" y="4" width="12" height="6" rx="1" class="em-fill-a" />
+        <rect x="52" y="4" width="32" height="6" rx="1" class="em-muted" opacity="0.35" />
+        <rect x="38" y="12" width="14" height="6" rx="1" class="em-fill-w" />
+        <rect x="54" y="12" width="30" height="6" rx="1" class="em-box-w" />
+        <rect x="38" y="20" width="32" height="6" rx="1" class="em-fill-ok" />
+        <rect x="72" y="20" width="12" height="6" rx="1" class="em-fill-a" />
+      </svg>`;
+    case 'lora':
+      return `<svg class="lab-emblem" viewBox="0 0 88 30" aria-hidden="true">
+        <rect x="24" y="3" width="36" height="10" rx="1" class="em-muted" opacity="0.35" />
+        <line x1="4" y1="8" x2="84" y2="8" class="em-line" />
+        <path d="M12 8 C12 22,16 22,22 22 M62 22 C70 22,72 14,72 8" class="em-line-ok" fill="none" />
+        <polygon points="22,16 39,20 39,24 22,28" class="em-fill-ok" />
+        <polygon points="45,20 62,16 62,28 45,24" class="em-fill-ok" />
+        <circle cx="72" cy="8" r="2.4" class="em-dot-ok" />
+      </svg>`;
+    case 'paged-attn':
+      return `<svg class="lab-emblem" viewBox="0 0 88 30" aria-hidden="true">
+        <rect x="3" y="5" width="16" height="7" rx="1" class="em-fill-a" />
+        <rect x="3" y="18" width="16" height="7" rx="1" class="em-fill-w" />
+        <path d="M19 8.5 C32 8.5,34 6,46 6 M19 21.5 C32 21.5,34 6,46 6 M19 8.5 C32 8.5,34 15,46 15 M19 21.5 C32 21.5,34 24,46 24" class="em-line-ok" fill="none" />
+        ${[0, 1, 2].map(r => [0, 1, 2].map(c => `<rect x="${46 + c * 13}" y="${3 + r * 9}" width="10" height="6.5" rx="1" class="${r === 0 && c === 0 ? 'em-fill-ok' : (r === 1 && c === 0) ? 'em-fill-a' : (r === 2 && c === 0) ? 'em-fill-w' : 'em-box'}" />`).join('')).join('')}
+      </svg>`;
+    case 'vram-budget':
+      return `<svg class="lab-emblem" viewBox="0 0 88 30" aria-hidden="true">
+        <rect x="10" y="6" width="16" height="20" class="em-muted" opacity="0.3" />
+        <rect x="36" y="18" width="16" height="8" class="em-fill-a" />
+        <rect x="36" y="12" width="16" height="6" class="em-fill-ok" />
+        <line x1="4" y1="10" x2="62" y2="10" class="em-line-w" stroke-dasharray="3 1.5" />
+        <rect x="66" y="8" width="18" height="4" rx="0.8" class="em-fill-a" />
+        <rect x="66" y="14.5" width="12" height="4" rx="0.8" class="em-fill-ok" />
+        <rect x="66" y="21" width="7" height="4" rx="0.8" class="em-fill-w" />
+      </svg>`;
     default:
       return `<svg class="lab-emblem" viewBox="0 0 88 30" aria-hidden="true">
         <path d="M12 22 L28 16 L46 12 L76 6" class="em-line-ok" stroke-dasharray="3 2" fill="none" />
@@ -664,30 +706,48 @@ function labEmblem(id) {
 function labIndexMarkup() {
   return `<div class="page-wrap">
     <div class="page-intro lp-page-intro">
-      <span class="eyebrow">INTERACTIVE LABS / ${labCount} COPPERPLATE INSTRUMENTS</span>
+      <span class="eyebrow">INTERACTIVE LABS / ${labCount} COPPERPLATE INSTRUMENTS · 5 STAGES</span>
       <h1>交互<span class="accent-text">实验室。</span></h1>
-      <p>${labCount} 台无边框瑞士铜版全景 SVG 交互仪器：覆盖 UTF-8 / BPE 词表、Transformer Block 与 RoPE、QKV 缩放点积手算、多头 MHA/GQA、因果注意力、SFT 掩码、KV Cache、采样漏斗、DPO、GRPO/CISPO/GSPO、Qwen4 与 Colab 实训回放。</p>
+      <p>${labCount} 台无边框瑞士铜版全景 SVG 交互仪器，已按<strong>真实教学先后顺序</strong>归为 5 大阶段（同时原位直嵌于对应章节正文）：从 UTF-8 / BPE、Transformer Block &amp; QKV &amp; 多头，到预训练显存、ChatML 协议、LoRA、DPO/RL、PagedAttention 与 Qwen4。</p>
+      <div class="lab-stage-filters" role="group" aria-label="按教学阶段筛选">
+        <button type="button" data-stage-filter="all" aria-pressed="true">全部 ${labCount} 台</button>
+        ${labStages.map(st => {
+          const cnt = experiments.filter(e => e.stage === st.id).length;
+          return `<button type="button" data-stage-filter="${st.id}" aria-pressed="false">${st.roman} · ${esc(st.title)} (${cnt})</button>`;
+        }).join('')}
+      </div>
     </div>
-    <div class="lab-catalog">
-      ${experiments.map(e => `<a href="#/lab/${e.id}" class="lab-catalog-card has-reg-marks">
-        <div class="lab-card-top">
-          <span class="lab-fig-tag">FIG. L${esc(e.no)}${e.isNew ? '<i class="lab-new-pill">NEW · 基础</i>' : ''}</span>
-          ${labEmblem(e.id)}
+    ${labStages.map(st => {
+      const list = experiments.filter(e => e.stage === st.id);
+      const gridCls = list.length === 2 ? 'lab-catalog is-cols-2' : 'lab-catalog';
+      return `<section class="lab-stage-block" data-stage-block="${st.id}">
+        <div class="lab-stage-head">
+          <span class="lab-stage-roman">STAGE ${st.roman}</span>
+          <h2>${esc(st.title)}</h2>
+          <small>${esc(st.sub)} · ${list.length} 台</small>
         </div>
-        <div class="lab-card-body">
-          <span class="lab-serif-no">${esc(e.no)}</span>
-          <div>
-            <h2>${esc(e.title)}</h2>
-            <p>${esc(e.description)}</p>
-          </div>
+        <div class="${gridCls}">
+          ${list.map(e => `<a href="#/lab/${e.id}" class="lab-catalog-card has-reg-marks">
+            <div class="lab-card-top">
+              <span class="lab-fig-tag">FIG. L${esc(e.no)}${e.isNew ? '<i class="lab-new-pill">NEW</i>' : ''}</span>
+              ${labEmblem(e.id)}
+            </div>
+            <div class="lab-card-body">
+              <span class="lab-serif-no">${esc(e.no)}</span>
+              <div>
+                <h3>${esc(e.title)}</h3>
+                <p>${esc(e.description)}</p>
+              </div>
+            </div>
+            <div class="lab-card-foot">
+              <span class="lab-tech">${esc(e.tag)}</span>
+              <span class="lab-open-link">进入仪器 ${icon('arrow')}</span>
+            </div>
+          </a>`).join('')}
         </div>
-        <div class="lab-card-foot">
-          <span class="lab-tech">${esc(e.tag)}</span>
-          <span class="lab-open-link">进入仪器 ${icon('arrow')}</span>
-        </div>
-      </a>`).join('')}
-    </div>
-    <p class="page-footnote">所有实验均在浏览器本地运行。结构、词表 ID 与算法公式依据 MiniMind-3 源码及 Qwen4 / GSPO 公开资料；教学示意值均已明确标注。</p>
+      </section>`;
+    }).join('')}
+    <p class="page-footnote">所有实验均在浏览器本地运行。保留原有 <code>L01–L19</code> 图号与 <code>#/lab/&lt;id&gt;</code> 路径以保证跨章引用零断链；教学示意值均已明确标注。</p>
   </div>`;
 }
 
@@ -724,14 +784,22 @@ function labPageMarkup(id) {
   </div>`;
 }
 
-// ---- Reader View (Distill 3-column) ----
+// ---- Reader View (Distill 3-column + Inline Copperplate Lab Embeds) ----
 function markdownToHTML(md) {
   const fixed = md
     .split('\n')
-    .map(line => (line.startsWith('|') ? line.replace(/`[^`]+`/g, s => s.replace(/(?<!\\)\|/g, '\\|')) : line))
+    .map(line => {
+      const m = line.match(/^:::lab\s+([a-z0-9-]+)(?:\s*\|\s*(.+))?\s*$/i);
+      if (m) {
+        const lid = esc(m[1].trim());
+        const cap = esc((m[2] || '').trim());
+        return `\n<div class="inline-lab-slot" data-inline-lab="${lid}" data-inline-caption="${cap}"></div>\n`;
+      }
+      return line.startsWith('|') ? line.replace(/`[^`]+`/g, s => s.replace(/(?<!\\)\|/g, '\\|')) : line;
+    })
     .join('\n');
   return DOMPurify.sanitize(marked.parse(fixed), {
-    ADD_ATTR: ['target', 'rel'],
+    ADD_ATTR: ['target', 'rel', 'data-inline-lab', 'data-inline-caption'],
     FORBID_TAGS: ['style', 'iframe', 'script'],
   });
 }
@@ -753,11 +821,17 @@ function renderSidebarNavMarkup(activeId) {
             ${icon('chevron', 'group-chevron')}
           </summary>
           <div class="nav-lessons">
-            ${ls.map(l => `<a class="nav-lesson ${l.id === activeId ? 'active' : ''}" href="${navTo(l.id)}" ${l.id === activeId ? 'aria-current="page"' : ''}>
-              <span class="nav-lesson-num">${esc(l.number)}</span>
-              <span>${esc(l.title)}</span>
-              <span class="lesson-dot ${completed.has(l.id) ? 'complete' : ''}" aria-hidden="true"></span>
-            </a>`).join('')}
+            ${ls.map(l => {
+              const pLab = l.lab ? experiments.find(x => x.id === l.lab) : null;
+              return `<div class="nav-lesson-row ${l.id === activeId ? 'active' : ''}">
+                <a class="nav-lesson ${l.id === activeId ? 'active' : ''}" href="${navTo(l.id)}" ${l.id === activeId ? 'aria-current="page"' : ''}>
+                  <span class="nav-lesson-num">${esc(l.number)}</span>
+                  <span>${esc(l.title)}</span>
+                  <span class="lesson-dot ${completed.has(l.id) ? 'complete' : ''}" aria-hidden="true"></span>
+                </a>
+                ${pLab ? `<a class="nav-lab-pill" href="#/lab/${pLab.id}" title="打开 Lab ${esc(pLab.no)} · ${esc(pLab.short)}">L${esc(pLab.no)}</a>` : ''}
+              </div>`;
+            }).join('')}
           </div>
         </details>`;
       }).join('')}
@@ -778,7 +852,8 @@ function readerMarkup(id, redirectedFrom = '') {
   const prev = pos > 0 ? orderedLessons[pos - 1] : null;
   const next = pos < orderedLessons.length - 1 ? orderedLessons[pos + 1] : null;
   const group = groupMap.get(lesson.group);
-  const experiment = lesson.lab ? experiments.find(x => x.id === lesson.lab) : null;
+  const labIds = Array.isArray(lesson.labs) && lesson.labs.length ? lesson.labs : (lesson.lab ? [lesson.lab] : []);
+  const lessonLabs = labIds.map(lid => experiments.find(x => x.id === lid)).filter(Boolean);
   const validSources = (lesson.sources || []).filter(s => sourceSet.has(s.split(':')[0]));
 
   const prevLabel = prev
@@ -831,14 +906,16 @@ function readerMarkup(id, redirectedFrom = '') {
         <ul>${lesson.takeaways.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
       </section>` : ''}
 
-      ${experiment ? `<a class="inline-lab" href="#/lab/${experiment.id}">
-        <span class="inline-lab-icon">${icon('flask')}</span>
-        <div>
-          <small>LAB ${esc(experiment.no)} · 动手验证本节概念</small>
-          <strong>${esc(experiment.title)}</strong>
-        </div>
-        ${icon('arrow')}
-      </a>` : ''}
+      ${lessonLabs.length ? `<div class="inline-labs-row ${lessonLabs.length > 1 ? `is-multi cols-${Math.min(3, lessonLabs.length)}` : ''}">
+        ${lessonLabs.map(ex => `<a class="inline-lab" href="#/lab/${ex.id}">
+          <span class="inline-lab-icon">${icon('flask')}</span>
+          <div>
+            <small>LAB ${esc(ex.no)} · 动手验证本节概念</small>
+            <strong>${esc(lessonLabs.length > 1 ? ex.short : ex.title)}</strong>
+          </div>
+          ${icon('arrow')}
+        </a>`).join('')}
+      </div>` : ''}
 
       <div class="prose-rail-wrap">
         <div class="prose-conductor" id="prose-conductor" aria-hidden="true"><i></i></div>
@@ -1084,7 +1161,7 @@ lightboxModal.addEventListener('click', e => {
 });
 
 // ---- Decorate Reader Prose ----
-async function decorateReader(version) {
+async function decorateReader(version, lesson) {
   const prose = document.querySelector('.prose');
   if (!prose) return () => {};
 
@@ -1261,7 +1338,12 @@ async function decorateReader(version) {
     shell.append(head, pre);
   });
 
-  for (const code of diagrams) {
+  diagrams.forEach((code, mIdx) => {
+    const plate = document.createElement('figure');
+    plate.className = 'mermaid-plate has-reg-marks';
+    const head = document.createElement('figcaption');
+    head.className = 'mermaid-plate-head';
+    head.innerHTML = `<span class="mermaid-fig-no">FIG. ${esc(lesson?.number || '0')}.${mIdx + 1}</span><span class="mermaid-fig-tag">MERMAID TOPOLOGY · 矢量流程图</span>`;
     const wrap = document.createElement('div');
     wrap.className = 'mermaid-diagram';
     wrap.dataset.source = code.textContent;
@@ -1269,12 +1351,73 @@ async function decorateReader(version) {
     hint.className = 'diagram-loading';
     hint.textContent = '正在绘制结构图…';
     wrap.append(hint);
-    code.parentElement.replaceWith(wrap);
-  }
+    plate.append(head, wrap);
+    code.parentElement.replaceWith(plate);
+  });
   if (diagrams.length) await refreshDiagrams(version);
+
+  // Lazy-mount inline Distill-style interactive copperplate SVG labs (:::lab <id> | <caption>)
+  const labCleanups = [];
+  const slots = [...prose.querySelectorAll('.inline-lab-slot[data-inline-lab]')];
+  let labObserver = null;
+  if (slots.length) {
+    const hydrateSlot = slot => {
+      if (slot.dataset.mounted === '1') return;
+      const lid = slot.dataset.inlineLab;
+      const ex = experiments.find(x => x.id === lid);
+      if (!ex) { slot.remove(); return; }
+      slot.dataset.mounted = '1';
+      const cap = slot.dataset.inlineCaption || ex.description;
+      const fig = document.createElement('figure');
+      fig.className = 'inline-lab-figure has-reg-marks';
+      fig.innerHTML = `
+        <figcaption class="inline-lab-fighead">
+          <div class="inline-lab-figmeta">
+            <span class="inline-lab-figcode">INTERACTIVE · LAB ${esc(ex.no)}</span>
+            <strong>${esc(ex.title)}</strong>
+            ${cap ? `<small>${esc(cap)}</small>` : ''}
+          </div>
+          <div class="inline-lab-figactions">
+            <button type="button" class="inline-lab-toggle" aria-expanded="true">收起</button>
+            <a class="inline-lab-pop" href="#/lab/${esc(ex.id)}">宽屏独立打开 ↗</a>
+          </div>
+        </figcaption>
+        <div class="inline-lab-body"></div>`;
+      slot.replaceWith(fig);
+      const body = fig.querySelector('.inline-lab-body');
+      const toggleBtn = fig.querySelector('.inline-lab-toggle');
+      toggleBtn.addEventListener('click', () => {
+        const collapsed = fig.classList.toggle('is-collapsed');
+        toggleBtn.setAttribute('aria-expanded', String(!collapsed));
+        toggleBtn.textContent = collapsed ? '展开仪器' : '收起';
+      });
+      const stop = mountLab(body, lid);
+      if (typeof stop === 'function') labCleanups.push(stop);
+    };
+
+    if ('IntersectionObserver' in window) {
+      labObserver = new IntersectionObserver(entries => {
+        for (const en of entries) {
+          if (en.isIntersecting) {
+            labObserver.unobserve(en.target);
+            if (version === renderVersion) hydrateSlot(en.target);
+          }
+        }
+      }, { rootMargin: '320px 0px' });
+      slots.forEach(s => {
+        const rect = s.getBoundingClientRect();
+        if (rect.top < window.innerHeight + 320) hydrateSlot(s);
+        else labObserver.observe(s);
+      });
+    } else {
+      slots.forEach(hydrateSlot);
+    }
+  }
 
   return () => {
     window.removeEventListener('scroll', onScroll);
+    if (labObserver) labObserver.disconnect();
+    labCleanups.forEach(fn => { try { fn(); } catch {} });
     if (meterBar) meterBar.style.width = '0%';
   };
 }
@@ -1613,6 +1756,18 @@ async function render() {
     const stopPage = mountPageMotion(target);
     hydrateHomeBanner(() => version === renderVersion);
     cleanup = () => { stopScene(); stopPage(); };
+  } else if (viewType === 'labs') {
+    const onStageFilter = e => {
+      const btn = e.target.closest('[data-stage-filter]');
+      if (!btn) return;
+      const sel = btn.dataset.stageFilter;
+      target.querySelectorAll('[data-stage-filter]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+      target.querySelectorAll('[data-stage-block]').forEach(sec => {
+        sec.hidden = sel !== 'all' && sec.dataset.stageBlock !== sel;
+      });
+    };
+    target.addEventListener('click', onStageFilter);
+    cleanup = () => target.removeEventListener('click', onStageFilter);
   } else if (viewType === 'lab' && experiment) {
     cleanup = mountLab(document.querySelector('#active-lab'), activeId);
   } else if (viewType === 'source' && !srcRoute.filePath) {
@@ -1630,7 +1785,7 @@ async function render() {
       cleanup = () => { stopTr(); prev(); };
     } else stopTr();
   } else if (viewType === 'read' && lesson) {
-    const stopRead = await decorateReader(version);
+    const stopRead = await decorateReader(version, lesson);
     if (version === renderVersion) {
       const prev = cleanup;
       cleanup = () => { stopRead(); prev(); };
