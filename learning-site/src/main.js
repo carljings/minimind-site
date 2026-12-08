@@ -70,6 +70,24 @@ const githubMark = (cls = '') =>
 const OSS_REPO_URL = 'https://github.com/carljings/minimind-site';
 const OSS_AUTHOR_URL = 'https://github.com/carljings';
 const UPSTREAM_REPO_URL = 'https://github.com/jingyaogong/minimind';
+const NANOVLLM_SITE_URL = 'https://carljings.top/nanovllm/';
+
+function twinStarBannerMarkup() {
+  return `<aside class="twinstar-banner has-reg-marks" aria-label="双子星姊妹站 Nano-vLLM">
+    <div class="twinstar-copy">
+      <span class="twinstar-kicker"><i></i>TWIN-STAR COMPANION · 训练 × 推理开源双子星</span>
+      <h3>学完模型训练，想 1,450 行手撕 vLLM 推理引擎源码？去姊妹站 Nano-vLLM</h3>
+      <p><strong>MiniMind</strong> 专注<strong>训练全链路</strong>；姊妹站 <strong>Nano-vLLM 推理手册</strong> 基于 <code>GeeeekExplorer/nano-vllm</code>（MIT）逐行拆解 21 个 Python 文件，覆盖 PagedAttention 前缀缓存、Continuous Batching、SHM 多卡 IPC、Triton KV Kernel、逆序 CUDA Graph 与 8 道 LLM Infra 手撕题。</p>
+    </div>
+    <div class="twinstar-meta">
+      <div><span>教程规模</span><strong>16 章 · ~151k 字</strong></div>
+      <div><span>交互仪器</span><strong>9 台 SVG</strong></div>
+    </div>
+    <div class="twinstar-actions">
+      <a class="button primary" href="${NANOVLLM_SITE_URL}" target="_blank" rel="noopener noreferrer">前往 Nano-vLLM 推理站 ${icon('external')}</a>
+    </div>
+  </aside>`;
+}
 
 function ossSupportCardMarkup(variant = 'home') {
   const isReader = variant === 'reader';
@@ -150,6 +168,7 @@ root.innerHTML = `<div class="app-shell">
         <a href="#/labs" data-nav="labs">实验室 <span class="nav-pill-count">${labCount}</span></a>
         <a href="#/training" data-nav="training">GPU 实训 <span class="nav-pill-count is-live">T4</span></a>
         <a href="#/source" data-nav="source">源码 <span class="nav-pill-count">${srcCount}</span></a>
+        <a class="masthead-sister" href="${NANOVLLM_SITE_URL}" target="_blank" rel="noopener noreferrer" title="训练 × 推理双子星姊妹站：Nano-vLLM 1,450 行推理引擎源码精讲">↗ Nano-vLLM</a>
       </nav>
       <div class="masthead-right" id="masthead-right">
         <button type="button" class="search-trigger" id="search-trigger" aria-label="全文搜索（${isMac ? '⌘K' : 'Ctrl+K'}）" aria-haspopup="dialog">
@@ -165,6 +184,7 @@ root.innerHTML = `<div class="app-shell">
     <a href="#/labs" data-nav="labs">实验室 (${labCount})</a>
     <a href="#/training" data-nav="training">GPU 实训</a>
     <a href="#/source" data-nav="source">源码 (${srcCount})</a>
+    <a href="${NANOVLLM_SITE_URL}" target="_blank" rel="noopener noreferrer">↗ Nano-vLLM</a>
     <a class="mobile-nav-oss" href="${OSS_REPO_URL}" target="_blank" rel="noopener noreferrer">★ 开源</a>
   </nav>
   <main id="content" tabindex="-1"></main>
@@ -175,6 +195,7 @@ root.innerHTML = `<div class="app-shell">
         <a href="${OSS_REPO_URL}" target="_blank" rel="noopener noreferrer" class="footer-oss-link">${githubMark()}开源 · Star</a>
         <a href="${OSS_AUTHOR_URL}" target="_blank" rel="noopener noreferrer">@carljings</a>
         <a href="${UPSTREAM_REPO_URL}" target="_blank" rel="noopener noreferrer">上游 MiniMind</a>
+        <a href="${NANOVLLM_SITE_URL}" target="_blank" rel="noopener noreferrer">Nano-vLLM 推理站 ${icon('external')}</a>
         <a href="${base}learning-notes.md" download="MiniMind学习笔记.md">下载原始笔记</a>
         <a href="#/source">源码浏览器</a>
         <a href="https://carljings.top/nav/">carljings.top ${icon('external')}</a>
@@ -554,6 +575,10 @@ function homeMarkup() {
         <a class="button ghost" href="${base}learning-notes.md" download="MiniMind学习笔记.md">下载历史原始笔记 ${icon('arrow')}</a>
       </div>
     </div>
+  </section>
+
+  <section class="home-section">
+    ${twinStarBannerMarkup()}
   </section>
 
   <section class="home-section home-oss-section">
@@ -1048,6 +1073,7 @@ function readerMarkup(id, redirectedFrom = '') {
         <a class="toc-labs" href="#/labs">${icon('flask')}交互实验室 (${labCount})</a>
         <a class="toc-labs" href="#/training">${icon('gpu')}Colab GPU 实训</a>
         <a class="toc-labs" href="#/source">${icon('code')}源码浏览器 (${srcCount})</a>
+        <a class="toc-labs" href="${NANOVLLM_SITE_URL}" target="_blank" rel="noopener noreferrer">${icon('external')}Nano-vLLM 推理站</a>
       </div>
     </aside>
   </div>`;

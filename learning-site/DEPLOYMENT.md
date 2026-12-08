@@ -1,5 +1,13 @@
 # 发布记录与更新方式
 
+## 2026-12-08 V10.0.1 双子星互推（Nano-vLLM）与 `[hidden]` 控件显隐修复
+
+- 地址：<https://carljings.top/minimind/?v=10.0.1> · 双子星姊妹站：<https://carljings.top/nanovllm/>（[`carljings/nanovllm-site`](https://github.com/carljings/nanovllm-site)，MIT）。
+- 当前版本：`/var/www/minimind/releases/20261208-1647-v10.0.1/`（保留 `20261208-1612-v10.0`、`20261208-1526-v9.0.1` 等可一键回滚）。
+- **修复**：在 [src/styles/base.css](src/styles/base.css) 添加 `[hidden] { display: none !important; }`，彻底消除 `display: inline-flex` 覆盖浏览器默认 `[hidden]` 导致的 `Lab 20` Roofline Tab 与 `Lab 23` PD 分离 Tab 残留无关控件问题（线上复测 `2/2` `[hidden]` 严格不可见）。
+- **双向双子星联动**：顶栏新增 `28px` 钴蓝虚线胶囊 `↗ Nano-vLLM`（移动端导航同步）、首页开源卡上方新增双细线 `.twinstar-banner.has-reg-marks`、页脚与阅读器 TOC 底部补齐姊妹站直链，并在 [c-05-5.md](chapters/05-inference/c-05-5.md)、[c-07-4.md](chapters/07-industrial/c-07-4.md) 与根目录 `README.md` 植入推理侧源码精讲延伸入口。
+- 产物：`index-C2Jco893.js`（`2,009.30 kB` / `663.96 kB gzip`）、`index-ovZBaR2O.css`（`163K`）；`102/102` `sha256sum -c` 通过，`0` 个 `._*`，`index.html` SHA-256 `40ed95f3b10fe2fdb4d19048de3da31631dee76f7c5ce75064ffb4a6a66a5a5c`；`学习笔记.md` 零改动，11 份 `24G` `dataset/*.jsonl` 完整保留。
+
 ## 2026-12-08 V10.0 轻量封神版：新增 `Part 07 · 工业进阶与面试速通` + `Labs 20–23`（`37` 章 / `23` Labs / `49` Mermaid）
 
 - 地址：<https://carljings.top/minimind/?v=10.0> · <https://carljings.top/minimind/?v=10.0#/read/c-07-1> · <https://carljings.top/minimind/?v=10.0#/labs>。

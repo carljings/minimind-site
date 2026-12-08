@@ -34,6 +34,7 @@
   align-items: center;
   gap: 10px;
   min-width: 0;
+  flex-shrink: 0;
 }
 
 .drawer-toggle {
@@ -76,6 +77,8 @@ body[data-view="read"] .drawer-toggle {
   letter-spacing: 0.08em;
   color: var(--muted);
   text-transform: uppercase;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 /* Primary horizontal nav with hairline underline indicator */
@@ -133,6 +136,34 @@ body[data-view="read"] .drawer-toggle {
   background: var(--accent-soft);
   border-color: var(--accent-border);
   color: var(--accent);
+}
+.masthead-nav a.masthead-sister {
+  align-self: center;
+  height: 28px;
+  margin-left: 4px;
+  color: #1d4ed8;
+  border: 1px dashed rgba(29, 78, 216, 0.42);
+  background: rgba(29, 78, 216, 0.06);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 0 9px;
+  border-radius: 6px;
+}
+html[data-theme="dark"] .masthead-nav a.masthead-sister {
+  color: #60a5fa;
+  border-color: rgba(96, 165, 250, 0.42);
+  background: rgba(96, 165, 250, 0.11);
+}
+.masthead-nav a.masthead-sister::after {
+  display: none;
+}
+.masthead-nav a.masthead-sister:hover {
+  border-style: solid;
+  background: rgba(29, 78, 216, 0.12);
+}
+html[data-theme="dark"] .masthead-nav a.masthead-sister:hover {
+  background: rgba(96, 165, 250, 0.2);
 }
 .nav-pill-count.is-live {
   color: var(--accent-ok);
@@ -1177,6 +1208,104 @@ body[data-view="read"] .drawer-toggle {
 }
 
 /* ---- Swiss Copperplate Open-Source Support Card (Home + Reader) ---- */
+/* Twin-Star Cross-Link Specimen Banner (Training × Inference) */
+.twinstar-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px 24px;
+  padding: 20px 26px;
+  border: 1px solid var(--rule-strong);
+  border-top: 2.5px solid #1d4ed8;
+  border-radius: 4px;
+  background: linear-gradient(135deg, rgba(29, 78, 216, 0.065) 0%, var(--surface) 62%);
+  box-shadow: inset 0 0 0 3px var(--surface), inset 0 0 0 4px var(--rule), var(--shadow-xs);
+  min-width: 0;
+  max-width: 100%;
+}
+html[data-theme="dark"] .twinstar-banner {
+  border-top-color: #60a5fa;
+  background: linear-gradient(135deg, rgba(96, 165, 250, 0.1) 0%, var(--surface) 62%);
+}
+.twinstar-copy {
+  flex: 1 1 340px;
+  min-width: 0;
+}
+.twinstar-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #1d4ed8;
+  margin-bottom: 6px;
+}
+html[data-theme="dark"] .twinstar-kicker {
+  color: #60a5fa;
+}
+.twinstar-kicker > i {
+  width: 7px;
+  height: 7px;
+  border-radius: 99px;
+  background: currentColor;
+  box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 20%, transparent);
+}
+.twinstar-banner h3 {
+  font-family: var(--serif);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--ink);
+}
+.twinstar-banner p {
+  margin-top: 5px;
+  font-size: 13px;
+  line-height: 1.66;
+  color: var(--muted);
+}
+.twinstar-banner p strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+.twinstar-meta {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.twinstar-meta > div {
+  padding: 9px 13px;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  min-width: 0;
+}
+.twinstar-meta span {
+  display: block;
+  font-family: var(--mono);
+  font-size: 9.8px;
+  color: var(--muted);
+}
+.twinstar-meta strong {
+  display: block;
+  margin-top: 2px;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.twinstar-actions {
+  flex-shrink: 0;
+}
+.twinstar-actions .button {
+  min-height: 38px;
+  font-size: 12.5px;
+}
+
 .home-oss-section {
   padding-top: 22px;
   padding-bottom: 56px;
@@ -1676,9 +1805,17 @@ body[data-view="read"] .drawer-toggle {
   }
   .colab-banner,
   .archive-strip,
+  .twinstar-banner,
   .oss-card {
     padding: 18px 16px;
   }
+  .twinstar-meta {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .twinstar-actions,
+  .twinstar-actions .button,
   .oss-card-actions {
     width: 100%;
   }
