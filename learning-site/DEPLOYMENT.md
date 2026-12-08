@@ -1,5 +1,28 @@
 # 发布记录与更新方式
 
+## 2026-12-08 V8.1 交互实验室全面升级「瑞士科学铜版全景 SVG 仪器」
+
+- 地址：<https://carljings.top/minimind/#/labs>（强刷可用 <https://carljings.top/minimind/?v=8.1#/labs>）。
+- 当前版本：`/var/www/minimind/releases/20261208-1415-v8.1/`（保留 `20261208-1217-v8.0`、`20261208-1134-v7.1`、`20261208-1121-v7.0`、`20261208-1039-v6.4` 可一键回滚）。
+- **共享铜版基板与脉冲引擎**（新增 [src/svg-plate.js](src/svg-plate.js)）：统一双细线印刷框、四角 `+` 十字准星、45° 铜版斜纹、点阵纸底与 `getPointAtLength` rAF 沿路径脉冲（零内联事件、严格 CSP 兼容、支持 `Ⅱ 脉冲` 暂停与 `prefers-reduced-motion`）。
+- **目录页与单页快切栏**（[src/main.js](src/main.js)、[src/styles/interactive.css](src/styles/interactive.css)）：`#/labs` 升级为 `4×3` 等高双线科学标本卡（`FIG. L01–L12`，`12` 枚微缩 SVG 拓扑徽章，`224.61px` 全行等高）；单页实验头改为期刊双规线标题 + 12 实验横向快切胶囊。
+- **全部 12 台实验仪器重构**（[src/labs.js](src/labs.js)、[src/labs-v6.js](src/labs-v6.js)、[src/training-view.js](src/training-view.js)，全改为原地局部刷新，滑杆拖动 60 FPS 无失焦）：
+  - `FIG. L01` Token 拆解：字符→UTF-8 字节→BPE 合并→整段还原 4 列贝塞尔连线 + 特殊标记 `added_tokens` 顶部原子直通弧 + 悬停联动明细账本（100% 实测自 `model/tokenizer.json`）。
+  - `FIG. L02` 训练闭环：8 步前向（`01→06`）/ 反向（`07→08`）双轨闭环电路 + 张量微图 + 8 槽梯度累积条（`#868`）+ 源码节选直链。
+  - `FIG. L03` 因果注意力：`N×N` 下三角斜纹掩码矩阵 × 贝塞尔因果弧视场 × Softmax 柱联动，支持 `√d_k` 锐度滑杆 `τ` 与自动扫描。
+  - `FIG. L04` SFT 掩码：14 格错位 1 格对角走廊（`x[:-1] → y[1:]`）+ `−100` 梯度闸门与反弹波纹火花 + 实时监督占比尺。
+  - `FIG. L05` KV Cache：Prefill / Decode 双轨跳过前向 + 历史 K/V 绿色回读弧 + `O(n)` vs `O(n²)` 实时曲线 + GQA/MHA 显存标尺（`32K → 384/768 MiB`）。
+  - `FIG. L06` 采样解码：五段过滤漏斗（原始 Logit → 惩罚 `÷T` 交叉重排 → Top-K 闸门 → Top-P 累计核柱 → 重归一化分布 + `🎲 按分布抽样一次` 现场抽样与记录带）。
+  - `FIG. L07` 学习率调度：Warmup + 余弦退火可拖拽曲线 + 实时 **`cos(θ)` 相位单位圆**（投影直观演示余弦退火来源，含 `#866/#960` 1-based 对齐）。
+  - `FIG. L08` DPO 偏好拉推：隐式奖励拔河拓扑（含上半区双降警报）× 损失/梯度双曲线与动态切线斜率 `−σ(−m)` + PR `#829` 成对掩码对照。
+  - `FIG. L09` RL 算法对照：实时 `G=6` 组内相对优势桑基（拖动 6 条得分实时变形，`σ=0` 零梯度印章）× Token 级 `rₜ` / CISPO `ε≤5.0` / GSPO 序列几何平均 `sᵢ` 示波器。
+  - `FIG. L10` Qwen4 混合架构：可点击 40 层 3:1 全脊柱（`L2 Engram ~20.5B` + QSA 检索弧）× `32×8` 256 专家 Top-8 扇形路由 × 1M 上下文显存双曲线与 `reasoning_effort` 预算尺。
+  - `FIG. L11` Colab 实训回放：双曲线交互图表嵌入铜版双线框、点阵底、四角准星与防遮挡浮动提示胶囊（自动避让 `clip = 1.0` 等参考线文字）。
+  - `FIG. L12` 开源前沿图谱：全景散点 + 自动计算 **Pareto 效率前沿** + 气泡/文字双重碰撞避让 + 右侧 SVG 模型标本卡（整词折行）+ 可排序 19 模型明细表。
+- **产物体积与校验**：
+  - `index-Ae-vGBln.js`：`1,512.39 kB`（`476.81 kB gzip`，较 V7.0 Three.js 仍小 `−333 kB`）；`index-Mg26fAUY.css`：`150.36 kB`（`25.62 kB gzip`）。
+  - `102/102` 文件 `sha256sum -c` 通过，`0` 个 `._*` 文件；`index.html` SHA-256 `6c39617136a544fd67e5b3403b942fe6ea0e85baae61094993ff766128e35d0a`；`ymq-h5` / `earthcore` / Nginx 配置哈希零变化。
+
 ## 2026-12-08 V8.0「瑞士科学铜版仪器」全景 SVG 升级（Antigravity × Claude Opus 5.5 联合评审定稿）
 
 - 地址：<https://carljings.top/minimind/>（强刷可用 <https://carljings.top/minimind/?v=8.0>）。

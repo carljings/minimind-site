@@ -1,6 +1,6 @@
 ---
-name: MiniMind 学习手册 V8.0
-description: 瑞士科学铜版仪器（Swiss Copperplate Scientific Instrument）风格，暖象牙/暖炭黑双主题，1200×410 全景四态 SVG 仪器、31 篇精编双轨教程与 12 个交互实验室。
+name: MiniMind 学习手册 V8.1
+description: 瑞士科学铜版仪器（Swiss Copperplate Scientific Instrument）风格，暖象牙/暖炭黑双主题，首页四态全景 SVG 与 12 台全铜版交互实验仪器、31 篇精编双轨教程。
 colors:
   light:
     bg: "#faf8f4"

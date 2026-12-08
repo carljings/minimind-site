@@ -506,23 +506,151 @@ async function hydrateHomeBanner(isAlive) {
   }
 }
 
-// ---- Labs Views ----
+// ---- Labs Views (V8.1 Swiss Copperplate Specimen Plates) ----
+function labEmblem(id) {
+  switch (id) {
+    case 'tokens':
+      return `<svg class="lab-emblem" viewBox="0 0 88 30" aria-hidden="true">
+        <rect x="2" y="7" width="16" height="16" rx="1.5" class="em-box" />
+        <path d="M18 15 C26 15,28 8,36 8 M18 15 C26 15,28 15,36 15 M18 15 C26 15,28 22,36 22" class="em-line" fill="none" />
+        <rect x="36" y="5" width="12" height="5" rx="1" class="em-fill-a" />
+        <rect x="36" y="12.5" width="12" height="5" rx="1" class="em-fill-w" />
+        <rect x="36" y="20" width="12" height="5" rx="1" class="em-fill-w" />
+        <path d="M48 7.5 C55 7.5,58 10,66 10 M48 15 C55 15,58 20,66 20 M48 22.5 C55 22.5,58 20,66 20" class="em-line-ok" fill="none" />
+        <rect x="66" y="6" width="19" height="8" rx="1.5" class="em-fill-ok" />
+        <rect x="66" y="16" width="19" height="8" rx="1.5" class="em-box-w" />
+      </svg>`;
+    case 'training':
+      return `<svg class="lab-emblem" viewBox="0 0 88 30" aria-hidden="true">
+        <line x1="6" y1="10" x2="78" y2="10" class="em-line" />
+        <rect x="6" y="6" width="12" height="8" rx="1" class="em-fill-a" />
+        <rect x="25" y="6" width="12" height="8" rx="1" class="em-fill-a" />
+        <rect x="44" y="6" width="12" height="8" rx="1" class="em-fill-ok" />
+        <rect x="63" y="6" width="14" height="8" rx="1" class="em-box-w" />
+        <path d="M77 10 C84 10,84 22,76 22 L12 22 C4 22,4 14,6 11" class="em-line-w" stroke-dasharray="3 2" fill="none" />
+        <circle cx="44" cy="22" r="2.2" class="em-dot-w" />
+      </svg>`;
+    case 'attention':
+      return `<svg class="lab-emblem" viewBox="0 0 88 30" aria-hidden="true">
+        <rect x="4" y="4" width="6" height="6" class="em-fill-a" />
+        <rect x="4" y="12" width="6" height="6" class="em-fill-a" opacity="0.45" />
+        <rect x="12" y="12" width="6" height="6" class="em-fill-a" />
+        <rect x="4" y="20" width="6" height="6" class="em-fill-a" opacity="0.7" />
+        <rect x="12" y="20" width="6" height="6" class="em-fill-a" opacity="0.3" />
+        <rect x="20" y="20" width="6" height="6" class="em-fill-w" />
+        <rect x="12" y="4" width="14" height="6" class="em-muted" opacity="0.3" />
+        <line x1="42" y1="5" x2="42" y2="25" class="em-line" />
+        <path d="M42 6 C68 6,68 24,42 24 M42 13 C58 13,58 24,42 24" class="em-line" fill="none" />
+        <circle cx="42" cy="24" r="2.5" class="em-dot-w" />
+        <circle cx="42" cy="6" r="1.8" class="em-dot-a" />
+      </svg>`;
+    case 'labels':
+      return `<svg class="lab-emblem" viewBox="0 0 88 30" aria-hidden="true">
+        <rect x="4" y="4" width="38" height="7" rx="1" class="em-box" />
+        <rect x="46" y="4" width="36" height="7" rx="1" class="em-fill-ok" opacity="0.5" />
+        <line x1="20" y1="11" x2="28" y2="19" class="em-muted" stroke-dasharray="2 2" />
+        <line x1="40" y1="11" x2="49" y2="19" class="em-line-ok" />
+        <line x1="56" y1="11" x2="64" y2="19" class="em-line-ok" />
+        <rect x="4" y="19" width="38" height="7" rx="1" class="em-box-w" opacity="0.4" />
+        <rect x="46" y="19" width="36" height="7" rx="1" class="em-fill-ok" />
+        <line x1="44" y1="16" x2="44" y2="29" class="em-line-w" stroke-width="2" />
+      </svg>`;
+    case 'cache':
+      return `<svg class="lab-emblem" viewBox="0 0 88 30" aria-hidden="true">
+        ${[0, 1, 2, 3].map(i => `<rect x="${4 + i * 11}" y="6" width="8" height="11" rx="1" class="em-box" />`).join('')}
+        <rect x="48" y="6" width="8" height="11" rx="1" class="em-fill-ok" />
+        <path d="M8 17 C8 25,52 25,52 17 M19 17 C19 23,52 23,52 17 M30 17 C30 21,52 21,52 17" class="em-line-ok" fill="none" opacity="0.7" />
+        <polyline points="62,24 72,18 84,6" class="em-line-w" fill="none" stroke-dasharray="2 2" />
+        <polyline points="62,24 72,22 84,19" class="em-line-ok" fill="none" />
+      </svg>`;
+    case 'sampling':
+      return `<svg class="lab-emblem" viewBox="0 0 88 30" aria-hidden="true">
+        <path d="M4 7 L24 7 M4 15 C14 15,14 23,24 23 M4 23 C14 23,14 15,24 15" class="em-line" fill="none" />
+        <line x1="28" y1="19" x2="46" y2="19" class="em-line-w" stroke-dasharray="2 1.5" />
+        <rect x="30" y="5" width="12" height="5" rx="1" class="em-fill-ok" />
+        <rect x="30" y="12" width="12" height="5" rx="1" class="em-fill-a" />
+        <rect x="52" y="5" width="32" height="5" rx="1" class="em-fill-ok" />
+        <rect x="52" y="12" width="18" height="5" rx="1" class="em-fill-a" />
+        <rect x="52" y="19" width="7" height="5" rx="1" class="em-muted" opacity="0.4" />
+      </svg>`;
+    case 'lr':
+      return `<svg class="lab-emblem" viewBox="0 0 88 30" aria-hidden="true">
+        <rect x="4" y="6" width="12" height="18" class="em-fill-w" opacity="0.2" />
+        <path d="M4 24 L16 6 C30 6,38 22,58 22" class="em-line" fill="none" stroke-width="1.6" />
+        <line x1="4" y1="22" x2="58" y2="22" class="em-line-w" stroke-dasharray="2 2" />
+        <path d="M64 21 A10 10 0 0 1 84 21" class="em-box" />
+        <line x1="74" y1="21" x2="80" y2="13" class="em-line-ok" />
+        <circle cx="80" cy="13" r="1.8" class="em-dot-ok" />
+      </svg>`;
+    case 'dpo':
+      return `<svg class="lab-emblem" viewBox="0 0 88 30" aria-hidden="true">
+        <line x1="6" y1="15" x2="42" y2="15" class="em-muted" stroke-dasharray="2 2" />
+        <path d="M6 15 C18 15,24 6,40 6" class="em-line-ok" fill="none" stroke-width="1.8" />
+        <path d="M6 15 C18 15,24 24,40 24" class="em-line-w" fill="none" stroke-width="1.6" />
+        <path d="M50 5 C60 14,68 22,84 24" class="em-line" fill="none" stroke-width="1.6" />
+        <circle cx="67" cy="18" r="2.3" class="em-dot-a" />
+      </svg>`;
+    case 'rl-algo':
+      return `<svg class="lab-emblem" viewBox="0 0 88 30" aria-hidden="true">
+        <path d="M4 15 C14 15,16 6,28 6 M4 15 C14 15,16 12,28 12" class="em-line-ok" fill="none" />
+        <path d="M4 15 C14 15,16 20,28 20 M4 15 C14 15,16 25,28 25" class="em-line-w" fill="none" />
+        <rect x="36" y="12" width="48" height="7" class="em-fill-a" opacity="0.16" />
+        <polyline points="36,16 44,14 50,5 56,17 64,25 72,15 78,8 84,16" class="em-line" fill="none" />
+        <line x1="36" y1="15.5" x2="84" y2="15.5" class="em-line-ok" stroke-width="1.7" />
+        <circle cx="50" cy="5" r="2" class="em-dot-w" />
+      </svg>`;
+    case 'qwen4':
+      return `<svg class="lab-emblem" viewBox="0 0 88 30" aria-hidden="true">
+        <line x1="4" y1="16" x2="54" y2="16" class="em-line" />
+        ${[8, 14, 20, 32, 38, 44].map(x => `<line x1="${x}" y1="11" x2="${x}" y2="21" class="em-line" />`).join('')}
+        <polygon points="26,11 30,16 26,21 22,16" class="em-dot-w" />
+        <polygon points="50,11 54,16 50,21 46,16" class="em-dot-w" />
+        <path d="M26 11 Q38 2 50 11" class="em-line-w" fill="none" />
+        ${[0, 1, 2, 3].map(r => [0, 1, 2, 3].map(c => `<rect x="${60 + c * 6}" y="${6 + r * 5}" width="4" height="3.5" class="${(r + c) === 2 || (r === 2 && c === 3) ? 'em-fill-ok' : 'em-muted'}" opacity="${(r + c) === 2 || (r === 2 && c === 3) ? 1 : 0.35}" />`).join('')).join('')}
+      </svg>`;
+    case 'colab-run':
+      return `<svg class="lab-emblem" viewBox="0 0 88 30" aria-hidden="true">
+        <polyline points="4,7 16,13 30,17 44,19 56,21 70,22 84,23" class="em-line" fill="none" stroke-width="1.6" />
+        <polyline points="4,23 22,20 40,15 58,10 84,7" class="em-line-ok" fill="none" stroke-dasharray="3 2" />
+        <line x1="56" y1="4" x2="56" y2="26" class="em-line-w" stroke-dasharray="2 2" />
+        <circle cx="56" cy="21" r="2.2" class="em-dot-a" />
+      </svg>`;
+    default:
+      return `<svg class="lab-emblem" viewBox="0 0 88 30" aria-hidden="true">
+        <path d="M12 22 L28 16 L46 12 L76 6" class="em-line-ok" stroke-dasharray="3 2" fill="none" />
+        <circle cx="12" cy="22" r="3" class="em-dot-ok" />
+        <circle cx="28" cy="16" r="2.6" class="em-dot-a" />
+        <circle cx="46" cy="12" r="3.4" class="em-dot-a" />
+        <circle cx="54" cy="20" r="2.5" class="em-dot-a" opacity="0.5" />
+        <circle cx="76" cy="6" r="4.2" class="em-dot-w" />
+      </svg>`;
+  }
+}
+
 function labIndexMarkup() {
   return `<div class="page-wrap">
-    <div class="page-intro">
-      <span class="eyebrow">INTERACTIVE LABS / ${labCount} WORKBENCHES</span>
+    <div class="page-intro lp-page-intro">
+      <span class="eyebrow">INTERACTIVE LABS / ${labCount} COPPERPLATE INSTRUMENTS</span>
       <h1>交互<span class="accent-text">实验室。</span></h1>
-      <p>覆盖从 UTF-8 / BPE 词表、因果注意力、SFT 掩码、KV Cache、采样解码，到 DPO、GRPO / CISPO / GSPO、Qwen4 混合架构与 Colab GPU 实训回放。</p>
+      <p>12 台无边框瑞士铜版全景 SVG 交互仪器：从 UTF-8 / BPE 词表、前向反向闭环、因果注意力、SFT 掩码、KV Cache、采样漏斗，到 DPO、GRPO / CISPO / GSPO、Qwen4 混合架构与 Colab 实训回放。</p>
     </div>
     <div class="lab-catalog">
-      ${experiments.map(e => `<a href="#/lab/${e.id}" class="lab-catalog-card">
-        <span class="lab-number">${esc(e.no)}</span>
-        <div>
-          <h2>${esc(e.title)}</h2>
-          <p>${esc(e.description)}</p>
-          <span class="lab-tech">${esc(e.tag)}</span>
+      ${experiments.map(e => `<a href="#/lab/${e.id}" class="lab-catalog-card has-reg-marks">
+        <div class="lab-card-top">
+          <span class="lab-fig-tag">FIG. L${esc(e.no)}</span>
+          ${labEmblem(e.id)}
         </div>
-        <span class="round-arrow">${icon('arrow')}</span>
+        <div class="lab-card-body">
+          <span class="lab-serif-no">${esc(e.no)}</span>
+          <div>
+            <h2>${esc(e.title)}</h2>
+            <p>${esc(e.description)}</p>
+          </div>
+        </div>
+        <div class="lab-card-foot">
+          <span class="lab-tech">${esc(e.tag)}</span>
+          <span class="lab-open-link">进入仪器 ${icon('arrow')}</span>
+        </div>
       </a>`).join('')}
     </div>
     <p class="page-footnote">所有实验均在浏览器本地运行。结构、词表 ID 与算法公式依据 MiniMind-3 源码及 Qwen4 / GSPO 公开资料；教学示意值均已明确标注。</p>
@@ -532,19 +660,32 @@ function labIndexMarkup() {
 function labPageMarkup(id) {
   const e = experiments.find(x => x.id === id);
   if (!e) return notFoundMarkup();
-  const nextExp = experiments[(experiments.indexOf(e) + 1) % experiments.length];
+  const idx = experiments.indexOf(e);
+  const prevExp = experiments[(idx - 1 + experiments.length) % experiments.length];
+  const nextExp = experiments[(idx + 1) % experiments.length];
   const targetLesson = lessonMap.get(e.lesson);
   return `<div class="page-wrap">
-    <div class="page-intro">
-      <a href="#/labs" class="back-link">← 全部 ${labCount} 个实验室</a>
-      <span class="eyebrow">LAB ${esc(e.no)} · ${esc(e.tag)}</span>
-      <h1>${esc(e.title)}</h1>
-      <p>${esc(e.description)}</p>
+    <div class="lp-single-head">
+      <div class="lp-head-top">
+        <a href="#/labs" class="back-link">← 全部 ${labCount} 台实验仪器</a>
+        <span class="lp-fig-pill">FIG. L${esc(e.no)} · ${esc(e.tag)}</span>
+      </div>
+      <div class="lp-head-title-row">
+        <span class="lp-head-numeral">${esc(e.no)}</span>
+        <div>
+          <h1>${esc(e.title)}</h1>
+          <p>${esc(e.description)}</p>
+        </div>
+      </div>
+      <nav class="lp-switcher" aria-label="切换实验室">
+        ${experiments.map(item => `<a href="#/lab/${item.id}" class="${item.id === id ? 'is-active' : ''}" ${item.id === id ? 'aria-current="page"' : ''}><span>${esc(item.no)}</span>${esc(item.short)}</a>`).join('')}
+      </nav>
     </div>
     <div id="active-lab"></div>
     <div class="lab-bottom-links">
+      <a class="text-button" href="#/lab/${prevExp.id}">← 上一个：${esc(prevExp.short)}</a>
       <a class="button ghost" href="${navTo(e.lesson)}">${icon('book')}阅读对应章节${targetLesson ? ` §${esc(targetLesson.number)}` : ''}</a>
-      <a class="text-button" href="#/lab/${nextExp.id}">下一个实验：${esc(nextExp.short)} ${icon('arrow')}</a>
+      <a class="text-button" href="#/lab/${nextExp.id}">下一个：${esc(nextExp.short)} ${icon('arrow')}</a>
     </div>
   </div>`;
 }

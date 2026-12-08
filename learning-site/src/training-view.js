@@ -273,7 +273,20 @@ function renderInteractiveChart(cfg) {
   const tipX = tipRight ? cx + 14 : Math.max(padL + 4, cx - 14 - tipW);
   const preferBelow = cy < padT + ph * 0.36;
   const rawTipY = preferBelow ? cy + 12 : cy - tipH - 12;
-  const tipY = Math.max(padT + 6, Math.min(padT + ph - tipH - 6, rawTipY));
+  let tipY = Math.max(padT + 6, Math.min(padT + ph - tipH - 6, rawTipY));
+  if (refLine !== null && refText) {
+    const ry = yOf(refLine);
+    const refLblTop = Math.max(padT + 2, ry - 16);
+    const refLblBot = refLblTop + 14;
+    const refLblLeft = W - padR - Math.max(64, refText.length * 7.2);
+    const hitX = tipX + tipW > refLblLeft && tipX < W - padR;
+    const hitY = tipY < refLblBot && tipY + tipH > refLblTop;
+    if (hitX && hitY) {
+      const below = ry + 8;
+      const above = refLblTop - tipH - 4;
+      tipY = below + tipH <= padT + ph - 4 ? below : Math.max(padT + 4, above);
+    }
+  }
 
   const yTicks = [yMax, yMin + (yMax - yMin) * 0.67, yMin + (yMax - yMin) * 0.33, yMin];
   const xMid = Math.round((xMin + xMax) / 2);
@@ -296,11 +309,29 @@ function renderInteractiveChart(cfg) {
 
   return `<svg class="v6-svg v6-run-svg rv-chart rv-tone-${tone}" viewBox="0 0 ${W} ${H}" data-chart-svg="${esc(chartKey)}" data-pad-l="${padL}" data-pad-r="${padR}" data-vb-w="${W}" role="img" aria-label="${esc(firstLabel)}">
     <defs>
+      <pattern id="rv-dots-${uid}" width="16" height="16" patternUnits="userSpaceOnUse">
+        <circle cx="1" cy="1" r="0.65" class="inst-dot-grid" />
+      </pattern>
+      <pattern id="rv-hatch-${uid}" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <line x1="0" y1="0" x2="0" y2="6" class="inst-hatch-line" />
+      </pattern>
       <linearGradient id="rv-grad-${uid}" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0%" class="rv-stop-top" />
         <stop offset="100%" class="rv-stop-bot" />
       </linearGradient>
     </defs>
+
+    <rect x="0" y="0" width="${W}" height="${H}" fill="url(#rv-dots-${uid})" opacity="0.45" />
+    <rect x="4" y="4" width="${W - 8}" height="${H - 8}" fill="none" class="inst-frame-outer" opacity="0.45" />
+    <rect x="6.5" y="6.5" width="${W - 13}" height="${H - 13}" fill="none" class="inst-frame-inner" />
+    <polygon points="6.5,6.5 22,6.5 6.5,22" fill="url(#rv-hatch-${uid})" opacity="0.48" />
+    <polygon points="${W - 6.5},${H - 6.5} ${W - 22},${H - 6.5} ${W - 6.5},${H - 22}" fill="url(#rv-hatch-${uid})" opacity="0.48" />
+    <g class="inst-reg" aria-hidden="true">
+      <line x1="0.5" y1="4" x2="7.5" y2="4" /><line x1="4" y1="0.5" x2="4" y2="7.5" />
+      <line x1="${W - 7.5}" y1="4" x2="${W - 0.5}" y2="4" /><line x1="${W - 4}" y1="0.5" x2="${W - 4}" y2="7.5" />
+      <line x1="0.5" y1="${H - 4}" x2="7.5" y2="${H - 4}" /><line x1="4" y1="${H - 7.5}" x2="4" y2="${H - 0.5}" />
+      <line x1="${W - 7.5}" y1="${H - 4}" x2="${W - 0.5}" y2="${H - 4}" /><line x1="${W - 4}" y1="${H - 7.5}" x2="${W - 4}" y2="${H - 0.5}" />
+    </g>
 
     ${yTicks.map((yv, ti) => {
       const yy = yOf(yv).toFixed(1);
