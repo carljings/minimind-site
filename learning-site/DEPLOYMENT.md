@@ -1,5 +1,16 @@
 # 发布记录与更新方式
 
+## 2026-12-08 V7.1 首页 `PLATE 01` 替换为交互式 2D 真实数据流图解
+
+- 地址：<https://carljings.top/minimind/>（强刷可用 <https://carljings.top/minimind/?v=7.1>）。
+- 当前版本：`/var/www/minimind/releases/20261208-1134-v7.1/`（保留 `20261208-1121-v7.0`、`20261208-1039-v6.4` 可随时回滚）。
+- 将抽象 CNN 风格 Three.js 3D 线框（[src/neural-scene.js](src/neural-scene.js)）重构为 **4 态交互式 2D 真实数据流图解（`.df-widget`）**，支持分步点击、`▶ 逐步演示` 自动播放与深浅双主题：
+  - `Pretrain`：可切换 3 个真实句子（`中国的首都是` / `你好` / `大模型的原理是`），展示实测自 `model/tokenizer.json` 的真实 BPE Token ID（含贪心合并 `首`+`都是` 现象）、Embedding 维度 `[1, L] → [1, L, 768]`、`L1–L8` Transformer 扫描动画及 Top-4 候选词概率条（`北京 #5412 72%` 等，标注教学示意）。
+  - `SFT 掩码`：12 格完整单轮 ChatML 序列（`<s> user 你好 </s> <s> asst 我是AI助手。</s>`），对比 `input_ids` 与 `labels` 的 `−100 跳过` 灰纹遮罩 / `✓ 算分` 绿色区域，附 Colab T4 实测 `83.6% / 16.4%` 监督占比条。
+  - `RLHF · GRPO`：以 Colab 实训题 `6511 − 6758 = ?` 展示 `G=6` 并行采样与精确组内相对优势（`μ=+0.50, σ≈1.71, unbiased=False`）双向拉优压劣条。
+  - `Qwen4 3:1`：40 层 `3:1` 混合堆叠（`30` `GatedDeltaNet` + `10` `QSA` + `L2 ~20.5B Engram`）与 `256` 专家点阵（点亮 Top-8，支持「换词重路由 ↻」）。
+- 移除 Three.js 主包引用后，主 JS 体积从 **`1,845.22 kB` 降至 `1,358.58 kB`（−486.6 kB / −26.4%，gzip `566.08 → 441.52 kB`）**；102 个文件 `sha256sum -c` 全量核验通过，`index.html` SHA-256 `3ac730fa95b344544936e9d8fde8683fdad757d2d1bf3fbe3a3da69f7dd0b451`。本地与现网 `https://carljings.top/minimind/?v=7.1` 复检 0 错误、0 CSP 违规、4 个 Tab 与 `390×844` 移动端零溢出。
+
 ## 2026-12-08 V7.0 全站样式、章节排版与内容体系整体重构
 
 - 地址：<https://carljings.top/minimind/>（强刷可用 <https://carljings.top/minimind/?v=7.0>）。

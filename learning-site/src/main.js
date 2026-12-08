@@ -255,8 +255,8 @@ function homeMarkup() {
     </div>
     <div class="hero-specimen">
       <div class="specimen-plate-bar">
-        <span>PLATE 01 · <b>INTERACTIVE 3D ARCHITECTURE</b></span>
-        <span>拖动旋转 · 切换四态模式</span>
+        <span>PLATE 01 · <b>INTERACTIVE DATAFLOW</b></span>
+        <span>切换 4 种机制 · 点击逐步演示</span>
       </div>
       <div id="neural-hero">${neuralSceneMarkup()}</div>
     </div>
