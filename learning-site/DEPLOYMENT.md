@@ -1,5 +1,15 @@
 # 发布记录与更新方式
 
+## 2026-12-08 V9.0.1 公开开源推广与 README 导览（Apache-2.0 · `PUBLIC`）
+
+- 地址：<https://carljings.top/minimind/?v=9.0.1> · GitHub：<https://github.com/carljings/minimind-site>（已设为公开仓）。
+- 当前版本：`/var/www/minimind/releases/20261208-1526-v9.0.1/`（保留 `20261208-1519-v9.0`、`20261208-1441-v8.2` 等历史版本可一键回滚）。
+- 贴合瑞士科学铜版双主题与严格 CSP（零内联样式/事件），补齐站群统一开源推广体验：
+  - 顶部 60px Masthead 新增轻量 GitHub「`开源 · Star`」直达胶囊（移动端导航栏追加 `★ 开源`）。
+  - 首页底部与阅读页章节底部（`#/read/*`）新增瑞士铜版双细线开源支持卡（`.oss-card.has-reg-marks`），展示 `github.com/carljings/minimind-site`，提供「点亮 Star ⭐」与「关注 `@carljings` ❤️」直达按钮并致谢上游 `jingyaogong/minimind`（Apache-2.0）。
+  - 页脚补充 `开源 · Star` / `@carljings` / `上游 MiniMind` 外链；仓库根目录 `README.md` 顶部新增 V9.0 交互式学习站导览与本地启动命令（保留完整上游 README）。
+- 产物：`index-DY7yiZps.js`（`1,671.46 kB` / `526.42 kB gzip`）、`index-Cu__AlSv.css`（`162.49 kB` / `27.15 kB gzip`）；`102/102` `sha256sum -c` 通过，`0` 个 `._*`，`index.html` SHA-256 `a51203181caaa99d87577890343ba55e9c43b90dfb63a4ed270c6a4a913c64c2`；`ymq-h5` / `earthcore` / Nginx 哈希零变化。
+
 ## 2026-12-08 V9.0 旗舰版：Distill.pub 正文原位直嵌 + 课程顺理 + 4 台新仪器（`19` Labs / `40` 铜版 Mermaid）
 
 - 地址：<https://carljings.top/minimind/?v=9.0> · <https://carljings.top/minimind/?v=9.0#/labs> · <https://carljings.top/minimind/?v=9.0#/read/c-02-0>。

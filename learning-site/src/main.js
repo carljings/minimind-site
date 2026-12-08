@@ -60,9 +60,31 @@ const icons = {
   server: 'M3 5h18v5H3zm0 9h18v5H3zM7 7.5h.01M7 16.5h.01',
   bookmark: 'M6 3h12v18l-6-4-6 4z',
   zoom: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zm5 12 4 4M11 8v6M8 11h6',
+  star: 'm12 2.5 2.93 5.94 6.56.95-4.74 4.62 1.12 6.53L12 17.45l-5.87 3.09 1.12-6.53L2.51 9.39l6.56-.95z',
+  heart: 'M12 20.4s-7.5-4.6-9.5-9.1C1 7.9 3.2 4.5 6.8 4.5c2.1 0 3.7 1.1 5.2 2.9 1.5-1.8 3.1-2.9 5.2-2.9 3.6 0 5.8 3.4 4.3 6.8-2 4.5-9.5 9.1-9.5 9.1z',
 };
 const icon = (name, cls = '') =>
   `<svg class="icon ${cls}" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${icons[name] || icons.book}"/></svg>`;
+const githubMark = (cls = '') =>
+  `<svg class="icon icon-gh ${cls}" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.01-.02-1.99-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.05 11.05 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14 0 1.54-.01 2.79-.01 3.17 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>`;
+const OSS_REPO_URL = 'https://github.com/carljings/minimind-site';
+const OSS_AUTHOR_URL = 'https://github.com/carljings';
+const UPSTREAM_REPO_URL = 'https://github.com/jingyaogong/minimind';
+
+function ossSupportCardMarkup(variant = 'home') {
+  const isReader = variant === 'reader';
+  return `<aside class="oss-card has-reg-marks ${isReader ? 'is-reader' : 'is-home'}" aria-label="开源仓库与支持">
+    <div class="oss-card-copy">
+      <span class="oss-kicker">${githubMark()}OPEN SOURCE · APACHE-2.0 · <code>github.com/carljings/minimind-site</code></span>
+      <h3>${isReader ? '读完这一节有收获？欢迎到 GitHub 点亮 Star ⭐ 支持开源' : '本站全部教程与 19 台交互仪器已完整开源'}</h3>
+      <p>如果这份学习手册帮你把大模型原理真正看透，欢迎前往 <a href="${OSS_REPO_URL}" target="_blank" rel="noopener noreferrer">carljings/minimind-site</a> 点亮 <strong>Star ⭐ / 爱心 ❤️</strong> 支持，并关注作者 <a href="${OSS_AUTHOR_URL}" target="_blank" rel="noopener noreferrer">@carljings</a> 获取后续更新。致谢上游 <a href="${UPSTREAM_REPO_URL}" target="_blank" rel="noopener noreferrer">jingyaogong/minimind</a>（Apache-2.0）。</p>
+    </div>
+    <div class="oss-card-actions">
+      <a class="button primary oss-star-btn" href="${OSS_REPO_URL}" target="_blank" rel="noopener noreferrer">${icon('star')}点亮 Star ⭐</a>
+      <a class="button ghost oss-follow-btn" href="${OSS_AUTHOR_URL}" target="_blank" rel="noopener noreferrer">${icon('heart')}关注 @carljings</a>
+    </div>
+  </aside>`;
+}
 
 // 迁移 V6 旧版 localStorage 阅读进度（n-* → c-XX-Y）
 let completed = new Set();
@@ -133,7 +155,7 @@ root.innerHTML = `<div class="app-shell">
         <button type="button" class="search-trigger" id="search-trigger" aria-label="全文搜索（${isMac ? '⌘K' : 'Ctrl+K'}）" aria-haspopup="dialog">
           ${icon('search')}<span>搜索章节、源码…</span><kbd>${isMac ? '⌘K' : 'Ctrl K'}</kbd>
         </button>
-        <a class="icon-button masthead-github" href="https://github.com/jingyaogong/minimind" target="_blank" rel="noopener noreferrer" aria-label="打开 MiniMind GitHub 仓库" title="GitHub: jingyaogong/minimind">${icon('external')}</a>
+        <a class="masthead-github" href="${OSS_REPO_URL}" target="_blank" rel="noopener noreferrer" aria-label="前往 GitHub 开源仓库点亮 Star" title="GitHub 开源：carljings/minimind-site">${githubMark()}<span>开源 · Star</span></a>
       </div>
     </div>
   </header>
@@ -143,15 +165,18 @@ root.innerHTML = `<div class="app-shell">
     <a href="#/labs" data-nav="labs">实验室 (${labCount})</a>
     <a href="#/training" data-nav="training">GPU 实训</a>
     <a href="#/source" data-nav="source">源码 (${srcCount})</a>
+    <a class="mobile-nav-oss" href="${OSS_REPO_URL}" target="_blank" rel="noopener noreferrer">★ 开源</a>
   </nav>
   <main id="content" tabindex="-1"></main>
   <footer class="site-footer">
     <div class="site-footer-inner">
-      <span class="site-footer-meta">MINIMIND EDITION 9.0 · UPSTREAM ${esc(content.upstream?.commit || '96de892')} · ${content.groups.length} PARTS / ${content.lessons.length} CHAPTERS</span>
+      <span class="site-footer-meta">MINIMIND EDITION 9.0 · APACHE-2.0 · UPSTREAM ${esc(content.upstream?.commit || '96de892')} · ${content.groups.length} PARTS / ${content.lessons.length} CHAPTERS</span>
       <div class="site-footer-links">
-        <a href="${base}learning-notes.md" download="MiniMind学习笔记.md">下载历史原始笔记</a>
+        <a href="${OSS_REPO_URL}" target="_blank" rel="noopener noreferrer" class="footer-oss-link">${githubMark()}开源 · Star</a>
+        <a href="${OSS_AUTHOR_URL}" target="_blank" rel="noopener noreferrer">@carljings</a>
+        <a href="${UPSTREAM_REPO_URL}" target="_blank" rel="noopener noreferrer">上游 MiniMind</a>
+        <a href="${base}learning-notes.md" download="MiniMind学习笔记.md">下载原始笔记</a>
         <a href="#/source">源码浏览器</a>
-        <a href="#/training">Colab 实训</a>
         <a href="https://carljings.top/nav/">carljings.top ${icon('external')}</a>
       </div>
     </div>
@@ -484,6 +509,10 @@ function homeMarkup() {
         <a class="button ghost" href="${base}learning-notes.md" download="MiniMind学习笔记.md">下载历史原始笔记 ${icon('arrow')}</a>
       </div>
     </div>
+  </section>
+
+  <section class="home-section home-oss-section">
+    ${ossSupportCardMarkup('home')}
   </section>`;
 }
 
@@ -931,6 +960,8 @@ function readerMarkup(id, redirectedFrom = '') {
           ${icon('check')}${completed.has(id) ? '已读 · 点击取消' : '标记本节已读'}
         </button>
       </div>
+
+      ${ossSupportCardMarkup('reader')}
 
       <nav class="lesson-pagination" aria-label="上下节导航">
         ${prev ? `<a href="${navTo(prev.id)}"><small>${esc(prevLabel)}</small><strong>${esc(prev.title)}</strong></a>` : '<span></span>'}

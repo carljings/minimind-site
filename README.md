@@ -1,3 +1,20 @@
+> ### 📚 MiniMind 大模型交互式学习站（Edition V9.0 · Distill.pub 旗舰版）
+>
+> 本仓库 [`carljings/minimind-site`](https://github.com/carljings/minimind-site) 基于上游 [`jingyaogong/minimind`](https://github.com/jingyaogong/minimind)（Apache-2.0，同步至 `@96de892`）扩展构建，**完整开源**。
+>
+> - **🌐 在线体验**：<https://carljings.top/minimind/>
+> - **📖 32 篇精编双轨教程（~216k 字）**：6 大篇（起步与分词 → 预训练与 Transformer → SFT 对话与协议 → 对齐与 RL → vLLM 推理与部署 → Colab 实训与 2026-12 前沿），每篇融合直觉类比、手算推导与真实源码行号对照；**40 张 Mermaid 流程图**统一装裱铜版图框。
+> - **🔬 19 台瑞士铜版全景 SVG 交互仪器**：按 5 大教学阶段分组，其中 **19 处原位直嵌于章节正文**（覆盖 UTF-8/BPE、Transformer Block & RoPE、QKV 4 维精确手算、MHA/GQA/MQA、训练闭环、LR 相位圆、显存账本、ChatML & Tool Call 控制符、Label Mask、LoRA 低秩旁路、DPO、PPO/GRPO/CISPO/GSPO、KV Cache、vLLM PagedAttention、Qwen4 3:1 混合架构与开源前沿图谱）。
+> - **📊 Colab Tesla T4 真实四阶段训练实录 & 22 个 Python 源码浏览器**：100% 读取实测 JSON 日志，根目录原始 `学习笔记.md` 保持只读归档。
+> - **⭐ 支持作者**：如果这套交互式教程对你有帮助，欢迎为 [`carljings/minimind-site`](https://github.com/carljings/minimind-site) 点亮 **Star** 并关注 [@carljings](https://github.com/carljings)！同时衷心致谢 [@jingyaogong](https://github.com/jingyaogong) 开源的优秀上游项目 `MiniMind`（以下保留上游原始 README）。
+>
+> ```bash
+> # 本地启动交互式学习站（learning-site/）
+> cd learning-site && npm ci && npm run dev
+> ```
+
+---
+
 <div align="center">
 
 ![logo](./images/logo.png)
