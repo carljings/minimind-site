@@ -1,4 +1,4 @@
-// 原笔记保持只读不改；构建期合入 extra-chapters/*.md（RLHF / Qwen4 / Colab），并复制教学素材与核心 Python 源码。
+// 原笔记保持只读不改；构建期合入 extra-chapters/*.md（RLHF / Qwen4 / Colab / vLLM 推理），并复制教学素材与核心 Python 源码。
 import { readFile, writeFile, mkdir, cp, readdir, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -16,7 +16,8 @@ const groups = [
   { id: 'rlhf', number: '04', title: 'RLHF 与后训练全家桶', short: 'RLHF · 对齐', description: 'PPO、DPO、GRPO、CISPO、蒸馏与 Agentic RL 逐行拆解。', icon: 'spark' },
   { id: 'qwen', number: '05', title: '2026-12 前沿开源全景', short: '前沿 · 千问4', description: 'Qwen4、Kimi K3.1、DeepSeek V4.1、GLM-5.3 与 GSPO 全拆解。', icon: 'orbit' },
   { id: 'colab', number: '06', title: 'Colab 真实训练实录', short: '实训报告', description: '调用 Google Colab GPU 跑通四阶段真实训练曲线与复盘。', icon: 'gpu' },
-  { id: 'reference', number: '07', title: '能力与资料索引', short: '拓展阅读', description: '词表调研、训练路线与能力评估的补充笔记。', icon: 'book' },
+  { id: 'inference', number: '07', title: '推理引擎与 vLLM 原理', short: '推理 · vLLM', description: '模型文件、vLLM 加载与显存拆解、Prefill/Decode、无状态 Session 与 PagedAttention。', icon: 'server' },
+  { id: 'reference', number: '08', title: '能力与资料索引', short: '拓展阅读', description: '词表调研、训练路线与能力评估的补充笔记。', icon: 'book' },
 ];
 
 const lessons = [];
@@ -56,6 +57,7 @@ const extraSpecs = [
   { file: 'rlhf.md', group: 'rlhf', badge: 'V6 新增 · 2026-12' },
   { file: 'qwen4.md', group: 'qwen', badge: 'V6 新增 · 2026-12' },
   { file: 'colab.md', group: 'colab', badge: 'V6 实训 · 2026-12' },
+  { file: 'vllm-inference.md', group: 'inference', badge: 'V6 新增 · 2026-12' },
 ];
 for (const spec of extraSpecs) {
   const full = path.join(site, 'extra-chapters', spec.file);
@@ -72,7 +74,7 @@ for (const spec of extraSpecs) {
   for (const line of text.split('\n')) {
     const marker = line.match(/^\s*(`{3,}|~{3,})/);
     if (marker) { if (!efence) efence = marker[1][0]; else if (marker[1][0] === efence) efence = null; }
-    const sub = !efence && line.match(/^### ((?:19|20|21)\.\d+) (.+)$/);
+    const sub = !efence && line.match(/^### ((?:19|20|21|22)\.\d+) (.+)$/);
     if (sub) {
       pushItem();
       item = {
@@ -216,8 +218,9 @@ const manifest = {
   upstream,
   sourceHash: createHash('sha256').update(raw).digest('hex'),
   builtAt: new Date().toISOString(),
-  sourceNote: '原笔记 §1–§18 保持原文不变；§19–§21 为 V6 新增 RLHF / Qwen4 / Colab 实训章节。',
+  sourceNote: '原笔记 §1–§18 保持原文不变；§19–§22 为 V6 新增 RLHF / Qwen4 / Colab 实训 / vLLM 推理原理章节。',
 };
 await writeFile(path.join(site, 'src/content.json'), JSON.stringify(manifest));
 await writeFile(path.join(site, 'public/learning-notes.md'), notes);
-console.log(`已生成 ${lessons.length} 篇阅读笔记（含 13 篇 V6 新增），${groups.length} 个学习分组，${sources.length} 个核心源码文件；原 学习笔记.md 零改动。`);
+const v6Count = lessons.filter(l => l.origin === 'v6').length;
+console.log(`已生成 ${lessons.length} 篇阅读笔记（含 ${v6Count} 篇 V6 新增），${groups.length} 个学习分组，${sources.length} 个核心源码文件；原 学习笔记.md 零改动。`);

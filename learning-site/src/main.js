@@ -42,6 +42,7 @@ const icons = {
   spark: 'M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z',
   scale: 'M12 3v18M5 7h14M6 7l-3 7h6zm12 0l-3 7h6z',
   gpu: 'M4 7h16v10H4zM8 10h8v4H8zM7 4v3m5-3v3m5-3v3M7 17v3m5-3v3m5-3v3',
+  server: 'M3 5h18v5H3zm0 9h18v5H3zM7 7.5h.01M7 16.5h.01',
 };
 const icon = (name, cls = '') => `<svg class="icon ${cls}" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${icons[name] || icons.book}"/></svg>`;
 const navTo = id => `#/read/${id}`;
@@ -57,7 +58,7 @@ root.innerHTML = `<div id="read-meter" aria-hidden="true"><i></i></div>
 <div class="sidebar-scrim"></div>
 <aside class="sidebar" aria-label="章节导航">
   <a class="brand" href="#/"><img src="${base}favicon.svg" alt="" width="36" height="36"/><div>MiniMind<span>全链路手册</span></div><span class="brand-dot"></span></a>
-  <div class="sidebar-search">${icon('search')}<input id="lesson-search" type="search" aria-label="搜索学习笔记" placeholder="搜索 RLHF、Qwen4、Token…" /><kbd class="search-kbd" aria-hidden="true">/</kbd></div>
+  <div class="sidebar-search">${icon('search')}<input id="lesson-search" type="search" aria-label="搜索学习笔记" placeholder="搜索 RLHF、Qwen4、vLLM…" /><kbd class="search-kbd" aria-hidden="true">/</kbd></div>
   <nav id="navigation"></nav>
   <div class="sidebar-bottom">
     <span class="small-label">从小模型到前沿旗舰。</span>
@@ -114,7 +115,7 @@ function drawNav() {
       if (!ls.length) return '';
       const open = search || ls.some(l => l.id === r.id) || (r.type === 'home' && (g.id === 'tokens' || g.id === 'rlhf'));
       return `<details class="nav-group" ${open ? 'open' : ''}>
-        <summary><span class="group-number">${g.number}</span>${g.short}${g.id === 'rlhf' || g.id === 'colab' ? '<em class="nav-new">NEW</em>' : ''}${icon('chevron', 'group-chevron')}</summary>
+        <summary><span class="group-number">${g.number}</span>${g.short}${g.id === 'rlhf' || g.id === 'colab' || g.id === 'inference' ? '<em class="nav-new">NEW</em>' : ''}${icon('chevron', 'group-chevron')}</summary>
         <div class="nav-lessons">${ls.map(l => `<a class="nav-lesson ${l.id === r.id ? 'active' : ''}" href="${navTo(l.id)}" ${l.id === r.id ? 'aria-current="page"' : ''}><span class="lesson-dot ${completed.has(l.id) ? 'complete' : ''}"></span><span>${esc(l.title)}</span></a>`).join('')}</div>
       </details>`;
     }).join('')}
@@ -128,6 +129,7 @@ function courseSketch(id) {
   if (id === 'sft') return `<div class="course-art art-labels" aria-hidden="true"><span>user</span><i></i><span>assistant</span><b>LOSS</b></div>`;
   if (id === 'rlhf') return `<div class="course-art art-rlhf" aria-hidden="true"><b class="good">↑ y_w</b><div class="art-bars"><i style="--h:88%"></i><i style="--h:68%"></i><i style="--h:42%"></i><i style="--h:24%"></i></div><b class="bad">↓ y_l</b></div>`;
   if (id === 'qwen') return `<div class="course-art art-qwen" aria-hidden="true">${Array.from({ length: 8 }, (_, i) => `<i class="${i % 4 === 3 ? 'qsa' : 'dlt'}"></i>`).join('')}<span>3:1</span></div>`;
+  if (id === 'inference') return `<div class="course-art art-inference" aria-hidden="true"><b class="kv-shared">P1 共享</b><i>P5</i><i>P4</i><i>P2</i><span>PagedAttn · 64 tok</span></div>`;
   return `<div class="course-art art-colab" aria-hidden="true"><svg viewBox="0 0 120 42"><polyline points="4,8 22,19 42,24 66,29 90,32 116,35" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="116" cy="35" r="3" fill="currentColor"/></svg><span>L4 · GPU</span></div>`;
 }
 
@@ -140,10 +142,11 @@ const pipelineSteps = [
   { no: '04', name: 'DPO / PPO', sub: '人类偏好 RLHF', href: '#/read/n-19-1' },
   { no: '05', name: 'GRPO / GSPO', sub: 'CISPO · RLVR', href: '#/read/n-19-4' },
   { no: '06', name: 'Qwen4 3:1', sub: '256E MoE · 1M', href: '#/read/n-20-2' },
+  { no: '07', name: 'vLLM 推理', sub: '加载 · PagedAttn', href: '#/read/n-22-1' },
 ];
 
 function home() {
-  const mainGroups = content.groups.slice(0, 6);
+  const mainGroups = content.groups.filter(g => g.id !== 'reference');
   const refLessons = content.lessons.filter(l => l.group === 'reference');
   const srcCount = (content.sources || []).length;
   const compactLabs = experiments.filter(x => x.id !== 'rl-algo' && x.id !== 'qwen4' && x.id !== 'frontier');
@@ -176,10 +179,10 @@ function home() {
   </nav>
 
   <section class="learning-path">
-    <div class="section-heading"><h2>完整探索路径<span>Learning paths · 01–06</span></h2><a class="text-button" href="${navTo('n-1')}">从头开始 ${icon('arrow')}</a></div>
+    <div class="section-heading"><h2>完整探索路径<span>Learning paths · 01–07</span></h2><a class="text-button" href="${navTo('n-1')}">从头开始 ${icon('arrow')}</a></div>
     <div class="course-grid v6-grid-6">${mainGroups.map(g => {
       const ls = content.lessons.filter(l => l.group === g.id);
-      const isNew = g.id === 'rlhf' || g.id === 'colab';
+      const isNew = g.id === 'rlhf' || g.id === 'colab' || g.id === 'inference';
       return `<a class="course-card course-${g.id}" href="${navTo(ls[0].id)}">
         <div class="course-top-row"><span class="course-number">${g.number}</span>${isNew ? '<em class="v6-card-badge">V6 新增</em>' : g.id === 'qwen' ? '<em class="v6-card-badge">2026-12</em>' : ''}</div>
         ${courseSketch(g.id)}
@@ -188,7 +191,7 @@ function home() {
       </a>`;
     }).join('')}</div>
     <div class="reference-strip">
-      <div class="reference-head"><span>07</span><strong>能力与资料索引</strong><small>${refLessons.length} 篇拓展阅读</small></div>
+      <div class="reference-head"><span>08</span><strong>能力与资料索引</strong><small>${refLessons.length} 篇拓展阅读</small></div>
       <div class="reference-chips">
         <a href="#/read/n-9">词表对比 §9</a>
         <a href="#/read/n-10">词表调研 §10</a>
@@ -317,6 +320,7 @@ const chapterLab = {
   'n-19-1': 'rl-algo', 'n-19-2': 'rl-algo', 'n-19-3': 'dpo', 'n-19-4': 'rl-algo', 'n-19-6': 'colab-run',
   'n-20-1': 'qwen4', 'n-20-2': 'qwen4', 'n-20-3': 'rl-algo', 'n-20-4': 'qwen4', 'n-20-5': 'frontier',
   'n-21-1': 'colab-run', 'n-21-2': 'colab-run',
+  'n-22-1': 'tokens', 'n-22-2': 'qwen4', 'n-22-3': 'sampling', 'n-22-4': 'cache', 'n-22-5': 'cache',
 };
 const figures = {
   'n-15-10': ['learn-training-loop.svg', '一次训练，从原始文本到参数更新'],

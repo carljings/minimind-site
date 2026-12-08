@@ -1,5 +1,14 @@
 # 发布记录与更新方式
 
+## 2026-12-08 V6.4 新增「07 推理引擎与 vLLM 原理」（§22.1–§22.5）
+
+- 地址：<https://carljings.top/minimind/#/read/n-22-1>（强刷可用 <https://carljings.top/minimind/?v=6.4>）。
+- 当前版本：`/var/www/minimind/releases/20261208-1039-v6.4/`（保留 `20261206-2246-v6.3` 及更早版本可回滚）。
+- 保持原 `学习笔记.md` 零改动，通过 `extra-chapters/vllm-inference.md` 接入 **5 篇独立阅读笔记（`§22.1`–`§22.5` / `n-22-1`–`n-22-5`）**，全站 `56 → 61 篇`、`7 → 8 个`分组（`07 推理 · vLLM`，原 `reference` 顺延为 `08`）：
+  - 新增 `4` 张 200 DPI 原理配图（`notes_images/vllm_fig5~8*.png`）与 `6` 张 Mermaid 流程图（`n-22-1..4` 各 1 张，`n-22-5` 2 张），深/浅双主题自适应浅底圆角相框。
+  - 首页第 7 张卡片 `course-inference` 在桌面端横跨 3 列全宽（`1293.98px`，避免 3 列网格孤行），顶部链路新增 `07 vLLM 推理`，各篇联动现有交互实验（`tokens` / `qwen4` / `sampling` / `cache`）。
+- 102 个构建文件（`dist/` `8.2M`）在服务器 `sha256sum -c` 全量核验通过后原子切换，`index.html` 哈希 `da60c8329732dac8d5fbdd8f39f022d244901e51bcb9e27bc0c8a9b497a529c3`；`/`（`4d915be5...`）、`/earthcore/`（`8ba66baa...`）与 Nginx 配置（`fde49f08...`）发布前后哈希完全一致。本地预览（含深浅双主题、`390×844` 移动端零横向溢出）及公网 `https://carljings.top/minimind/?v=6.4` 浏览器复检均 0 控制台错误、0 失败请求、4/4 PNG HTTP 200、6/6 Mermaid SVG 正常渲染。
+
 ## 2026-12-06 V6.3 Colab 真实训练实录「GPU 飞行记录仪」升级
 
 - 地址：<https://carljings.top/minimind/#/training>（Lab 11 <https://carljings.top/minimind/#/lab/colab-run> 同步升级；强刷可用 <https://carljings.top/minimind/?v=6.3#/training>）。
