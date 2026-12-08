@@ -1,5 +1,23 @@
 # 发布记录与更新方式
 
+## 2026-12-08 V8.2 补全 Transformer 基础架构、QKV 手算与多头注意力（`§2.0` + `Lab 13–15`）
+
+- 地址：<https://carljings.top/minimind/?v=8.2#/read/c-02-0> · <https://carljings.top/minimind/?v=8.2#/labs>。
+- 当前版本：`/var/www/minimind/releases/20261208-1441-v8.2/`（保留 `20261208-1415-v8.1`、`20261208-1217-v8.0`、`20261208-1134-v7.1`、`20261208-1121-v7.0`、`20261208-1039-v6.4` 可一键回滚）。
+- **新增独立基础精编章节 `§2.0`**（[chapters/02-pretrain/c-02-0.md](chapters/02-pretrain/c-02-0.md)，全书 `31 → 32` 篇、`~215k` 字，保留 `§2.1–2.6` 编号零断链、`61/61` 旧 `n-*` 重定向完整）：
+  - RNN 串行瓶颈 → Self-Attention `O(1)` 直连；2017 三大家族（Encoder-Decoder / Encoder-Only / Decoder-Only）与 6 处零件换代；
+  - Embedding 与 **RoPE 相对位置旋转推导**（`⟨R(m)q, R(n)k⟩ = qᵀ R(n−m) k`，`(5,2)/(8,5)/(12,9)` 点积恒为 `0.500969`）；
+  - **Self-Attention 与 Q / K / V 完整 4 维数字手算**（`W_q/W_k/W_v` 破除 `x·xᵀ` 对称性，`吃 3.32 > 苹果 3.04`，`Softmax = [10.0%, 15.8%, 39.7%, 34.5%]`）；
+  - **`÷ √d_k` 方差推导**（`Var(q·k) = d_k`）与饱和梯度对比；
+  - **多头注意力（MHA / GQA / MQA / MLA）与 `Concat + o_proj (W_o)` 跨头融合**、残差流与 SwiGLU FFN 精确参数账本（单层 `7,374,528`：Attn `24.0%` / SwiGLU `76.0%`，总计 `63.912M`）+ 3 张 Mermaid 图 + 5 道自测题；并在 [c-02-2.md](chapters/02-pretrain/c-02-2.md) 顶部建立双向导读衔接。
+- **新增 3 台瑞士铜版全景 SVG 交互仪器**（新增 [src/labs-transformer.js](src/labs-transformer.js)，全站 `12 → 15` 台，`#/labs` 正好 **`5×3` 满行等高 `224.61px`**，首页 `3 + 4×3` 满行，保留 `Lab 01–12` 原编号零断链）：
+  - `Lab 13 · FIG. L13`（`#/lab/transformer`）：3 Tab —— **Decoder Block 全解剖**（Pre-Norm vs Post-Norm 残差高速路 + SwiGLU 双支路 + 参数占比条）、**三大家族与 2017→2026 演进**、**RoPE 二维旋转相位**（3 单位圆盘 + `m/n` 滑杆 + `同时平移 m+3, n+3` 验证点积不变）。
+  - `Lab 14 · FIG. L14`（`#/lab/qkv`）：**Q / K / V 矩阵投影与缩放点积手算**（5 段 4 维精确算术管线 + 独立 `W_q/W_k/W_v` vs 对称 `x·xᵀ` 对照 + `÷ √d_k` 开关与模拟维度 `d_k ∈ {4..256}` 饱和警报）。
+  - `Lab 15 · FIG. L15`（`#/lab/mha-gqa`）：**多头注意力 MHA · GQA · MQA**（`768→8×96` 切片、`repeat_kv` 共享映射、Query=「它」4 组代表头弧线叠加 / 单头聚焦、`Concat + W_o` 交叉融合网 + `32K` KV 显存实算 `768 / 384 / 96 MiB`）。
+- **产物体积与校验**：
+  - `index-B5csbHUF.js`：`1,606.82 kB`（`507.68 kB gzip`，较 V7.0 Three.js 仍小 `−238 kB`）；`index-CZKcqxRB.css`：`150.63 kB`（`25.65 kB gzip`）。
+  - `102/102` 文件 `sha256sum -c` 通过，`0` 个 `._*` 文件；`index.html` SHA-256 `821c7504c014a5aa0341cfc63fc4dcbaf61c5ad40f35bd6c0899a59ee893d4ae`；`ymq-h5` / `earthcore` / Nginx 配置哈希零变化。
+
 ## 2026-12-08 V8.1 交互实验室全面升级「瑞士科学铜版全景 SVG 仪器」
 
 - 地址：<https://carljings.top/minimind/#/labs>（强刷可用 <https://carljings.top/minimind/?v=8.1#/labs>）。

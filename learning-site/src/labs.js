@@ -8,6 +8,7 @@ import {
   plateDefs, plateChrome, plateWrap, crosshair, createPulseRunner,
 } from './svg-plate.js';
 import { mountDpoLab, mountRlAlgoLab, mountQwen4Lab, mountFrontierLab } from './labs-v6.js';
+import { mountTransformerLab, mountQkvLab, mountMhaGqaLab } from './labs-transformer.js';
 import { mountTrainingView } from './training-view.js';
 
 export const experiments = [
@@ -23,6 +24,9 @@ export const experiments = [
   { id: 'qwen4', no: '10', title: 'Qwen4-35B-A3B 混合架构与 256 专家路由', short: 'Qwen4 混合架构', tag: '3:1 HYBRID / 256E MOE', description: '可点击 40 层 3:1 全脊柱、256→8 扇形路由与 1M 显存缩放双曲线。', lesson: 'c-06-4' },
   { id: 'colab-run', no: '11', title: 'Colab 四阶段真实训练曲线回放', short: 'Colab 实训回放', tag: 'REAL GPU TELEMETRY', description: '回放 Pretrain → SFT → DPO → RLVR 真实 GPU 指标、比率偏差与生成对比。', lesson: 'c-06-2' },
   { id: 'frontier', no: '12', title: '2026-12 全球开源模型前沿图谱', short: '开源前沿图谱', tag: 'AA INDEX v5.0.2', description: '全景散点 + Pareto 效率前沿 + 右侧标本卡，对比 19 个前沿开源模型。', lesson: 'c-06-5' },
+  { id: 'transformer', no: '13', isNew: true, title: 'Transformer 架构全景与 RoPE 旋转', short: 'Block 与 RoPE', tag: 'DECODER / PRE-NORM / ROPE', description: '解剖单层 Block、对比 Pre/Post-Norm 与三大家族，拖动 m/n 验证 RoPE 相对旋转。', lesson: 'c-02-0' },
+  { id: 'qkv', no: '14', isNew: true, title: 'Q / K / V 矩阵投影与缩放点积手算', short: 'QKV 点积手算', tag: 'QKV / SOFTMAX / √d_k', description: '4 维精确小数逐步演算 Q·Kᵀ → ÷√d_k → Softmax → ×V，对比不缩放饱和与 x·xᵀ。', lesson: 'c-02-0' },
+  { id: 'mha-gqa', no: '15', isNew: true, title: '多头注意力：MHA · GQA · MQA', short: '多头与 GQA', tag: 'MHA / GQA / MQA / W_O', description: '切换 8Q:8KV / 8Q:4KV / 8Q:1KV，看 768d 切片、repeat_kv、8 头弧线与 W_o 融合。', lesson: 'c-02-0' },
 ];
 
 // =========================================================================
@@ -2011,6 +2015,9 @@ export function mountLab(root, id) {
   if (id === 'rl-algo') return mountRlAlgoLab(root);
   if (id === 'qwen4') return mountQwen4Lab(root);
   if (id === 'frontier') return mountFrontierLab(root);
+  if (id === 'transformer') return mountTransformerLab(root);
+  if (id === 'qkv') return mountQkvLab(root);
+  if (id === 'mha-gqa') return mountMhaGqaLab(root);
   if (id === 'colab-run') {
     let alive = true, stopInner = () => {};
     root.innerHTML = '<div id="training-stage-root"><p class="v6-loading">正在读取训练报告…</p></div>';

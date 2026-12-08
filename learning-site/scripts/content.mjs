@@ -35,7 +35,7 @@ const groups = [
     title: '预训练与 Transformer',
     short: '预训练',
     subtitle: '从下一个 Token 预测中涌现语言与知识',
-    description: '深入 RMSNorm、RoPE、GQA、SwiGLU、交叉熵、反向传播、学习率调度与多卡 DDP 显存账本。',
+    description: '从零讲透 Transformer 演进、QKV 缩放点积手算、多头 MHA/GQA、RMSNorm、RoPE、SwiGLU、反向传播与显存账本。',
     icon: 'layers',
   },
   {

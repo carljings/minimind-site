@@ -147,7 +147,7 @@ root.innerHTML = `<div class="app-shell">
   <main id="content" tabindex="-1"></main>
   <footer class="site-footer">
     <div class="site-footer-inner">
-      <span class="site-footer-meta">MINIMIND EDITION 8.0 · UPSTREAM ${esc(content.upstream?.commit || '96de892')} · ${content.groups.length} PARTS / ${content.lessons.length} CHAPTERS</span>
+      <span class="site-footer-meta">MINIMIND EDITION 8.2 · UPSTREAM ${esc(content.upstream?.commit || '96de892')} · ${content.groups.length} PARTS / ${content.lessons.length} CHAPTERS</span>
       <div class="site-footer-links">
         <a href="${base}learning-notes.md" download="MiniMind学习笔记.md">下载历史原始笔记</a>
         <a href="#/source">源码浏览器</a>
@@ -317,11 +317,11 @@ function homeMarkup() {
   return `<section class="hero-broadsheet">
     <div class="hero-masthead-row">
       <div class="hero-copy">
-        <span class="hero-issue"><i aria-hidden="true"></i>EDITION 8.0 · 6 PARTS · ${content.lessons.length} CHAPTERS · UPSTREAM ${esc(content.upstream?.commit || '96de892')}</span>
+        <span class="hero-issue"><i aria-hidden="true"></i>EDITION 8.2 · 6 PARTS · ${content.lessons.length} CHAPTERS · UPSTREAM ${esc(content.upstream?.commit || '96de892')}</span>
         <h1>从 <span class="token-type" tabindex="0" title="MiniMind-3 真实 BPE 切分：To #1671 · k #110 · en #327"><span class="tt-piece"><b>To</b><sub>1671</sub></span><span class="tt-piece"><b>k</b><sub>110</sub></span><span class="tt-piece"><b>en</b><sub>327</sub></span></span> 到推理引擎，<br/>把大模型彻底读透。</h1>
       </div>
       <div class="hero-aside">
-        <p class="hero-lead">以 64M MiniMind-3 真实 PyTorch 源码为骨架，融合直觉类比、手算账本与 12 个交互实验，一气贯通分词、Transformer 预训练、SFT、RLHF、vLLM 部署与 Qwen4 前沿架构。</p>
+        <p class="hero-lead">以 64M MiniMind-3 真实 PyTorch 源码为骨架，融合直觉类比、手算账本与 ${labCount} 台铜版交互实验，一气贯通分词、Transformer（QKV / 多头 / RoPE）、SFT、RLHF、vLLM 与 Qwen4。</p>
         <div class="hero-actions">
           <a class="button primary" href="${navTo(resumeLesson.id)}">${icon('book')}${hasResume ? `继续阅读 §${esc(resumeLesson.number)}` : '开始阅读 §1.1'} ${icon('arrow')}</a>
           <a class="button ghost" href="#/labs">${icon('flask')}${labCount} 个实验室</a>
@@ -615,6 +615,40 @@ function labEmblem(id) {
         <line x1="56" y1="4" x2="56" y2="26" class="em-line-w" stroke-dasharray="2 2" />
         <circle cx="56" cy="21" r="2.2" class="em-dot-a" />
       </svg>`;
+    case 'transformer':
+      return `<svg class="lab-emblem" viewBox="0 0 88 30" aria-hidden="true">
+        <line x1="4" y1="8" x2="84" y2="8" class="em-line-ok" stroke-width="1.6" />
+        <path d="M12 8 C12 22,14 22,20 22 L42 22 C46 22,46 14,46 8" class="em-line" fill="none" />
+        <rect x="20" y="17" width="18" height="9" rx="1" class="em-fill-a" />
+        <circle cx="46" cy="8" r="2.6" class="em-dot-ok" />
+        <path d="M54 8 C54 22,56 22,60 22 L76 22 C78 22,78 14,78 8" class="em-line-w" fill="none" />
+        <rect x="60" y="17" width="14" height="9" rx="1" class="em-fill-w" />
+        <circle cx="78" cy="8" r="2.6" class="em-dot-ok" />
+      </svg>`;
+    case 'qkv':
+      return `<svg class="lab-emblem" viewBox="0 0 88 30" aria-hidden="true">
+        <rect x="3" y="10" width="9" height="10" rx="1" class="em-box" />
+        <path d="M12 15 L22 6 M12 15 L22 15 M12 15 L22 24" class="em-muted" fill="none" />
+        <rect x="22" y="3" width="13" height="6" rx="1" class="em-fill-a" />
+        <rect x="22" y="12" width="13" height="6" rx="1" class="em-fill-w" />
+        <rect x="22" y="21" width="13" height="6" rx="1" class="em-fill-ok" />
+        <path d="M35 6 C46 6,46 14,56 14 M35 15 L56 14" class="em-line" fill="none" />
+        <rect x="56" y="10" width="11" height="8" rx="1" class="em-box-w" />
+        <path d="M67 14 L75 15 M35 24 C56 24,62 15,75 15" class="em-line-ok" fill="none" />
+        <rect x="75" y="9" width="10" height="12" rx="1.5" class="em-fill-ok" />
+      </svg>`;
+    case 'mha-gqa':
+      return `<svg class="lab-emblem" viewBox="0 0 88 30" aria-hidden="true">
+        ${[0, 1, 2, 3].map(i => `<rect x="4" y="${3 + i * 6.5}" width="11" height="4.5" rx="0.8" class="${i < 2 ? 'em-fill-ok' : 'em-fill-a'}" />`).join('')}
+        <path d="M15 5.2 C24 5.2,24 9,34 9 M15 11.7 C24 11.7,24 9,34 9 M15 18.2 C24 18.2,24 21,34 21 M15 24.7 C24 24.7,24 21,34 21" class="em-line-ok" fill="none" />
+        <rect x="34" y="5" width="12" height="8" rx="1" class="em-box" />
+        <rect x="34" y="17" width="12" height="8" rx="1" class="em-box" />
+        <line x1="46" y1="9" x2="68" y2="21" class="em-line" opacity="0.6" />
+        <line x1="46" y1="21" x2="68" y2="9" class="em-line-w" opacity="0.6" />
+        <line x1="46" y1="9" x2="68" y2="9" class="em-line-ok" />
+        <line x1="46" y1="21" x2="68" y2="21" class="em-line" />
+        <rect x="68" y="5" width="15" height="20" rx="1.5" class="em-box" />
+      </svg>`;
     default:
       return `<svg class="lab-emblem" viewBox="0 0 88 30" aria-hidden="true">
         <path d="M12 22 L28 16 L46 12 L76 6" class="em-line-ok" stroke-dasharray="3 2" fill="none" />
@@ -632,12 +666,12 @@ function labIndexMarkup() {
     <div class="page-intro lp-page-intro">
       <span class="eyebrow">INTERACTIVE LABS / ${labCount} COPPERPLATE INSTRUMENTS</span>
       <h1>交互<span class="accent-text">实验室。</span></h1>
-      <p>12 台无边框瑞士铜版全景 SVG 交互仪器：从 UTF-8 / BPE 词表、前向反向闭环、因果注意力、SFT 掩码、KV Cache、采样漏斗，到 DPO、GRPO / CISPO / GSPO、Qwen4 混合架构与 Colab 实训回放。</p>
+      <p>${labCount} 台无边框瑞士铜版全景 SVG 交互仪器：覆盖 UTF-8 / BPE 词表、Transformer Block 与 RoPE、QKV 缩放点积手算、多头 MHA/GQA、因果注意力、SFT 掩码、KV Cache、采样漏斗、DPO、GRPO/CISPO/GSPO、Qwen4 与 Colab 实训回放。</p>
     </div>
     <div class="lab-catalog">
       ${experiments.map(e => `<a href="#/lab/${e.id}" class="lab-catalog-card has-reg-marks">
         <div class="lab-card-top">
-          <span class="lab-fig-tag">FIG. L${esc(e.no)}</span>
+          <span class="lab-fig-tag">FIG. L${esc(e.no)}${e.isNew ? '<i class="lab-new-pill">NEW · 基础</i>' : ''}</span>
           ${labEmblem(e.id)}
         </div>
         <div class="lab-card-body">
@@ -1286,7 +1320,7 @@ function renderSearchResults(rawQuery) {
     });
     groups.push({
       label: '热门交互实验室',
-      items: ['tokens', 'cache', 'dpo', 'rl-algo', 'qwen4', 'frontier']
+      items: ['transformer', 'qkv', 'mha-gqa', 'tokens', 'cache', 'qwen4']
         .map(id => experiments.find(x => x.id === id))
         .filter(Boolean)
         .map(e => ({

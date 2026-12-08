@@ -49,11 +49,24 @@
   border-bottom: 1px dashed var(--rule);
 }
 .lab-fig-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   font-family: var(--mono);
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.1em;
   color: var(--accent);
+}
+.lab-new-pill {
+  font-style: normal;
+  font-size: 8.5px;
+  letter-spacing: 0.04em;
+  padding: 1px 5px;
+  border-radius: 2px;
+  border: 1px solid var(--accent-ok-border);
+  background: var(--accent-ok-soft);
+  color: var(--accent-ok);
 }
 .lab-emblem {
   width: 88px;
@@ -203,12 +216,11 @@
 .lp-switcher {
   display: flex;
   align-items: center;
-  gap: 4px;
+  flex-wrap: wrap;
+  gap: 5px;
   margin-top: 14px;
   padding-top: 12px;
   border-top: 1px dashed var(--rule);
-  overflow-x: auto;
-  scrollbar-width: none;
 }
 .lp-switcher::-webkit-scrollbar { display: none; }
 .lp-switcher a {
@@ -2122,6 +2134,7 @@ mark.rv-ins { background: var(--accent-ok-soft); color: var(--ink); padding: 0 2
   .lp-mbar { grid-template-columns: 1fr auto; }
   .lp-mbar > div { grid-column: 1 / -1; order: 3; }
   .lp-head-title-row { gap: 10px; }
+  .lp-switcher { flex-wrap: nowrap; overflow-x: auto; }
   .sampling-layout, .lr-controls { grid-template-columns: 1fr; }
   .v6-vram-strip, .v6-run-tabs.rv-tabs, .v6-plan-grid, .v6-pair-cols, .v6-sliders-2 { grid-template-columns: 1fr; }
   .v6-metric-row, .v6-ratio-stats, .v6-spec-banner { grid-template-columns: repeat(2, minmax(0, 1fr)); }
