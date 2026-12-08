@@ -1,5 +1,4 @@
 import * as THREE from 'three';
-import './neural-scene.css';
 
 const MODES = {
   pretrain: {
@@ -80,22 +79,22 @@ const MAX_LAYERS = 12;
 
 const PALETTES = {
   dark: {
-    base: ['#55ecff', '#caff62', '#ffad6a'],
-    muted: '#2a3d49',
-    qsa: '#ffb65c',
-    delta: '#39e5d6',
-    engram: '#7df3ff',
-    good: '#c8ff57',
-    bad: '#ff6f61',
+    base: ['#5ec4be', '#6ec498', '#e38b5d'],
+    muted: '#38414a',
+    qsa: '#e38b5d',
+    delta: '#5ec4be',
+    engram: '#8ad8d3',
+    good: '#6ec498',
+    bad: '#d96b59',
   },
   light: {
-    base: ['#007a99', '#257d46', '#c2571d'],
-    muted: '#94aab3',
-    qsa: '#c95c14',
-    delta: '#007d8f',
-    engram: '#00627a',
-    good: '#1c7c42',
-    bad: '#c74636',
+    base: ['#155e63', '#2d6a4f', '#b5542d'],
+    muted: '#a4a096',
+    qsa: '#b5542d',
+    delta: '#155e63',
+    engram: '#0f4b4f',
+    good: '#2d6a4f',
+    bad: '#b84232',
   },
 };
 

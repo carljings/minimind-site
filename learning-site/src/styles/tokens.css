@@ -1,0 +1,196 @@
+/* V7.0 Editorial Design Tokens — Warm Ivory Paper (Light) & Warm Charcoal (Dark)
+ * Includes backward-compatible aliases so labs.js, labs-v6.js, training-view.js,
+ * and source-view.js re-skin seamlessly without rewriting chart logic.
+ */
+
+:root,
+html[data-theme="light"] {
+  /* Core paper & ink palette */
+  --bg: #faf8f4;
+  --surface: #ffffff;
+  --surface-subtle: #f2eee6;
+  --surface-tint: #ebe6dc;
+  --ink: #191c1e;
+  --ink-soft: #2e3438;
+  --muted: #5c6368;
+  --muted-soft: #7b8288;
+  --rule: #ded8cc;
+  --rule-strong: #c7bfb0;
+
+  /* Editorial accents */
+  --accent: #155e63;
+  --accent-hover: #0f4b4f;
+  --accent-soft: #e6f1f1;
+  --accent-border: #a7cdcf;
+  --accent-ink: #ffffff;
+
+  --accent-warm: #b5542d;
+  --accent-warm-soft: #f7eae3;
+  --accent-warm-border: #e1bba9;
+
+  --accent-ok: #2d6a4f;
+  --accent-ok-soft: #e7f2ec;
+  --accent-ok-border: #a8cdb8;
+
+  --accent-plum: #5b468a;
+  --accent-plum-soft: #efecf7;
+  --accent-plum-border: #c9bfe0;
+
+  /* Code surface */
+  --code-bg: #f5f2eb;
+  --code-head: #ece7dd;
+  --code-ink: #22282c;
+  --code-inline-bg: #efeae0;
+  --code-inline-ink: #124d52;
+
+  /* Figure gallery mat */
+  --fig-mat: #ffffff;
+  --fig-border: #ded8cc;
+
+  /* Terminal bar (Flight Recorder stdout) */
+  --term-bg: #1a1e22;
+  --term-border: #2c3238;
+  --term-ink: #e5e2da;
+
+  /* Shadows — restrained paper elevation */
+  --shadow-xs: 0 1px 2px rgba(25, 28, 30, 0.04);
+  --shadow-sm: 0 2px 8px rgba(25, 28, 30, 0.05), 0 1px 2px rgba(25, 28, 30, 0.03);
+  --shadow-md: 0 10px 30px rgba(25, 28, 30, 0.08), 0 2px 6px rgba(25, 28, 30, 0.04);
+  --shadow-lg: 0 24px 64px rgba(25, 28, 30, 0.16);
+
+  /* Typography */
+  --serif: 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', 'STSong', 'SimSun', Georgia, serif;
+  --sans: 'DM Sans', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  --mono: 'SFMono-Regular', ui-monospace, Menlo, Consolas, 'Liberation Mono', monospace;
+  --display: var(--serif);
+
+  /* Dimensions */
+  --masthead-h: 60px;
+  --container-max: 1240px;
+  --reader-max: 1360px;
+  --prose-max: 720px;
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+
+  /* Syntax highlight (warm editorial light) */
+  --hl-comment: #767d82;
+  --hl-keyword: #8d354a;
+  --hl-string: #2d6a4f;
+  --hl-number: #b5542d;
+  --hl-title: #155e63;
+  --hl-builtin: #5b468a;
+  --hl-meta: #7c5c1f;
+  --hl-attr: #1e4e68;
+
+  /* Backward-compatible aliases for preserved V5/V6 interactive modules */
+  --paper: var(--bg);
+  --white: var(--surface);
+  --surface2: var(--surface-subtle);
+  --text: var(--ink);
+  --line: var(--rule);
+  --cyan: var(--accent);
+  --clay: var(--accent-warm);
+  --green: var(--accent-ok);
+  --pale: var(--accent-ok-soft);
+  --lab-bg: var(--bg);
+  --lab-surface: var(--surface);
+  --lab-raised: var(--surface-subtle);
+  --lab-text: var(--ink);
+  --lab-muted: var(--muted);
+  --lab-line: var(--rule);
+  --lab-cyan: var(--accent);
+  --lab-lime: var(--accent-ok);
+  --lab-orange: var(--accent-warm);
+
+  color-scheme: light;
+}
+
+html[data-theme="dark"] {
+  /* Core warm charcoal palette */
+  --bg: #111315;
+  --surface: #181b1f;
+  --surface-subtle: #1f2329;
+  --surface-tint: #262b32;
+  --ink: #edeae3;
+  --ink-soft: #d4d0c7;
+  --muted: #9ba1a6;
+  --muted-soft: #757c82;
+  --rule: #2b3036;
+  --rule-strong: #3d444d;
+
+  /* Editorial accents (dark jade-teal / amber-clay / sage) */
+  --accent: #5ec4be;
+  --accent-hover: #7bd6d0;
+  --accent-soft: #162a2c;
+  --accent-border: #2c5b5a;
+  --accent-ink: #0c1718;
+
+  --accent-warm: #e38b5d;
+  --accent-warm-soft: #2e2019;
+  --accent-warm-border: #6a402c;
+
+  --accent-ok: #6ec498;
+  --accent-ok-soft: #172b22;
+  --accent-ok-border: #315f49;
+
+  --accent-plum: #b39ddb;
+  --accent-plum-soft: #241f30;
+  --accent-plum-border: #524470;
+
+  /* Code surface */
+  --code-bg: #14171b;
+  --code-head: #1c2026;
+  --code-ink: #dddad2;
+  --code-inline-bg: #22272d;
+  --code-inline-ink: #7fd4cf;
+
+  /* Figure gallery mat — keep white mat with subtle warm cream tone for raster white-bg PNGs */
+  --fig-mat: #f7f5f0;
+  --fig-border: #343a42;
+
+  /* Terminal bar */
+  --term-bg: #0c0e10;
+  --term-border: #252a30;
+  --term-ink: #dcd9d0;
+
+  /* Shadows */
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.36);
+  --shadow-lg: 0 28px 72px rgba(0, 0, 0, 0.56);
+
+  /* Syntax highlight (warm charcoal dark) */
+  --hl-comment: #7d858c;
+  --hl-keyword: #e899a6;
+  --hl-string: #88d1a8;
+  --hl-number: #eb9f73;
+  --hl-title: #6cd1cb;
+  --hl-builtin: #c1afe8;
+  --hl-meta: #e0c179;
+  --hl-attr: #8bc4de;
+
+  /* Backward-compatible aliases */
+  --paper: var(--bg);
+  --white: var(--surface);
+  --surface2: var(--surface-subtle);
+  --text: var(--ink);
+  --line: var(--rule);
+  --cyan: var(--accent);
+  --clay: var(--accent-warm);
+  --green: var(--accent-ok);
+  --pale: var(--accent-ok-soft);
+  --lab-bg: var(--bg);
+  --lab-surface: var(--surface);
+  --lab-raised: var(--surface-subtle);
+  --lab-text: var(--ink);
+  --lab-muted: var(--muted);
+  --lab-line: var(--rule);
+  --lab-cyan: var(--accent);
+  --lab-lime: var(--accent-ok);
+  --lab-orange: var(--accent-warm);
+
+  color-scheme: dark;
+}

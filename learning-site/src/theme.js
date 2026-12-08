@@ -17,7 +17,7 @@ export function mountThemeControls(root){
   function apply(theme,persist=true){
     document.documentElement.dataset.theme=theme;
     document.documentElement.style.colorScheme=theme;
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content',theme==='light'?'#f7fafb':'#080d12');
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content',theme==='light'?'#faf8f4':'#111315');
     root.querySelectorAll('[data-set-theme]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.setTheme===theme)));
     root.querySelector('.theme-announcement').textContent=`已切换到${theme==='light'?'浅色':'深色'}皮肤`;
     if(persist)try{localStorage.setItem('minimind-theme',theme);}catch{}

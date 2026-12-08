@@ -29,7 +29,7 @@ export function trainingPageMarkup() {
     </div>
     <div class="rv-page-head-badges">
       <span class="rv-live-pill"><i aria-hidden="true"></i>VERIFIED · 100% 实测 JSON</span>
-      <a class="rv-head-link" href="#/read/n-21-2">复盘笔记 §21.2 →</a>
+      <a class="rv-head-link" href="#/read/c-06-2">复盘笔记 §6.2 →</a>
     </div>
   </div>
   <div id="training-stage-root"><p class="v6-loading">正在读取训练黑匣子 data/training-run.json…</p></div>`;
@@ -570,7 +570,7 @@ export async function mountTrainingView(container, isAlive = () => true) {
         <a class="button primary" href="#/source/scripts/colab_train_minimind.py">查看训练脚本源码</a>
         <a class="button ghost" href="${base}source/scripts/colab_train_minimind.py" download="colab_train_minimind.py">下载 .py 脚本</a>
         <a class="button ghost" href="${base}data/minimind_v6_colab_train.ipynb" download="minimind_v6_colab_train.ipynb">下载 Colab .ipynb</a>
-        <a class="button ghost" href="#/read/n-21-1">阅读 Colab 实训指南 §21.1</a>
+        <a class="button ghost" href="#/read/c-06-1">阅读 Colab 实训指南 §6.1</a>
       </div>
     </div>`;
     return () => {};

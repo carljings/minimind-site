@@ -1,5 +1,22 @@
 # 发布记录与更新方式
 
+## 2026-12-08 V7.0 全站样式、章节排版与内容体系整体重构
+
+- 地址：<https://carljings.top/minimind/>（强刷可用 <https://carljings.top/minimind/?v=7.0>）。
+- 当前版本：`/var/www/minimind/releases/20261208-1121-v7.0/`（保留 `20261208-1039-v6.4` 及更早版本可一键回滚）。
+- **内容体系重构（61 篇碎散旧节 → 6 大篇 31 篇均衡精编，~206k 字）**：
+  - 根目录 `学习笔记.md` 保持 **100% 只读零改动**（`git diff` 为空，仅复制脱敏版至 `public/learning-notes.md` 供下载）；移除已弃用的 `extra-chapters/`（完整留存于 Git tag `v6.4`）。
+  - 新增 `learning-site/chapters/{01-foundations,02-pretrain,03-sft,04-rlhf,05-inference,06-frontier}/c-XX-Y.md` 31 篇「直觉类比 + 工程源码/手算」双轨教程（单篇纯文本 `4,808`–`10,701` 字，零碎片短节、零裸 `$` LaTeX、统一语义 Callout 与 `KEY TAKEAWAYS`），内含 **37 张 Mermaid 流程图/时序图**与 **8 张高清配图**（含 3 张暖象牙/炭黑双主题 SVG）。
+  - 全部 **61/61** 条历史 `#/read/n-*` 链接通过 `legacyRedirects` 自动 `replaceState` 跳转至对应 V7 章节（附顶部提示条），并自动迁移 `localStorage` 旧版已读进度与上次阅读位置。
+- **视觉与架构重构（Modern Technical Publication / Editorial Specimen）**：
+  - 默认浅色「暖象牙纸面」（`#faf8f4` / `#155e63` 深青 / `#b5542d` 陶土 / `#2d6a4f` 森绿）+ 深色「暖炭黑」（`#111315` / `#5ec4be` 翡翠青 / `#e38b5d` 琥珀陶 / `#6ec498` 柔绿），100% 本地 OFL 字体。
+  - 将 8 个历史 CSS 文件（`style.css`、`labs-v2.css`、`motion-v3.css`、`light-theme.css`、`theme-controls.css`、`v5-extras.css`、`v6-redesign.css`、`neural-scene.css`）整合重构为 `src/styles/{tokens,base,layout,reader,interactive}.css` **5 个模块**（构建产物 `126.33 kB` / `21.73 kB gzip`）。
+  - 全站切换为 60px 粘性顶栏 + 杂志风 Hero（2 行衬线主标题 + 右侧 `PLATE 01` 3D 标本框）+ 对称 **`3×2` 六大篇卡片**（含直达小节链接与进度条）+ **`3` 聚焦 + 等高 `3×3` 紧凑实验卡**；阅读页升级为 **Distill 三栏学术排版**（`256px` 左可折叠目录 + `720px` 正文 + `196px` 右 TOC 滚动追踪），新增 **`⌘K` 全文搜索弹窗**（支持旧 `n-*`/`§` 检索）与**站内图片灯箱**。
+  - 全部 12 个交互实验室、Colab Tesla T4 飞行记录仪（`#/training`）、Three.js 4 态 3D 场景与 22 文件 Python 源码浏览器完整保留并同步 V7 配色与新章节链接；修复 `index.html` 子路径脚本 `./theme-init.js`（消除 `/theme-init.js` 404）。
+- **构建、部署与双端验收**：
+  - 102 个构建文件在 `ymq` 上经 `sha256sum -c` **102/102** 全量核验通过后原子切换（`0` 个 `._*` 文件），`index.html` SHA-256 `eae642b593b34450f7c5e0e9bbec1deed1ec389eeb3f830ca4b271c8aa87ee07`；相邻站点 `ymq-h5`（`4d915be5...`）、`earthcore`（`8ba66baa...`）与 Nginx 配置（`fde49f08...`）哈希零变动。
+  - 本地预览 + 现网 `https://carljings.top/minimind/?v=7.0` 浏览器验收通过：**31/31 篇章节、37/37 张 Mermaid SVG 零解析失败**、8/8 插图 HTTP 200、本地字体与 `./theme-init.js` HTTP 200、移动端 `390×844` 零横向溢出、0 控制台错误、0 CSP 违规、0 失败请求。
+
 ## 2026-12-08 V6.4 新增「07 推理引擎与 vLLM 原理」（§22.1–§22.5）
 
 - 地址：<https://carljings.top/minimind/#/read/n-22-1>（强刷可用 <https://carljings.top/minimind/?v=6.4>）。

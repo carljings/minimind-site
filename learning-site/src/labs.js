@@ -3,18 +3,18 @@ import { mountDpoLab, mountRlAlgoLab, mountQwen4Lab, mountFrontierLab } from './
 import { mountTrainingView } from './training-view.js';
 
 export const experiments = [
-  { id: 'tokens', no: '01', title: '一个汉字，几个 Token？', short: 'Token 拆解', tag: 'UTF-8 / BPE', description: '把词句拆到字节与特殊标记，再亲手拼回去。', lesson: 'n-4' },
-  { id: 'training', no: '02', title: '一次预测，怎样变成学习', short: '训练闭环', tag: 'FORWARD / BACKWARD', description: '沿着数据的路径，观察形状与参数的变化。', lesson: 'n-15-10' },
-  { id: 'attention', no: '03', title: '当前位置，能看见谁？', short: '因果注意力', tag: 'CAUSAL ATTENTION', description: '移动当前位置，点亮可以读取的上下文。', lesson: 'n-15-2' },
-  { id: 'labels', no: '04', title: '题目不评分，答案才评分', short: 'SFT 评分区域', tag: 'LABELS / LOSS', description: '对齐输入和目标，发现错开一位的意义。', lesson: 'n-17-3' },
-  { id: 'cache', no: '05', title: '每写一个字，都重读全文？', short: 'KV Cache', tag: 'PREFILL / DECODE', description: '打开缓存，看看哪些计算可以被复用。', lesson: 'n-18-1' },
-  { id: 'sampling', no: '06', title: '温度与核采样，怎样选下一个字？', short: '采样解码', tag: 'TEMP / TOP-K / TOP-P', description: '对照 model_minimind.py 的 generate()，调节温度、Top-K、Top-P 与重复惩罚。', lesson: 'n-15-3' },
-  { id: 'lr', no: '07', title: 'Warmup 与余弦退火，学习率怎么走？', short: '学习率调度', tag: 'WARMUP / COSINE', description: '对照上游最新 get_lr()，观察线性预热与余弦衰减曲线。', lesson: 'n-15-6' },
-  { id: 'dpo', no: '08', title: 'DPO 怎样拉高好回答、压低坏回答？', short: 'DPO 偏好拉推', tag: 'RLHF / BRADLEY-TERRY', description: '拖动 β 与对数概率偏移，观察隐式奖励差、梯度权重与 #829 空标签陷阱。', lesson: 'n-19-3' },
-  { id: 'rl-algo', no: '09', title: 'PPO · GRPO · CISPO · GSPO 算法对照', short: 'RL 算法稳定性', tag: 'GRPO / CISPO / GSPO', description: '拖动 G=6 组内得分，对比 Token 级裁剪与 Qwen 序列级 GSPO 几何平均比率。', lesson: 'n-20-3' },
-  { id: 'qwen4', no: '10', title: 'Qwen4-35B-A3B 混合架构与 256 专家路由', short: 'Qwen4 混合架构', tag: '3:1 HYBRID / 256E MOE', description: '点击 40 层混合堆叠、点亮 Top-8 路由专家，并对比 1M 上下文显存缩放。', lesson: 'n-20-2' },
-  { id: 'colab-run', no: '11', title: 'Colab 四阶段真实训练曲线回放', short: 'Colab 实训回放', tag: 'REAL GPU TELEMETRY', description: '回放 Pretrain → SFT → DPO → RLVR 真实 GPU 指标、比率偏差与生成对比。', lesson: 'n-21-2' },
-  { id: 'frontier', no: '12', title: '2026-12 全球开源模型前沿图谱', short: '开源前沿图谱', tag: 'AA INDEX v5.0.2', description: '对比 Kimi K3.1 Pro、DeepSeek V4.1、GLM-5.3、Hy4、Qwen4 等稀疏度、智能度与单价。', lesson: 'n-20-5' },
+  { id: 'tokens', no: '01', title: '一个汉字，几个 Token？', short: 'Token 拆解', tag: 'UTF-8 / BPE', description: '把词句拆到字节与特殊标记，再亲手拼回去。', lesson: 'c-01-2' },
+  { id: 'training', no: '02', title: '一次预测，怎样变成学习', short: '训练闭环', tag: 'FORWARD / BACKWARD', description: '沿着数据的路径，观察形状与参数的变化。', lesson: 'c-02-4' },
+  { id: 'attention', no: '03', title: '当前位置，能看见谁？', short: '因果注意力', tag: 'CAUSAL ATTENTION', description: '移动当前位置，点亮可以读取的上下文。', lesson: 'c-02-2' },
+  { id: 'labels', no: '04', title: '题目不评分，答案才评分', short: 'SFT 评分区域', tag: 'LABELS / LOSS', description: '对齐输入和目标，发现错开一位的意义。', lesson: 'c-03-3' },
+  { id: 'cache', no: '05', title: '每写一个字，都重读全文？', short: 'KV Cache', tag: 'PREFILL / DECODE', description: '打开缓存，看看哪些计算可以被复用。', lesson: 'c-05-5' },
+  { id: 'sampling', no: '06', title: '温度与核采样，怎样选下一个字？', short: '采样解码', tag: 'TEMP / TOP-K / TOP-P', description: '对照 model_minimind.py 的 generate()，调节温度、Top-K、Top-P 与重复惩罚。', lesson: 'c-02-3' },
+  { id: 'lr', no: '07', title: 'Warmup 与余弦退火，学习率怎么走？', short: '学习率调度', tag: 'WARMUP / COSINE', description: '对照上游最新 get_lr()，观察线性预热与余弦衰减曲线。', lesson: 'c-02-5' },
+  { id: 'dpo', no: '08', title: 'DPO 怎样拉高好回答、压低坏回答？', short: 'DPO 偏好拉推', tag: 'RLHF / BRADLEY-TERRY', description: '拖动 β 与对数概率偏移，观察隐式奖励差、梯度权重与 #829 空标签陷阱。', lesson: 'c-04-3' },
+  { id: 'rl-algo', no: '09', title: 'PPO · GRPO · CISPO · GSPO 算法对照', short: 'RL 算法稳定性', tag: 'GRPO / CISPO / GSPO', description: '拖动 G=6 组内得分，对比 Token 级裁剪与 Qwen 序列级 GSPO 几何平均比率。', lesson: 'c-04-4' },
+  { id: 'qwen4', no: '10', title: 'Qwen4-35B-A3B 混合架构与 256 专家路由', short: 'Qwen4 混合架构', tag: '3:1 HYBRID / 256E MOE', description: '点击 40 层混合堆叠、点亮 Top-8 路由专家，并对比 1M 上下文显存缩放。', lesson: 'c-06-4' },
+  { id: 'colab-run', no: '11', title: 'Colab 四阶段真实训练曲线回放', short: 'Colab 实训回放', tag: 'REAL GPU TELEMETRY', description: '回放 Pretrain → SFT → DPO → RLVR 真实 GPU 指标、比率偏差与生成对比。', lesson: 'c-06-2' },
+  { id: 'frontier', no: '12', title: '2026-12 全球开源模型前沿图谱', short: '开源前沿图谱', tag: 'AA INDEX v5.0.2', description: '对比 Kimi K3.1 Pro、DeepSeek V4.1、GLM-5.3、Hy4、Qwen4 等稀疏度、智能度与单价。', lesson: 'c-06-5' },
 ];
 
 const pipeline = [

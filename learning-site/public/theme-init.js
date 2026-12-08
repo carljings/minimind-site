@@ -1,8 +1,11 @@
-// 提前读取选择，避免先显示黑色再切白色；不访问网络或上传偏好。
+// 提前读取主题选择，避免首屏闪烁；纯本地偏好，不访问网络。
 (() => {
   let theme = 'light';
-  try { const saved = localStorage.getItem('minimind-theme'); if(saved === 'dark' || saved === 'light') theme = saved; } catch {}
+  try {
+    const saved = localStorage.getItem('minimind-theme');
+    if (saved === 'dark' || saved === 'light') theme = saved;
+  } catch {}
   document.documentElement.dataset.theme = theme;
   document.documentElement.style.colorScheme = theme;
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'light' ? '#f7fafb' : '#080d12');
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'light' ? '#faf8f4' : '#111315');
 })();

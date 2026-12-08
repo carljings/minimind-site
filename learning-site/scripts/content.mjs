@@ -1,4 +1,8 @@
-// 原笔记保持只读不改；构建期合入 extra-chapters/*.md（RLHF / Qwen4 / Colab / vLLM 推理），并复制教学素材与核心 Python 源码。
+// V7.0 内容编译器：
+// - 根目录 学习笔记.md 保持只读零改动，仅复制脱敏归档版至 public/learning-notes.md 供下载。
+// - 从 learning-site/chapters/<part>/c-XX-Y.md 读取 6 大篇 31 篇精编章节（带 frontmatter）。
+// - 校验全部 61 个历史 n-* ID 均被 legacyIds 完整覆盖（零遗漏、零重复），生成自动重定向表。
+// - 复制教学配图（生成暖象牙浅色与炭黑暗色双版本 SVG）、Colab 笔记本与 22 个核心 Python 源码。
 import { readFile, writeFile, mkdir, cp, readdir, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -6,95 +10,231 @@ import { createHash } from 'node:crypto';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const site = path.join(root, 'learning-site');
-const raw = await readFile(path.join(root, '学习笔记.md'), 'utf8');
-const notes = raw.replaceAll('/Users/guchuan/DevCodes/minimind/', '').replaceAll('/Users/guchuan/DevCodes/', '/path/to/');
+const rawArchive = await readFile(path.join(root, '学习笔记.md'), 'utf8');
+const archiveNotes = rawArchive
+  .replaceAll('/Users/guchuan/DevCodes/minimind/', '')
+  .replaceAll('/Users/guchuan/DevCodes/', '/path/to/');
 
 const groups = [
-  { id: 'tokens', number: '01', title: '文字如何变成 Token', short: '起步与词表', description: '从 UTF-8 字节与 ByteLevel BPE 出发，读懂模型的第一种语言。', icon: 'type' },
-  { id: 'pretrain', number: '02', title: '模型怎样学会预测', short: '预训练', description: '走过一次前向传播，看交叉熵与梯度如何改写参数。', icon: 'layers' },
-  { id: 'sft', number: '03', title: '从续写到对话助手', short: 'SFT 与工具', description: '用角色模板、示范对话与 -100 掩码，教模型只学回答。', icon: 'chat' },
-  { id: 'rlhf', number: '04', title: 'RLHF 与后训练全家桶', short: 'RLHF · 对齐', description: 'PPO、DPO、GRPO、CISPO、蒸馏与 Agentic RL 逐行拆解。', icon: 'spark' },
-  { id: 'qwen', number: '05', title: '2026-12 前沿开源全景', short: '前沿 · 千问4', description: 'Qwen4、Kimi K3.1、DeepSeek V4.1、GLM-5.3 与 GSPO 全拆解。', icon: 'orbit' },
-  { id: 'colab', number: '06', title: 'Colab 真实训练实录', short: '实训报告', description: '调用 Google Colab GPU 跑通四阶段真实训练曲线与复盘。', icon: 'gpu' },
-  { id: 'inference', number: '07', title: '推理引擎与 vLLM 原理', short: '推理 · vLLM', description: '模型文件、vLLM 加载与显存拆解、Prefill/Decode、无状态 Session 与 PagedAttention。', icon: 'server' },
-  { id: 'reference', number: '08', title: '能力与资料索引', short: '拓展阅读', description: '词表调研、训练路线与能力评估的补充笔记。', icon: 'book' },
+  {
+    id: 'foundations',
+    dir: '01-foundations',
+    number: '01',
+    roman: 'I',
+    title: '起步与分词',
+    short: '起步与分词',
+    subtitle: '把自然语言编译成模型能计算的整数序列',
+    description: '建立大模型训练全链路地图，理解 UTF-8、ByteLevel BPE 分词、词表训练与主流开源词表权衡。',
+    icon: 'type',
+  },
+  {
+    id: 'pretrain',
+    dir: '02-pretrain',
+    number: '02',
+    roman: 'II',
+    title: '预训练与 Transformer',
+    short: '预训练',
+    subtitle: '从下一个 Token 预测中涌现语言与知识',
+    description: '深入 RMSNorm、RoPE、GQA、SwiGLU、交叉熵、反向传播、学习率调度与多卡 DDP 显存账本。',
+    icon: 'layers',
+  },
+  {
+    id: 'sft',
+    dir: '03-sft',
+    number: '03',
+    roman: 'III',
+    title: '对话微调与能力养成',
+    short: '对话与能力',
+    subtitle: '把续写机器塑造成守规矩、会调工具的助手',
+    description: '拆解 SFT、Chat Template、-100 Label Mask、多轮思考与 Tool Call 协议，以及能力涌现矩阵。',
+    icon: 'chat',
+  },
+  {
+    id: 'rlhf',
+    dir: '04-rlhf',
+    number: '04',
+    roman: 'IV',
+    title: '后训练对齐与强化学习',
+    short: '对齐与 RL',
+    subtitle: '从行为模仿迈向偏好对齐与可验证推理',
+    description: '逐行对照 PPO、DPO、GRPO、CISPO、LoRA 蒸馏与 Agentic RLVR 的数学直觉与工程护栏。',
+    icon: 'spark',
+  },
+  {
+    id: 'inference',
+    dir: '05-inference',
+    number: '05',
+    roman: 'V',
+    title: '推理引擎与生产部署',
+    short: '推理与部署',
+    subtitle: '揭开 safetensors 与 vLLM 高并发服务的引擎盖',
+    description: '从权重加载与显存规划、Prefill/Decode 双阶段、无状态 Session 路由到 PagedAttention 排障。',
+    icon: 'server',
+  },
+  {
+    id: 'frontier',
+    dir: '06-frontier',
+    number: '06',
+    roman: 'VI',
+    title: '实训实录与前沿全景',
+    short: '实训与前沿',
+    subtitle: '真实 GPU 训练曲线与 2026-12 开源旗舰架构',
+    description: '复盘 Colab T4 四阶段实训，横评 Qwen4-35B-A3B 混合架构、GSPO 与全球开源模型最新格局。',
+    icon: 'orbit',
+  },
 ];
 
-const lessons = [];
-let current = null;
-let top = 0;
-let fence = null;
-
-function flush() {
-  if (current) {
-    current.markdown = current.lines.join('\n').trim();
-    current.minutes = Math.max(2, Math.ceil(current.markdown.replace(/```[\s\S]*?```/g, '').length / 600));
-    delete current.lines;
-    lessons.push(current);
-  }
-}
-
-for (const line of notes.split('\n')) {
-  const marker = line.match(/^\s*(`{3,}|~{3,})/);
-  if (marker) { if (!fence) fence = marker[1][0]; else if (marker[1][0] === fence) fence = null; }
-  const main = !fence && line.match(/^## (\d+)\. (.+)$/);
-  const sub = !fence && line.match(/^### ((?:15|16|17|18)\.\d+) (.+)$/);
-  if (main) {
-    flush(); current = null; top = Number(main[1]);
-    if (top <= 14) current = { id: `n-${top}`, number: main[1], title: main[2], group: top <= 8 || top === 11 ? 'tokens' : 'reference', origin: 'original', lines: [] };
-    continue;
-  }
-  if (sub) {
-    flush(); current = { id: `n-${sub[1].replace('.', '-')}`, number: sub[1], title: sub[2], group: ({ 15: 'pretrain', 16: 'reference', 17: 'sft', 18: 'qwen' })[top], origin: 'original', lines: [] };
-    continue;
-  }
-  if (current) current.lines.push(line);
-}
-flush();
-
-// 解析独立扩展章节（extra-chapters/*.md），不修改原 学习笔记.md
-const extraSpecs = [
-  { file: 'rlhf.md', group: 'rlhf', badge: 'V6 新增 · 2026-12' },
-  { file: 'qwen4.md', group: 'qwen', badge: 'V6 新增 · 2026-12' },
-  { file: 'colab.md', group: 'colab', badge: 'V6 实训 · 2026-12' },
-  { file: 'vllm-inference.md', group: 'inference', badge: 'V6 新增 · 2026-12' },
+const EXPECTED_LEGACY_IDS = [
+  'n-1', 'n-2', 'n-3', 'n-4', 'n-5', 'n-6', 'n-7', 'n-8', 'n-9', 'n-10', 'n-11', 'n-12', 'n-13', 'n-14',
+  'n-15-1', 'n-15-2', 'n-15-3', 'n-15-4', 'n-15-5', 'n-15-6', 'n-15-7', 'n-15-8', 'n-15-9', 'n-15-10',
+  'n-16-1', 'n-16-2', 'n-16-3', 'n-16-4', 'n-16-5', 'n-16-6', 'n-16-7', 'n-16-8', 'n-16-9', 'n-16-10', 'n-16-11',
+  'n-17-1', 'n-17-2', 'n-17-3', 'n-17-4',
+  'n-18-1', 'n-18-2', 'n-18-3', 'n-18-4',
+  'n-19-1', 'n-19-2', 'n-19-3', 'n-19-4', 'n-19-5', 'n-19-6',
+  'n-20-1', 'n-20-2', 'n-20-3', 'n-20-4', 'n-20-5',
+  'n-21-1', 'n-21-2',
+  'n-22-1', 'n-22-2', 'n-22-3', 'n-22-4', 'n-22-5',
 ];
-for (const spec of extraSpecs) {
-  const full = path.join(site, 'extra-chapters', spec.file);
-  const text = await readFile(full, 'utf8');
-  let efence = null;
-  let item = null;
-  const pushItem = () => {
-    if (!item) return;
-    item.markdown = item.lines.join('\n').replace(/\n---\s*$/, '').trim();
-    item.minutes = Math.max(3, Math.ceil(item.markdown.replace(/```[\s\S]*?```/g, '').length / 560));
-    delete item.lines;
-    lessons.push(item);
-  };
-  for (const line of text.split('\n')) {
-    const marker = line.match(/^\s*(`{3,}|~{3,})/);
-    if (marker) { if (!efence) efence = marker[1][0]; else if (marker[1][0] === efence) efence = null; }
-    const sub = !efence && line.match(/^### ((?:19|20|21|22)\.\d+) (.+)$/);
-    if (sub) {
-      pushItem();
-      item = {
-        id: `n-${sub[1].replace('.', '-')}`,
-        number: sub[1],
-        title: sub[2],
-        group: spec.group,
-        origin: 'v6',
-        badge: spec.badge,
-        lines: [],
-      };
+
+function stripQuotes(v) {
+  const s = v.trim();
+  if ((s.startsWith('"') && s.endsWith('"')) || (s.startsWith("'") && s.endsWith("'"))) {
+    return s.slice(1, -1).replace(/\\"/g, '"').replace(/\\'/g, "'");
+  }
+  return s;
+}
+
+function parseFrontmatter(text, fileLabel) {
+  const normalized = text.replace(/\r\n/g, '\n');
+  if (!normalized.startsWith('---\n')) {
+    throw new Error(`缺少 frontmatter 开头 (---): ${fileLabel}`);
+  }
+  const endIdx = normalized.indexOf('\n---\n', 4);
+  if (endIdx === -1) {
+    throw new Error(`缺少 frontmatter 结尾 (---): ${fileLabel}`);
+  }
+  const header = normalized.slice(4, endIdx);
+  const body = normalized.slice(endIdx + 5).trim();
+  const meta = {};
+  let currentKey = null;
+
+  for (const rawLine of header.split('\n')) {
+    const line = rawLine.trimEnd();
+    if (!line.trim() || line.trim().startsWith('#')) continue;
+    const listItem = line.match(/^\s+-\s+(.+)$/);
+    if (listItem) {
+      if (!currentKey) throw new Error(`孤立列表项 "${line}" in ${fileLabel}`);
+      if (!Array.isArray(meta[currentKey])) meta[currentKey] = [];
+      meta[currentKey].push(stripQuotes(listItem[1]));
       continue;
     }
-    if (item) item.lines.push(line);
+    const kv = line.match(/^([A-Za-z0-9_]+):\s*(.*)$/);
+    if (!kv) throw new Error(`无法解析 frontmatter 行 "${line}" in ${fileLabel}`);
+    const [, key, rest] = kv;
+    currentKey = key;
+    if (rest === '' || rest === '[]') {
+      meta[key] = rest === '[]' ? [] : '';
+    } else if (rest.startsWith('[') && rest.endsWith(']')) {
+      meta[key] = rest
+        .slice(1, -1)
+        .split(',')
+        .map(s => stripQuotes(s))
+        .filter(Boolean);
+    } else {
+      meta[key] = stripQuotes(rest);
+    }
   }
-  pushItem();
+
+  return { meta, body };
 }
 
-if (lessons.length < 50 || new Set(lessons.map(l => l.id)).size !== lessons.length) {
-  throw new Error(`章节解析异常: count=${lessons.length}`);
+function stripMarkdownForSearch(md) {
+  return md
+    .replace(/```mermaid[\s\S]*?```/g, ' ')
+    .replace(/```[\s\S]*?```/g, ' ')
+    .replace(/!\[([^\]]*)\]\([^)]*\)/g, ' $1 ')
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, ' $1 ')
+    .replace(/^>\s*\[!(INTUITION|NOTE|TIP|WARNING|CHECK)\]\s*/gim, ' ')
+    .replace(/[#>*_`~|]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+const chaptersRoot = path.join(site, 'chapters');
+const lessons = [];
+const legacyRedirects = {};
+const seenIds = new Set();
+
+for (const group of groups) {
+  const dirPath = path.join(chaptersRoot, group.dir);
+  const files = (await readdir(dirPath)).filter(f => f.endsWith('.md')).sort();
+  if (files.length === 0) {
+    throw new Error(`篇章目录为空: ${group.dir}`);
+  }
+  for (const file of files) {
+    const relLabel = `chapters/${group.dir}/${file}`;
+    const rawText = await readFile(path.join(dirPath, file), 'utf8');
+    const { meta, body } = parseFrontmatter(rawText, relLabel);
+
+    for (const req of ['id', 'num', 'part', 'title', 'summary']) {
+      if (!meta[req]) throw new Error(`缺少必填字段 "${req}" in ${relLabel}`);
+    }
+    if (meta.part !== group.id) {
+      throw new Error(`part 不匹配: 期望 ${group.id}, 实际 ${meta.part} in ${relLabel}`);
+    }
+    if (seenIds.has(meta.id)) {
+      throw new Error(`重复章节 ID: ${meta.id} in ${relLabel}`);
+    }
+    seenIds.add(meta.id);
+
+    const legacyIds = Array.isArray(meta.legacyIds) ? meta.legacyIds : [];
+    for (const oldId of legacyIds) {
+      if (legacyRedirects[oldId]) {
+        throw new Error(`重复的 legacyId "${oldId}": ${legacyRedirects[oldId]} vs ${meta.id}`);
+      }
+      legacyRedirects[oldId] = meta.id;
+    }
+
+    const plain = stripMarkdownForSearch(body);
+    const minutes = meta.readMin
+      ? Number(meta.readMin)
+      : Math.max(4, Math.ceil(plain.length / 540));
+
+    lessons.push({
+      id: meta.id,
+      number: String(meta.num),
+      group: group.id,
+      partNumber: group.number,
+      title: meta.title,
+      subtitle: meta.subtitle || '',
+      summary: meta.summary,
+      level: meta.level || '核心',
+      lab: meta.lab || '',
+      sources: Array.isArray(meta.sources) ? meta.sources : [],
+      takeaways: Array.isArray(meta.takeaways) ? meta.takeaways : [],
+      legacyIds,
+      minutes,
+      chars: plain.length,
+      markdown: body,
+      searchText: `${meta.num} ${meta.title} ${meta.subtitle || ''} ${meta.summary} ${(Array.isArray(meta.takeaways) ? meta.takeaways.join(' ') : '')} ${plain}`.slice(0, 6000),
+    });
+  }
+}
+
+const missingLegacy = EXPECTED_LEGACY_IDS.filter(id => !legacyRedirects[id]);
+if (missingLegacy.length > 0) {
+  throw new Error(`legacyIds 遗漏历史章节 (${missingLegacy.length}): ${missingLegacy.join(', ')}`);
+}
+
+// 校验所有引用的 notes_images/* 文件均真实存在
+const availableImages = new Set(await readdir(path.join(root, 'notes_images')));
+for (const lesson of lessons) {
+  const imgMatches = lesson.markdown.matchAll(/!\[[^\]]*\]\((?:\.?\/)?notes_images\/([^)\s]+)\)/g);
+  for (const m of imgMatches) {
+    if (!availableImages.has(m[1])) {
+      throw new Error(`章节 ${lesson.id} 引用了不存在的图片: notes_images/${m[1]}`);
+    }
+  }
 }
 
 await mkdir(path.join(site, 'src'), { recursive: true });
@@ -108,26 +248,47 @@ try {
   await cp(nbSrc, path.join(site, 'public/data/minimind_v6_colab_train.ipynb'));
 } catch { /* 可选文件 */ }
 
-// 网页使用深色图纸，原 Markdown 的浅色 SVG 不改动；只重映射展示颜色。
+// 教学 SVG 生成暖象牙浅色 (.light.svg) 与炭黑暗色 (.svg) 双主题版本，原 notes_images/*.svg 不改动。
 for (const name of ['learn-training-loop.svg', 'learn-label-mask.svg', 'learn-kv-cache.svg']) {
   const file = path.join(site, 'public/notes_images', name);
-  let svg = await readFile(file, 'utf8');
-  await writeFile(file.replace(/\.svg$/, '.light.svg'), svg);
-  svg = svg.replaceAll('fill="#173f35"', 'fill="#234037"')
-    .replaceAll('fill:#173f35', 'fill:#e7f0ee')
-    .replaceAll('fill="#ffffff"', 'fill="#122029"');
-  const colors = { '#faf9f6': '#10171e', '#62766e': '#a2b7bf', '#d7e2dc': '#3b5058', '#2d8067': '#a3d278', '#e9f1eb': '#1a302b', '#dfeee3': '#243d2f', '#edf3ee': '#17282b', '#eeefec': '#1b252d', '#f6e2d8': '#423329', '#d97955': '#eea46e' };
-  for (const [from, to] of Object.entries(colors)) svg = svg.replaceAll(from, to);
-  await writeFile(file, svg);
+  const orig = await readFile(file, 'utf8');
+  const lightSvg = orig
+    .replaceAll('#faf9f6', '#faf8f4')
+    .replaceAll('#173f35', '#155e63')
+    .replaceAll('#2d8067', '#155e63')
+    .replaceAll('#d7e2dc', '#ded8cc')
+    .replaceAll('#62766e', '#5c6368')
+    .replaceAll('#d97955', '#b5542d')
+    .replaceAll('#f6e2d8', '#f5e6de');
+  await writeFile(file.replace(/\.svg$/, '.light.svg'), lightSvg);
+
+  let darkSvg = orig
+    .replaceAll('fill="#173f35"', 'fill="#1d3538"')
+    .replaceAll('fill:#173f35', 'fill:#edeae3')
+    .replaceAll('fill="#ffffff"', 'fill="#181b1f"');
+  const darkMap = {
+    '#faf9f6': '#13161a',
+    '#62766e': '#9ba1a6',
+    '#d7e2dc': '#343b42',
+    '#2d8067': '#5ec4be',
+    '#e9f1eb': '#192a2c',
+    '#dfeee3': '#1d322c',
+    '#edf3ee': '#172528',
+    '#eeefec': '#1f2329',
+    '#f6e2d8': '#38261e',
+    '#d97955': '#e38b5d',
+  };
+  for (const [from, to] of Object.entries(darkMap)) darkSvg = darkSvg.replaceAll(from, to);
+  await writeFile(file, darkSvg);
 }
 
-// 复制核心纯文本 Python 源码，不包含数据集、权重或环境配置。
+// 复制核心纯文本 Python 源码（不含数据集、权重或环境配置）。
 const sourceMeta = {
   'model/model_minimind.py': { group: 'model', summary: 'MiniMind-3 核心架构（RMSNorm、YaRN RoPE、GQA、QK-Norm、MoE 与 generate 采样）', tag: '已同步 · #907 #912' },
   'model/model_lora.py': { group: 'model', summary: 'LoRA 低秩适配器注入、alpha/rank 缩放、保存与 FP32 累加合并', tag: '已同步 · #899 #919' },
   'dataset/lm_dataset.py': { group: 'dataset', summary: 'Pretrain / SFT / DPO / RLHF 数据集加载与 <think> 空标签后处理', tag: '已同步 · #829' },
   'trainer/trainer_utils.py': { group: 'trainer', summary: 'get_lr（含 warmup_ratio）、resolve_dtype、DDP 初始化与 FP32 续训检查点', tag: '已同步 · #866 #960' },
-  'trainer/train_tokenizer.py': { group: 'trainer', summary: 'ByteLevel BPE 分词器训练脚本（保留本机 153 行逐行中文学习注释）', tag: '本机注释版', localAnnotated: true },
+  'trainer/train_tokenizer.py': { group: 'trainer', summary: 'ByteLevel BPE 分词器训练脚本（含逐行中文学习注释）', tag: '中文注释版', localAnnotated: true },
   'trainer/train_pretrain.py': { group: 'trainer', summary: '从零预训练主循环（混合精度、梯度累积、残余梯度更新与 warmup）', tag: '已同步 · #868 #960' },
   'trainer/train_full_sft.py': { group: 'trainer', summary: '全参监督微调（对话模板与 assistant 区域 loss mask）', tag: '已同步 · #868 #960' },
   'trainer/train_lora.py': { group: 'trainer', summary: 'LoRA 参数高效微调（支持自定义 rank 与 alpha）', tag: '已同步 · #894 #899' },
@@ -137,8 +298,8 @@ const sourceMeta = {
   'trainer/train_agent.py': { group: 'trainer', summary: '多轮 Tool-Use Agentic RL 训练（含数值 GT 匹配与工具报错区分）', tag: '已同步 · #904 #952' },
   'trainer/rollout_engine.py': { group: 'trainer', summary: 'Agentic RL 在线采样与多轮工具调用执行引擎', tag: '已同步' },
   'trainer/train_distillation.py': { group: 'trainer', summary: '知识蒸馏训练（KL 散度与空监督 batch 数值保护）', tag: '已同步 · #909' },
-  'scripts/colab_train_minimind.py': { group: 'scripts', summary: '本站 V6 Google Colab 四阶段真实训练脚本（Pretrain/SFT/DPO/RLVR + GSPO ratio）', tag: 'V6 实训脚本', localOnly: true },
-  'scripts/tokenizer_inspect.py': { group: 'scripts', summary: '本机词表探索与编码解码观察脚本（学习笔记配套工具）', tag: '本机脚本', localOnly: true },
+  'scripts/colab_train_minimind.py': { group: 'scripts', summary: 'Google Colab 四阶段真实训练脚本（Pretrain/SFT/DPO/RLVR + GSPO ratio）', tag: '实训脚本', localOnly: true },
+  'scripts/tokenizer_inspect.py': { group: 'scripts', summary: '词表探索与编码解码观察脚本（学习手册配套工具）', tag: '配套脚本', localOnly: true },
   'scripts/convert_model.py': { group: 'scripts', summary: 'MiniMind 原生权重与 HuggingFace Transformers 格式互转', tag: '已同步' },
   'scripts/serve_openai_api.py': { group: 'scripts', summary: 'OpenAI 兼容推理 API 服务（非阻塞事件循环与流式 tool_calls）', tag: '已同步 · #883 #905' },
   'scripts/web_demo.py': { group: 'scripts', summary: 'Streamlit 聊天界面（思考展示、工具调用与多轮对话）', tag: '已同步' },
@@ -184,6 +345,8 @@ const upstream = {
   commit: '96de892',
   date: '2026-11-26',
   qwen4Date: '2026-12-04',
+  edition: 'V7.0',
+  editionDate: '2026-12-08',
   specs: [
     ['hidden_size', '768'],
     ['num_layers', '8'],
@@ -212,15 +375,22 @@ const upstream = {
 };
 
 const manifest = {
-  groups,
+  version: '7.0',
+  groups: groups.map(({ dir, ...rest }) => rest),
   lessons,
+  legacyRedirects,
   sources,
   upstream,
-  sourceHash: createHash('sha256').update(raw).digest('hex'),
+  sourceHash: createHash('sha256').update(rawArchive).digest('hex'),
   builtAt: new Date().toISOString(),
-  sourceNote: '原笔记 §1–§18 保持原文不变；§19–§22 为 V6 新增 RLHF / Qwen4 / Colab 实训 / vLLM 推理原理章节。',
+  sourceNote: 'V7.0 精编版：6 大篇 31 篇统一课程（原 61 篇历史链接全量自动重定向）；仓库根目录 学习笔记.md 保持只读归档下载。',
 };
+
 await writeFile(path.join(site, 'src/content.json'), JSON.stringify(manifest));
-await writeFile(path.join(site, 'public/learning-notes.md'), notes);
-const v6Count = lessons.filter(l => l.origin === 'v6').length;
-console.log(`已生成 ${lessons.length} 篇阅读笔记（含 ${v6Count} 篇 V6 新增），${groups.length} 个学习分组，${sources.length} 个核心源码文件；原 学习笔记.md 零改动。`);
+await writeFile(path.join(site, 'public/learning-notes.md'), archiveNotes);
+
+const totalChars = lessons.reduce((acc, l) => acc + l.chars, 0);
+console.log(
+  `[V7.0] 已编译 ${lessons.length} 篇精编章节（${groups.length} 大篇，总计 ~${Math.round(totalChars / 1000)}k 字），` +
+  `覆盖 ${Object.keys(legacyRedirects).length}/61 条旧链接重定向，${sources.length} 个源码文件；原 学习笔记.md 零改动。`
+);
