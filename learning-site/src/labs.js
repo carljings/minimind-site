@@ -10,14 +10,16 @@ import {
 import { mountDpoLab, mountRlAlgoLab, mountQwen4Lab, mountFrontierLab } from './labs-v6.js';
 import { mountTransformerLab, mountQkvLab, mountMhaGqaLab } from './labs-transformer.js';
 import { mountChatTemplateLab, mountLoraLab, mountPagedAttnLab, mountVramBudgetLab } from './labs-v9.js';
+import { mountFlashAttnLab, mountParallel3dLab, mountScalingLawLab, mountSpecDecodeLab } from './labs-v10.js';
 import { mountTrainingView } from './training-view.js';
 
 export const labStages = [
-  { id: 'core',      roman: 'I',   title: '分词与 Transformer 核心', sub: 'PART 01–02 · 从字节编码到 QKV、多头与 RoPE' },
-  { id: 'pretrain',  roman: 'II',  title: '预训练闭环与显存',        sub: 'PART 02 · 前向反向、学习率退火与显存账本' },
-  { id: 'sft',       roman: 'III', title: '对话微调与高效适配',      sub: 'PART 03–04 · ChatML 协议、−100 掩码与 LoRA' },
-  { id: 'align',     roman: 'IV',  title: '偏好对齐与强化学习',      sub: 'PART 04 · DPO 偏好拉推与 GRPO/CISPO/GSPO' },
-  { id: 'inference', roman: 'V',   title: '推理引擎、实训与前沿',    sub: 'PART 05–06 · 采样、KV 分页、Qwen4 与真实 T4 曲线' },
+  { id: 'core',       roman: 'I',   title: '分词与 Transformer 核心', sub: 'PART 01–02 · 从字节编码到 QKV、多头与 RoPE' },
+  { id: 'pretrain',   roman: 'II',  title: '预训练闭环与显存',        sub: 'PART 02 · 前向反向、学习率退火与显存账本' },
+  { id: 'sft',        roman: 'III', title: '对话微调与高效适配',      sub: 'PART 03–04 · ChatML 协议、−100 掩码与 LoRA' },
+  { id: 'align',      roman: 'IV',  title: '偏好对齐与强化学习',      sub: 'PART 04 · DPO 偏好拉推与 GRPO/CISPO/GSPO' },
+  { id: 'inference',  roman: 'V',   title: '推理引擎、实训与前沿',    sub: 'PART 05–06 · 采样、KV 分页、Qwen4 与真实 T4 曲线' },
+  { id: 'industrial', roman: 'VI',  title: '工业系统与扩展定律',      sub: 'PART 07 · FlashAttention、3D/EP 并行、Scaling Law 与投机解码' },
 ];
 
 // 按真实教学先后顺序排列（保留原 no 编号与 id 路由，确保全站跨章引用零断链）
@@ -45,7 +47,12 @@ export const experiments = [
   { id: 'paged-attn',    stage: 'inference', no: '18', isNew: true, title: 'vLLM PagedAttention 显存分页', short: 'KV 分页', tag: '64-TOK BLOCK / PREFIX', description: '对比传统连续预留碎片浪费 vs vLLM 块表映射与 Prefix Caching 前缀共享。', lesson: 'c-05-5' },
   { id: 'qwen4',         stage: 'inference', no: '10', title: 'Qwen4-35B-A3B 混合架构与 256 专家路由', short: 'Qwen4 混合架构', tag: '3:1 HYBRID / 256E MOE', description: '可点击 40 层 3:1 全脊柱、256→8 扇形路由与 1M 显存缩放双曲线。', lesson: 'c-06-4' },
   { id: 'colab-run',     stage: 'inference', no: '11', title: 'Colab 四阶段真实训练曲线回放', short: 'Colab 实训回放', tag: 'REAL GPU TELEMETRY', description: '回放 Pretrain → SFT → DPO → RLVR 真实 GPU 指标、比率偏差与生成对比。', lesson: 'c-06-2' },
-  { id: 'frontier',      stage: 'inference', no: '12', title: '2026-12 全球开源模型前沿图谱', short: '开源前沿图谱', tag: 'AA INDEX v5.0.2', description: '全景散点 + Pareto 效率前沿 + 右侧标本卡，对比 19 个前沿开源模型。', lesson: 'c-06-5' },
+  { id: 'frontier',      stage: 'inference',  no: '12', title: '2026-12 全球开源模型前沿图谱', short: '开源前沿图谱', tag: 'AA INDEX v5.0.2', description: '全景散点 + Pareto 效率前沿 + 右侧标本卡，对比 19 个前沿开源模型。', lesson: 'c-06-5' },
+  // Stage VI · 工业系统与扩展定律 (4)
+  { id: 'flash-attn',    stage: 'industrial', no: '20', isNew: true, title: 'GPU Roofline 与 FlashAttention 分块仪', short: 'FlashAttn / Roofline', tag: 'SRAM TILING / ONLINE SOFTMAX', description: '推演 4×4 SRAM 分块与 Online Softmax 重标定，切换 H100/A100/4090/T4 屋顶线。', lesson: 'c-07-1' },
+  { id: 'parallel-3d',   stage: 'industrial', no: '21', isNew: true, title: 'ZeRO / FSDP 与 3D / EP 分布式切分仪', short: '3D / EP 并行', tag: 'ZERO-3 / TP / PP / EP', description: '切换 7B–671B MoE 与 4–64 卡，对比单卡静态显存分片与集合通信脉冲。', lesson: 'c-07-2' },
+  { id: 'scaling-law',   stage: 'industrial', no: '22', isNew: true, title: 'Chinchilla Scaling Law 与数据配比仪', short: 'Scaling Law', tag: 'ISOFLOPS / DATA FUNNEL', description: '拖动算力预算 C 与 D/N 比例，观察最优解、推理过训与 7 级数据清洗漏斗。', lesson: 'c-07-3' },
+  { id: 'spec-decode',   stage: 'industrial', no: '23', isNew: true, title: '投机解码与 PD 分离调度仪', short: '投机解码 / PD', tag: 'DRAFT+VERIFY / PD SPLIT', description: '模拟无损 Draft+Verify 接受率加速比，对比 Static / Continuous / PD 分离甘特图。', lesson: 'c-07-4' },
 ];
 
 // =========================================================================
@@ -2041,6 +2048,10 @@ export function mountLab(root, id) {
   if (id === 'lora') return mountLoraLab(root);
   if (id === 'paged-attn') return mountPagedAttnLab(root);
   if (id === 'vram-budget') return mountVramBudgetLab(root);
+  if (id === 'flash-attn') return mountFlashAttnLab(root);
+  if (id === 'parallel-3d') return mountParallel3dLab(root);
+  if (id === 'scaling-law') return mountScalingLawLab(root);
+  if (id === 'spec-decode') return mountSpecDecodeLab(root);
   if (id === 'colab-run') {
     let alive = true, stopInner = () => {};
     root.innerHTML = '<div id="training-stage-root"><p class="v6-loading">正在读取训练报告…</p></div>';

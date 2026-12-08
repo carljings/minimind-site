@@ -450,7 +450,7 @@ body[data-view="read"] .drawer-toggle {
 
 .pipeline-ribbon {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: 8px;
   max-width: var(--container-max);
   margin: 28px auto 0;
@@ -592,6 +592,60 @@ body[data-view="read"] .drawer-toggle {
 .course-rlhf        { --part-accent: var(--accent-plum); }
 .course-inference   { --part-accent: var(--accent); }
 .course-frontier    { --part-accent: var(--accent-warm); }
+.course-industrial  { --part-accent: var(--accent-plum); }
+
+/* V10.0 Full-Width Double-Ruled Appendix Specimen Plate (Part 07 — zero orphan) */
+.course-card.is-wide {
+  grid-column: 1 / -1;
+  padding: 20px 26px 19px;
+  min-width: 0;
+  max-width: 100%;
+}
+.course-wide-body {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.28fr);
+  gap: 20px 30px;
+  align-items: start;
+  min-width: 0;
+}
+.course-wide-lead {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.course-chapters.is-wide-list {
+  margin: 0;
+  padding: 4px 0 0 24px;
+  border-top: 0;
+  border-left: 1px dashed var(--rule-strong);
+  gap: 5px;
+  min-width: 0;
+  max-width: 100%;
+}
+.course-chapters.is-wide-list li a.ch-main-link {
+  padding: 5px 8px;
+  font-size: 13px;
+}
+@media (max-width: 960px) {
+  .course-wide-body {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  .course-chapters.is-wide-list {
+    padding: 12px 0 0;
+    border-left: 0;
+    border-top: 1px dashed var(--rule);
+  }
+}
+@media (max-width: 640px) {
+  .course-card.is-wide {
+    padding: 18px 16px 15px;
+  }
+  .course-chapters.is-wide-list li a.ch-main-link {
+    font-size: 12.2px;
+    padding: 4px 6px;
+  }
+}
 
 .course-top-row {
   display: flex;

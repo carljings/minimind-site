@@ -1,6 +1,6 @@
 ---
-name: MiniMind 学习手册 V9.0
-description: Distill.pub 旗舰版 × 瑞士科学铜版仪器风格，暖象牙/暖炭黑双主题，首页四态全景 SVG、5 阶段 19 台全铜版交互仪器（含 19 处正文 :::lab 原位直嵌）、40 张铜版 Mermaid 图框与 32 篇顺理编号双轨教程。
+name: MiniMind 学习手册 V10.0
+description: Distill.pub 旗舰版 × 瑞士科学铜版仪器风格，暖象牙/暖炭黑双主题，7 大篇 37 篇精编双轨教程（~303k 字，含 Part 07 工业进阶与 10 道大厂高频手撕题）、6 阶段 23 台铜版全景 SVG 交互仪器（23 处正文直嵌）与 49 张铜版 Mermaid 图框。
 colors:
   light:
     bg: "#faf8f4"
@@ -60,7 +60,7 @@ V9.0 在 V8.0–V8.2 瑞士科学铜版仪器（杂志封面报头含 `Token` �
 
 ## Content & Compatibility Contract
 
-- `learning-site/chapters/01-foundations/` … `06-frontier/` 共 **6 大篇 32 篇**精编章节（`~216k` 字、`40` 张铜版装裱 Mermaid 图、`19` 处 `:::lab` 正文直嵌交互仪器、`8` 张高清配图含 3 张双主题 SVG），每篇带 YAML-lite frontmatter（`labs:` 数组向下兼容 `lab:`）并由 `scripts/content.mjs` 按数值 `num` 排序校验编译。
+- `learning-site/chapters/01-foundations/` … `07-industrial/` 共 **7 大篇 37 篇**精编章节（`~303k` 字、`49` 张铜版装裱 Mermaid 图、`23` 处 `:::lab` 正文直嵌交互仪器、`10` 道可折叠大厂高频 PyTorch 手撕题、`8` 张高清配图含 3 张双主题 SVG），每篇带 YAML-lite frontmatter（`labs:` 数组向下兼容 `lab:`）并由 `scripts/content.mjs` 按数值 `num` 排序校验编译。
 - 仓库根目录 `学习笔记.md` 始终**只读零改动**，构建期脱敏复制到 `public/learning-notes.md` 供下载归档。
 - 全部 **61 条**历史 `#/read/n-*` 链接在 `content.json#legacyRedirects` 中零遗漏映射，访问时通过 `history.replaceState` 自动跳转并迁移 `localStorage` 已读进度。
 - 严格兼容 Nginx CSP：零外部 CDN、零 `eval()`、零内联 `onclick` 事件；Markdown 经 DOMPurify 清洗。

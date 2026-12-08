@@ -1,5 +1,22 @@
 # 发布记录与更新方式
 
+## 2026-12-08 V10.0 轻量封神版：新增 `Part 07 · 工业进阶与面试速通` + `Labs 20–23`（`37` 章 / `23` Labs / `49` Mermaid）
+
+- 地址：<https://carljings.top/minimind/?v=10.0> · <https://carljings.top/minimind/?v=10.0#/read/c-07-1> · <https://carljings.top/minimind/?v=10.0#/labs>。
+- 当前版本：`/var/www/minimind/releases/20261208-1612-v10.0/`（保留 `20261208-1526-v9.0.1`、`20261208-1519-v9.0`、`20261208-1441-v8.2` 等可一键回滚）。
+- **新增通栏双细线 `Part 07 · VII · 工业进阶与面试速通` 标本卡**（`FIG. 08`，位于 `3×2` 六大核心篇正下方，零孤行；顶部全链路导航带扩展为 7 节点；Colab 横幅顺延 `FIG. 09`）：
+  - `§7.1`（`c-07-1`）：GPU 硬件层级、Roofline 与 FlashAttention 分块推导（Online Softmax 精确手算 + FA1/2/3 + Triton 算子融合）。
+  - `§7.2`（`c-07-2`）：大规模分布式训练：ZeRO-1/2/3（FSDP2）与 3D（TP/PP/DP）/ CP / MoE EP 并行显存与通信账本。
+  - `§7.3`（`c-07-3`）：数据工程（7 级清洗漏斗、MinHash+LSH、去污染）、合成数据飞轮与 Chinchilla Scaling Law / Over-training。
+  - `§7.4`（`c-07-4`）：前沿架构与推理加速深水区：DeepSeek MLA（含矩阵吸收）、Muon 优化器、MoE 无辅助损失均衡、AWQ/GPTQ/SmoothQuant/FP8、Continuous Batching / Chunked Prefill / 投机解码 / PD 分离。
+  - `§7.5`（`c-07-5`）：MiniMind → 工业框架迁移对照表、主流 Benchmark 矩阵与 **10 道大厂高频 PyTorch 手撕代码题**（可折叠 `.drill-solution` 标答与复杂度分析，`ast.parse` 10/10 通过）。
+- **新增 4 台工业系统铜版全景 SVG 交互仪器**（[src/labs-v10.js](src/labs-v10.js)，`19 → 23` 台，首页 `3 + 4×5` 满格零孤行，`#/labs` 6 阶段且 Stage VI 为 `2×2` 满行）：
+  - `Lab 20 · FIG. L20`（`flash-attn`）：FlashAttention 4×4 SRAM 分块 + Online Softmax + 4 款 GPU 双对数 Roofline 屋顶线。
+  - `Lab 21 · FIG. L21`（`parallel-3d`）：DDP / ZeRO-1/2/3 / 3D / EP 单卡静态显存分片与集合通信脉冲。
+  - `Lab 22 · FIG. L22`（`scaling-law`）：Chinchilla IsoFLOPs U 型曲线 + 7 级数据清洗漏斗。
+  - `Lab 23 · FIG. L23`（`spec-decode`）：无损投机解码 Draft+Verify 模拟器 + Static / Continuous / PD 分离甘特图。
+- 产物：`index-uf9wu_Tl.js`（`2,006.79 kB` / `662.98 kB gzip`）、`index-CsRG3CU-.css`（`164.58 kB` / `27.53 kB gzip`）；全书 `37` 篇 `~303k` 字、`49` 张 Mermaid（0 降级）、`23` 处正文直嵌、`0` 裸 `$`；`102/102` `sha256sum -c` 通过，`0` 个 `._*`，`index.html` SHA-256 `099977ac175aed92ad7c089bb4fe4b5f12c9a243f5d956b1a8a569e2fe52ed1c`。
+
 ## 2026-12-08 V9.0.1 公开开源推广与 README 导览（Apache-2.0 · `PUBLIC`）
 
 - 地址：<https://carljings.top/minimind/?v=9.0.1> · GitHub：<https://github.com/carljings/minimind-site>（已设为公开仓）。

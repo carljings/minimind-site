@@ -76,7 +76,7 @@ function ossSupportCardMarkup(variant = 'home') {
   return `<aside class="oss-card has-reg-marks ${isReader ? 'is-reader' : 'is-home'}" aria-label="开源仓库与支持">
     <div class="oss-card-copy">
       <span class="oss-kicker">${githubMark()}OPEN SOURCE · APACHE-2.0 · <code>github.com/carljings/minimind-site</code></span>
-      <h3>${isReader ? '读完这一节有收获？欢迎到 GitHub 点亮 Star ⭐ 支持开源' : '本站全部教程与 19 台交互仪器已完整开源'}</h3>
+      <h3>${isReader ? '读完这一节有收获？欢迎到 GitHub 点亮 Star ⭐ 支持开源' : `本站全部 ${content.lessons.length} 篇教程与 ${labCount} 台交互仪器已完整开源`}</h3>
       <p>如果这份学习手册帮你把大模型原理真正看透，欢迎前往 <a href="${OSS_REPO_URL}" target="_blank" rel="noopener noreferrer">carljings/minimind-site</a> 点亮 <strong>Star ⭐ / 爱心 ❤️</strong> 支持，并关注作者 <a href="${OSS_AUTHOR_URL}" target="_blank" rel="noopener noreferrer">@carljings</a> 获取后续更新。致谢上游 <a href="${UPSTREAM_REPO_URL}" target="_blank" rel="noopener noreferrer">jingyaogong/minimind</a>（Apache-2.0）。</p>
     </div>
     <div class="oss-card-actions">
@@ -142,7 +142,7 @@ root.innerHTML = `<div class="app-shell">
           <img src="${base}favicon.svg" alt="" width="28" height="28" />
           <span class="brand-title">MiniMind</span>
           <span class="brand-sep" aria-hidden="true"></span>
-          <span class="brand-edition">学习手册 · V9</span>
+          <span class="brand-edition">学习手册 · V10</span>
         </a>
       </div>
       <nav class="masthead-nav" id="masthead-nav" aria-label="主导航">
@@ -170,7 +170,7 @@ root.innerHTML = `<div class="app-shell">
   <main id="content" tabindex="-1"></main>
   <footer class="site-footer">
     <div class="site-footer-inner">
-      <span class="site-footer-meta">MINIMIND EDITION 9.0 · APACHE-2.0 · UPSTREAM ${esc(content.upstream?.commit || '96de892')} · ${content.groups.length} PARTS / ${content.lessons.length} CHAPTERS</span>
+      <span class="site-footer-meta">MINIMIND EDITION 10.0 · APACHE-2.0 · UPSTREAM ${esc(content.upstream?.commit || '96de892')} · ${content.groups.length} PARTS / ${content.lessons.length} CHAPTERS</span>
       <div class="site-footer-links">
         <a href="${OSS_REPO_URL}" target="_blank" rel="noopener noreferrer" class="footer-oss-link">${githubMark()}开源 · Star</a>
         <a href="${OSS_AUTHOR_URL}" target="_blank" rel="noopener noreferrer">@carljings</a>
@@ -312,6 +312,22 @@ function partSketch(id) {
           <text x="242" y="30" text-anchor="middle" class="em-mono-muted">64 tok</text>
         </svg>
       </div>`;
+    case 'industrial':
+      return `<div class="course-art" aria-hidden="true">
+        <svg viewBox="0 0 280 54" width="280" height="54">
+          <path d="M16 44 L76 14 L142 14" class="em-line-ac" stroke-width="1.6" />
+          <circle cx="48" cy="28" r="2.8" class="em-dot-warm" />
+          <circle cx="112" cy="14" r="2.8" class="em-dot-ok" />
+          <line x1="76" y1="14" x2="76" y2="44" class="em-line-muted" stroke-dasharray="2 2" />
+          <rect x="164" y="10" width="22" height="14" rx="1.5" class="em-box-ac" />
+          <rect x="192" y="10" width="22" height="14" rx="1.5" class="em-box-ok" />
+          <rect x="220" y="10" width="22" height="14" rx="1.5" class="em-box-warm" />
+          <rect x="248" y="10" width="18" height="14" rx="1.5" class="em-box-muted" />
+          <path d="M175 24 L175 36 L257 36 L257 24 M203 24 L203 36 M231 24 L231 36" class="em-line-ok" />
+          <text x="76" y="51" text-anchor="middle" class="em-mono-muted">Roofline</text>
+          <text x="216" y="48" text-anchor="middle" class="em-mono-ok">ZeRO / 3D / EP</text>
+        </svg>
+      </div>`;
     default:
       return `<div class="course-art" aria-hidden="true">
         <svg viewBox="0 0 280 54" width="280" height="54">
@@ -342,11 +358,11 @@ function homeMarkup() {
   return `<section class="hero-broadsheet">
     <div class="hero-masthead-row">
       <div class="hero-copy">
-        <span class="hero-issue"><i aria-hidden="true"></i>EDITION 9.0 · 6 PARTS · ${content.lessons.length} CHAPTERS · ${labCount} LABS · UPSTREAM ${esc(content.upstream?.commit || '96de892')}</span>
+        <span class="hero-issue"><i aria-hidden="true"></i>EDITION 10.0 · ${content.groups.length} PARTS · ${content.lessons.length} CHAPTERS · ${labCount} LABS · UPSTREAM ${esc(content.upstream?.commit || '96de892')}</span>
         <h1>从 <span class="token-type" tabindex="0" title="MiniMind-3 真实 BPE 切分：To #1671 · k #110 · en #327"><span class="tt-piece"><b>To</b><sub>1671</sub></span><span class="tt-piece"><b>k</b><sub>110</sub></span><span class="tt-piece"><b>en</b><sub>327</sub></span></span> 到推理引擎，<br/>把大模型彻底读透。</h1>
       </div>
       <div class="hero-aside">
-        <p class="hero-lead">以 64M MiniMind-3 真实 PyTorch 源码为骨架，融合直觉类比、手算账本与 ${labCount} 台正文直嵌铜版交互仪器，一气贯通分词、Transformer（QKV / 多头 / RoPE）、SFT、LoRA、RLHF、vLLM 分页与 Qwen4。</p>
+        <p class="hero-lead">以 64M MiniMind-3 真实 PyTorch 源码为骨架，融合直觉类比、手算账本与 ${labCount} 台正文直嵌铜版交互仪器，一气贯通分词、Transformer、SFT、LoRA、RLHF、vLLM 分页、FlashAttention、3D 并行与 10 道大厂高频手撕题。</p>
         <div class="hero-actions">
           <a class="button primary" href="${navTo(resumeLesson.id)}">${icon('book')}${hasResume ? `继续阅读 §${esc(resumeLesson.number)}` : '开始阅读 §1.1'} ${icon('arrow')}</a>
           <a class="button ghost" href="#/labs">${icon('flask')}${labCount} 个实验室</a>
@@ -367,7 +383,7 @@ function homeMarkup() {
     <div class="hero-instrument" id="neural-hero">${neuralSceneMarkup()}</div>
   </section>
 
-  <nav class="pipeline-ribbon" aria-label="六篇全链路快速导航">
+  <nav class="pipeline-ribbon" aria-label="七篇全链路快速导航">
     ${content.groups.map(g => {
       const first = content.lessons.find(l => l.group === g.id);
       return `<a class="pipe-node" href="${navTo(first.id)}">
@@ -380,9 +396,9 @@ function homeMarkup() {
   <section class="home-section">
     <div class="section-heading">
       <div class="section-heading-left">
-        <span class="eyebrow">CURRICULUM SPECIMENS · FIG. 02 – 07</span>
-        <h2>六大篇完整学习路径</h2>
-        <p>由浅入深编排为 6 篇 ${content.lessons.length} 节均衡长文，所有历史 61 条 <code>#/read/n-*</code> 书签自动重定向。</p>
+        <span class="eyebrow">CURRICULUM SPECIMENS · FIG. 02 – 08</span>
+        <h2>六大核心篇 + 工业进阶与面试</h2>
+        <p>由浅入深编排为 ${content.groups.length} 篇 ${content.lessons.length} 节均衡长文，所有历史 61 条 <code>#/read/n-*</code> 书签自动重定向。</p>
       </div>
       <a class="text-button" href="${navTo(firstLessonId)}">从 §1.1 开始 ${icon('arrow')}</a>
     </div>
@@ -393,6 +409,35 @@ function homeMarkup() {
         const pct = ls.length ? Math.round((doneCount / ls.length) * 100) : 0;
         const totalMin = ls.reduce((s, l) => s + (l.minutes || 5), 0);
         const figNo = `FIG. ${String(gIdx + 2).padStart(2, '0')}`;
+        const isWide = g.id === 'industrial';
+        if (isWide) {
+          return `<article class="course-card course-${esc(g.id)} is-wide">
+            <div class="course-top-row">
+              <span class="course-number">${figNo} · PART ${esc(g.roman)} · NEW IN V10</span>
+              <span class="course-count-chip ${doneCount === ls.length && ls.length ? 'is-done' : ''}">${doneCount > 0 ? `${doneCount}/${ls.length} 已读` : `${ls.length} 节 · ~${totalMin}m · 含 10 道手撕题`}</span>
+            </div>
+            <div class="course-wide-body">
+              <div class="course-wide-lead">
+                <div class="course-title-band">
+                  <span class="course-numeral" aria-hidden="true">${esc(g.number)}</span>
+                  <div class="course-info">
+                    <h3><a href="${navTo(ls[0].id)}">${esc(g.title)}</a></h3>
+                    <p>${esc(g.description)}</p>
+                  </div>
+                </div>
+                ${partSketch(g.id)}
+                <div class="course-progress-track" aria-hidden="true"><i style="width:${pct}%"></i></div>
+                <a class="course-bottom" href="${navTo(ls[0].id)}"><span>进入第 ${esc(g.number)} 篇（工业进阶与面试）</span>${icon('arrow')}</a>
+              </div>
+              <ul class="course-chapters is-wide-list">
+                ${ls.map(l => {
+                  const pLab = l.lab ? experiments.find(x => x.id === l.lab) : null;
+                  return `<li><a class="ch-main-link" href="${navTo(l.id)}"><span class="ch-num">§${esc(l.number)}</span><span class="ch-title">${esc(l.title)}</span><i class="ch-dot ${completed.has(l.id) ? 'is-done' : ''}" aria-hidden="true"></i></a>${pLab ? `<a class="ch-lab-pill" href="#/lab/${pLab.id}" title="直达配套实验：Lab ${esc(pLab.no)} · ${esc(pLab.short)}">L${esc(pLab.no)}</a>` : ''}</li>`;
+                }).join('')}
+              </ul>
+            </div>
+          </article>`;
+        }
         return `<article class="course-card course-${esc(g.id)}">
           <div class="course-top-row">
             <span class="course-number">${figNo} · PART ${esc(g.roman)}</span>
@@ -482,7 +527,7 @@ function homeMarkup() {
   <section class="home-section">
     <div class="colab-banner has-reg-marks" id="home-colab-banner">
       <div class="colab-banner-main">
-        <span class="colab-badge" data-banner-badge>FIG. 08 · GOOGLE COLAB GPU FLIGHT RECORDER</span>
+        <span class="colab-badge" data-banner-badge>FIG. 09 · GOOGLE COLAB GPU FLIGHT RECORDER</span>
         <h3>四阶段真实训练实录：Pretrain → SFT → DPO → RLVR</h3>
         <p data-banner-desc>基于本仓库真实 PyTorch 源码与 HuggingFace MiniMind 数据集，100% 读取自实测 JSON 日志，同步对比 Token-level 与 GSPO 序列级比率偏离。</p>
       </div>
@@ -720,6 +765,33 @@ function labEmblem(id) {
         <rect x="66" y="14.5" width="12" height="4" rx="0.8" class="em-fill-ok" />
         <rect x="66" y="21" width="7" height="4" rx="0.8" class="em-fill-w" />
       </svg>`;
+    case 'flash-attn':
+      return `<svg class="lab-emblem" viewBox="0 0 88 30" aria-hidden="true">
+        ${[0, 1, 2].map(r => [0, 1, 2].map(c => c <= r ? `<rect x="${4 + c * 9}" y="${4 + r * 8}" width="7" height="6" rx="0.8" class="${r === 2 && c === 1 ? 'em-fill-a' : 'em-fill-ok'}" />` : `<rect x="${4 + c * 9}" y="${4 + r * 8}" width="7" height="6" rx="0.8" class="em-muted" opacity="0.22" />`).join('')).join('')}
+        <path d="M36 25 L56 8 L84 8" class="em-line" fill="none" stroke-width="1.5" />
+        <circle cx="46" cy="16.5" r="2.2" class="em-dot-w" />
+        <circle cx="72" cy="8" r="2.2" class="em-dot-ok" />
+      </svg>`;
+    case 'parallel-3d':
+      return `<svg class="lab-emblem" viewBox="0 0 88 30" aria-hidden="true">
+        ${[0, 1, 2, 3].map(i => `<rect x="${5 + i * 20}" y="4" width="15" height="16" rx="1.2" class="em-box" /><rect x="${7 + i * 20}" y="7" width="11" height="3.2" class="em-fill-a" /><rect x="${7 + i * 20}" y="11.5" width="11" height="3.2" class="em-fill-ok" /><line x1="${12.5 + i * 20}" y1="20" x2="${12.5 + i * 20}" y2="25" class="em-line-ok" />`).join('')}
+        <line x1="12.5" y1="25" x2="72.5" y2="25" class="em-line-ok" stroke-width="1.6" />
+        <circle cx="42.5" cy="25" r="2.2" class="em-dot-w" />
+      </svg>`;
+    case 'scaling-law':
+      return `<svg class="lab-emblem" viewBox="0 0 88 30" aria-hidden="true">
+        <path d="M6 6 Q26 28, 48 10" class="em-line-ok" fill="none" stroke-width="1.6" />
+        <circle cx="27" cy="18" r="2.4" class="em-dot-ok" />
+        <circle cx="15" cy="13" r="2.4" class="em-dot-w" />
+        <rect x="56" y="4" width="28" height="4.5" rx="0.8" class="em-muted" opacity="0.35" />
+        <rect x="61" y="10.5" width="18" height="4.5" rx="0.8" class="em-fill-a" />
+        <rect x="65" y="17" width="10" height="4.5" rx="0.8" class="em-fill-ok" />
+        <rect x="67.5" y="23.5" width="5" height="3.5" rx="0.6" class="em-fill-w" />
+      </svg>`;
+    case 'spec-decode':
+      return `<svg class="lab-emblem" viewBox="0 0 88 30" aria-hidden="true">
+        ${[0, 1, 2, 3].map(i => `<rect x="${4 + i * 20}" y="4" width="16" height="7" rx="1" class="em-box" /><rect x="${4 + i * 20}" y="18" width="16" height="8" rx="1" class="${i < 2 ? 'em-fill-ok' : (i === 2 ? 'em-fill-w' : 'em-muted')}" opacity="${i === 3 ? 0.3 : 0.9}" /><line x1="${12 + i * 20}" y1="11" x2="${12 + i * 20}" y2="18" class="${i < 2 ? 'em-line-ok' : 'em-line-w'}" />`).join('')}
+      </svg>`;
     default:
       return `<svg class="lab-emblem" viewBox="0 0 88 30" aria-hidden="true">
         <path d="M12 22 L28 16 L46 12 L76 6" class="em-line-ok" stroke-dasharray="3 2" fill="none" />
@@ -735,9 +807,9 @@ function labEmblem(id) {
 function labIndexMarkup() {
   return `<div class="page-wrap">
     <div class="page-intro lp-page-intro">
-      <span class="eyebrow">INTERACTIVE LABS / ${labCount} COPPERPLATE INSTRUMENTS · 5 STAGES</span>
+      <span class="eyebrow">INTERACTIVE LABS / ${labCount} COPPERPLATE INSTRUMENTS · ${labStages.length} STAGES</span>
       <h1>交互<span class="accent-text">实验室。</span></h1>
-      <p>${labCount} 台无边框瑞士铜版全景 SVG 交互仪器，已按<strong>真实教学先后顺序</strong>归为 5 大阶段（同时原位直嵌于对应章节正文）：从 UTF-8 / BPE、Transformer Block &amp; QKV &amp; 多头，到预训练显存、ChatML 协议、LoRA、DPO/RL、PagedAttention 与 Qwen4。</p>
+      <p>${labCount} 台无边框瑞士铜版全景 SVG 交互仪器，已按<strong>真实教学先后顺序</strong>归为 ${labStages.length} 大阶段（同时原位直嵌于对应章节正文）：从 UTF-8 / BPE、Transformer &amp; QKV，到预训练显存、ChatML、LoRA、DPO/RL、PagedAttention，再到 FlashAttention、3D 并行、Scaling Law 与投机解码。</p>
       <div class="lab-stage-filters" role="group" aria-label="按教学阶段筛选">
         <button type="button" data-stage-filter="all" aria-pressed="true">全部 ${labCount} 台</button>
         ${labStages.map(st => {
@@ -748,7 +820,7 @@ function labIndexMarkup() {
     </div>
     ${labStages.map(st => {
       const list = experiments.filter(e => e.stage === st.id);
-      const gridCls = list.length === 2 ? 'lab-catalog is-cols-2' : 'lab-catalog';
+      const gridCls = (list.length === 2 || list.length === 4) ? 'lab-catalog is-cols-2' : 'lab-catalog';
       return `<section class="lab-stage-block" data-stage-block="${st.id}">
         <div class="lab-stage-head">
           <span class="lab-stage-roman">STAGE ${st.roman}</span>
@@ -776,7 +848,7 @@ function labIndexMarkup() {
         </div>
       </section>`;
     }).join('')}
-    <p class="page-footnote">所有实验均在浏览器本地运行。保留原有 <code>L01–L19</code> 图号与 <code>#/lab/&lt;id&gt;</code> 路径以保证跨章引用零断链；教学示意值均已明确标注。</p>
+    <p class="page-footnote">所有实验均在浏览器本地运行。保留原有 <code>L01–L23</code> 图号与 <code>#/lab/&lt;id&gt;</code> 路径以保证跨章引用零断链；教学示意值均已明确标注。</p>
   </div>`;
 }
 
