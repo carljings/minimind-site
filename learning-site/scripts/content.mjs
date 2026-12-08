@@ -90,7 +90,7 @@ const groups = [
     title: '工业进阶与面试速通',
     short: '工业与面试',
     subtitle: '补齐 GPU 底层、分布式并行、数据工程与高频手撕题',
-    description: '从 64M 单卡跃迁至工业集群与大厂面试：Roofline 与 FlashAttention、ZeRO/3D/EP 并行、数据清洗与 Scaling Law、MLA/Muon/量化/投机解码，以及 10 道高频手撕代码题。',
+    description: '从 64M 单卡跃迁至工业集群与大厂面试：Roofline 与 FlashAttention、ZeRO/3D/EP 并行、数据清洗与 Scaling Law、MLA/Muon/量化/投机解码、10 道手撕题与全流程开源项目全景地图。',
     icon: 'gpu',
   },
 ];

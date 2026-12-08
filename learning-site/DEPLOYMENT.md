@@ -1,5 +1,11 @@
 # 发布记录与更新方式
 
+## 2026-12-08 V10.0.2 新增独立专题文章 `§7.6 全流程开源大模型与轻量推理项目全景地图`（`38` 章 / `51` Mermaid）
+
+- 专题直链：<https://carljings.top/minimind/#/read/c-07-6>（强刷：<https://carljings.top/minimind/?v=10.0.2#/read/c-07-6>）。
+- 当前版本：`/var/www/minimind/releases/20261208-1710-v10.0.2/`（保留 `20261208-1647-v10.0.1`、`20261208-1612-v10.0` 等可一键回滚）。
+- 新增 [chapters/07-industrial/c-07-6.md](chapters/07-industrial/c-07-6.md)（`~6.5k` 字，2 张 Mermaid 铜版图，0 裸 `$`），完整收录 `2026-12-08` GitHub API 实时调研的 26+ 个同类全流程开源项目（极简单卡手搓 / 真·全开源工业体系 / 专项高赞补强 / 极简推理引擎）与按岗位分层的选型路线图；并在首页 `Part 07` 通栏卡、底部 `archive-strip` 独立按钮、页脚、`§7.5` 结尾、`README.md` 及姊妹站 `Nano-vLLM`（`v1.0.1`）同步挂入直达链接。
+
 ## 2026-12-08 V10.0.1 双子星互推（Nano-vLLM）与 `[hidden]` 控件显隐修复
 
 - 地址：<https://carljings.top/minimind/?v=10.0.1> · 双子星姊妹站：<https://carljings.top/nanovllm/>（[`carljings/nanovllm-site`](https://github.com/carljings/nanovllm-site)，MIT）。

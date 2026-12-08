@@ -196,6 +196,7 @@ root.innerHTML = `<div class="app-shell">
         <a href="${OSS_AUTHOR_URL}" target="_blank" rel="noopener noreferrer">@carljings</a>
         <a href="${UPSTREAM_REPO_URL}" target="_blank" rel="noopener noreferrer">上游 MiniMind</a>
         <a href="${NANOVLLM_SITE_URL}" target="_blank" rel="noopener noreferrer">Nano-vLLM 推理站 ${icon('external')}</a>
+        <a href="#/read/c-07-6">同类开源项目</a>
         <a href="${base}learning-notes.md" download="MiniMind学习笔记.md">下载原始笔记</a>
         <a href="#/source">源码浏览器</a>
         <a href="https://carljings.top/nav/">carljings.top ${icon('external')}</a>
@@ -435,7 +436,7 @@ function homeMarkup() {
           return `<article class="course-card course-${esc(g.id)} is-wide">
             <div class="course-top-row">
               <span class="course-number">${figNo} · PART ${esc(g.roman)} · NEW IN V10</span>
-              <span class="course-count-chip ${doneCount === ls.length && ls.length ? 'is-done' : ''}">${doneCount > 0 ? `${doneCount}/${ls.length} 已读` : `${ls.length} 节 · ~${totalMin}m · 含 10 道手撕题`}</span>
+              <span class="course-count-chip ${doneCount === ls.length && ls.length ? 'is-done' : ''}">${doneCount > 0 ? `${doneCount}/${ls.length} 已读` : `${ls.length} 节 · ~${totalMin}m · 含 10 道手撕题与开源地图`}</span>
             </div>
             <div class="course-wide-body">
               <div class="course-wide-lead">
@@ -571,6 +572,7 @@ function homeMarkup() {
         </div>
       </div>
       <div class="archive-actions">
+        <a class="button ghost" href="#/read/c-07-6">${icon('orbit')}同类开源项目地图</a>
         <a class="button ghost" href="#/source">${icon('code')}浏览 ${srcCount} 个源码</a>
         <a class="button ghost" href="${base}learning-notes.md" download="MiniMind学习笔记.md">下载历史原始笔记 ${icon('arrow')}</a>
       </div>

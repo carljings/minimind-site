@@ -3,8 +3,9 @@
 > 本仓库 [`carljings/minimind-site`](https://github.com/carljings/minimind-site) 基于上游 [`jingyaogong/minimind`](https://github.com/jingyaogong/minimind)（Apache-2.0，同步至 `@96de892`）扩展构建，**完整开源**。
 >
 > - **🌐 在线体验**：<https://carljings.top/minimind/>
-- **🌟 双子星姊妹站（推理侧）**：[**Nano-vLLM 推理引擎学习手册**](https://carljings.top/nanovllm/)（[`carljings/nanovllm-site`](https://github.com/carljings/nanovllm-site)，MIT，1,450 行逐行源码精讲 · 16 章 · 9 台钴蓝 SVG 仪器 · 8 道 LLM Infra 手撕题）
-> - **📖 37 篇精编双轨教程（~303k 字）**：6 大核心篇 + **Part 07 工业进阶与面试速通**（GPU Roofline / FlashAttention、ZeRO/FSDP & 3D/EP 分布式、数据工程与 Scaling Law、MLA/Muon/量化/投机解码/PD 分离、工业框架映射与 **10 道大厂高频手撕代码题**）；**49 张 Mermaid 流程图**统一装裱铜版图框。
+> - **🌟 双子星姊妹站（推理侧）**：[**Nano-vLLM 推理引擎学习手册**](https://carljings.top/nanovllm/)（[`carljings/nanovllm-site`](https://github.com/carljings/nanovllm-site)，MIT，1,450 行逐行源码精讲 · 16 章 · 9 台钴蓝 SVG 仪器 · 8 道 LLM Infra 手撕题）
+> - **🗺️ 同类全流程开源项目全景地图**：[**§7.6 专题文章直达**](https://carljings.top/minimind/#/read/c-07-6)（`2026-12-08` GitHub 实时调研：nanochat / OLMo / SmolLM3 / Marin / CS336 / nano-vllm / mini-sglang 等 26+ 仓库对比与选型）
+> - **📖 38 篇精编双轨教程（~310k 字）**：6 大核心篇 + **Part 07 工业进阶与面试速通**（GPU Roofline / FlashAttention、ZeRO/FSDP & 3D/EP 分布式、数据工程与 Scaling Law、MLA/Muon/量化/投机解码/PD 分离、工业框架映射与 **10 道大厂高频手撕代码题** + **全流程开源项目全景地图**）；**51 张 Mermaid 流程图**统一装裱铜版图框。
 > - **🔬 23 台瑞士铜版全景 SVG 交互仪器**：按 6 大教学阶段分组，其中 **23 处原位直嵌于章节正文**（覆盖分词、Transformer & RoPE、QKV 手算、MHA/GQA、训练闭环、LR 相位圆、显存账本、ChatML、Label Mask、LoRA、DPO、GRPO/CISPO/GSPO、KV Cache、PagedAttention、Qwen4、前沿图谱、FlashAttention/Roofline、3D/EP 并行、Scaling Law 与投机解码/PD 分离）。
 > - **📊 Colab Tesla T4 真实四阶段训练实录 & 22 个 Python 源码浏览器**：100% 读取实测 JSON 日志，根目录原始 `学习笔记.md` 保持只读归档。
 > - **⭐ 支持作者**：如果这套交互式教程对你有帮助，欢迎为 [`carljings/minimind-site`](https://github.com/carljings/minimind-site) 点亮 **Star** 并关注 [@carljings](https://github.com/carljings)！同时衷心致谢 [@jingyaogong](https://github.com/jingyaogong) 开源的优秀上游项目 `MiniMind`（以下保留上游原始 README）。
