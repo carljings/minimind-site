@@ -221,14 +221,21 @@ body[data-view="read"] #read-meter {
 }
 
 .reader-heading {
-  padding-bottom: 22px;
+  position: relative;
+  padding: 18px 0 22px;
   margin-bottom: 24px;
+  border-top: 2px solid var(--ink);
   border-bottom: 1px solid var(--rule);
+  box-shadow: inset 0 4px 0 -3px var(--rule-strong);
+}
+.reader-head-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
 }
 .reader-kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
+  display: block;
   font-family: var(--mono);
   font-size: 11px;
   font-weight: 600;
@@ -236,8 +243,26 @@ body[data-view="read"] #read-meter {
   color: var(--accent);
   text-transform: uppercase;
 }
+.reader-kicker-sub {
+  display: block;
+  margin-top: 3px;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.reader-sec-numeral {
+  font-family: var(--serif);
+  font-size: clamp(32px, 3.8vw, 48px);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  color: color-mix(in srgb, var(--accent) 26%, var(--rule-strong));
+  user-select: none;
+  flex-shrink: 0;
+}
 .reader-heading h1 {
-  margin-top: 10px;
+  margin-top: 12px;
   font-family: var(--serif);
   font-size: clamp(27px, 3.2vw, 38px);
   font-weight: 700;
@@ -399,6 +424,38 @@ body[data-view="read"] #read-meter {
 .redirect-notice code {
   color: var(--accent);
   font-size: 11.5px;
+}
+
+/* ---- Vertical Left-Edge Ink Conductor Line (Motif 3: continuous flow while reading) ---- */
+.prose-rail-wrap {
+  position: relative;
+  padding-left: 18px;
+}
+.prose-conductor {
+  position: absolute;
+  left: 0;
+  top: 6px;
+  bottom: 10px;
+  width: 2px;
+  background: var(--rule);
+  border-radius: 1px;
+  overflow: hidden;
+  pointer-events: none;
+}
+.prose-conductor > i {
+  display: block;
+  width: 100%;
+  height: 0%;
+  background: linear-gradient(180deg, var(--accent), var(--accent-ok) 65%, var(--accent-warm));
+  transition: height 0.08s linear;
+}
+@media (max-width: 640px) {
+  .prose-rail-wrap {
+    padding-left: 12px;
+  }
+  .reader-sec-numeral {
+    font-size: 28px;
+  }
 }
 
 /* ---- Prose Typography ---- */

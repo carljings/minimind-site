@@ -120,7 +120,7 @@ root.innerHTML = `<div class="app-shell">
           <img src="${base}favicon.svg" alt="" width="28" height="28" />
           <span class="brand-title">MiniMind</span>
           <span class="brand-sep" aria-hidden="true"></span>
-          <span class="brand-edition">学习手册 · V7</span>
+          <span class="brand-edition">学习手册 · V8</span>
         </a>
       </div>
       <nav class="masthead-nav" id="masthead-nav" aria-label="主导航">
@@ -147,7 +147,7 @@ root.innerHTML = `<div class="app-shell">
   <main id="content" tabindex="-1"></main>
   <footer class="site-footer">
     <div class="site-footer-inner">
-      <span class="site-footer-meta">MINIMIND EDITION 7.0 · UPSTREAM ${esc(content.upstream?.commit || '96de892')} · ${content.groups.length} PARTS / ${content.lessons.length} CHAPTERS</span>
+      <span class="site-footer-meta">MINIMIND EDITION 8.0 · UPSTREAM ${esc(content.upstream?.commit || '96de892')} · ${content.groups.length} PARTS / ${content.lessons.length} CHAPTERS</span>
       <div class="site-footer-links">
         <a href="${base}learning-notes.md" download="MiniMind学习笔记.md">下载历史原始笔记</a>
         <a href="#/source">源码浏览器</a>
@@ -212,21 +212,99 @@ function updateActiveNav(type) {
   if (mobileRead) mobileRead.href = navTo(lastLesson);
 }
 
-// ---- Minimalist Editorial Card Sketches ----
+// ---- Miniature Copperplate Topological Flow Emblems (shared FIG. 01 SVG language) ----
 function partSketch(id) {
   switch (id) {
     case 'foundations':
-      return `<div class="course-art art-foundations" aria-hidden="true"><span>川</span><i></i><code>e5 b7</code><code>9d</code><i></i><code>ID</code></div>`;
+      return `<div class="course-art" aria-hidden="true">
+        <svg viewBox="0 0 280 54" width="280" height="54">
+          <rect x="14" y="13" width="38" height="28" rx="2" class="em-box-ink" />
+          <text x="33" y="32" text-anchor="middle" class="em-serif">川</text>
+          <path d="M52 27 C80 27, 86 18, 114 18" class="em-line-ac" />
+          <path d="M52 27 C80 27, 86 36, 114 36" class="em-line-warm" />
+          <rect x="114" y="9" width="54" height="18" rx="2" class="em-box-ac" />
+          <text x="141" y="21" text-anchor="middle" class="em-mono-ac">e5 b7</text>
+          <rect x="114" y="27" width="54" height="18" rx="2" class="em-box-warm" />
+          <text x="141" y="39" text-anchor="middle" class="em-mono-warm">9d</text>
+          <path d="M168 18 L204 18 M168 36 L204 36" class="em-line-muted" stroke-dasharray="2 2" />
+          <text x="236" y="21" text-anchor="middle" class="em-mono-ac">#427</text>
+          <text x="236" y="39" text-anchor="middle" class="em-mono-warm">#287</text>
+        </svg>
+      </div>`;
     case 'pretrain':
-      return `<div class="course-art art-pretrain" aria-hidden="true">${Array.from({ length: 8 }, (_, i) => `<i style="--i:${i}"></i>`).join('')}<span>θ → θ′</span></div>`;
+      return `<div class="course-art" aria-hidden="true">
+        <svg viewBox="0 0 280 54" width="280" height="54">
+          <path d="M22 25 C100 24, 180 20, 246 17 L246 37 C180 34, 100 30, 22 29 Z" class="em-fill-ok" />
+          <line x1="22" y1="27" x2="246" y2="27" class="em-line-ok" />
+          ${Array.from({ length: 8 }, (_, i) => {
+            const x = 36 + i * 28;
+            return `<line x1="${x}" y1="12" x2="${x}" y2="42" class="em-line-muted" />
+              <circle cx="${x}" cy="27" r="2.6" class="em-dot-ok" />`;
+          }).join('')}
+          <path d="M246 27 Q266 27, 266 12 Q266 5, 140 5 Q18 5, 18 22" class="em-line-ac" stroke-dasharray="3 2.5" opacity="0.65" />
+        </svg>
+      </div>`;
     case 'sft':
-      return `<div class="course-art art-sft" aria-hidden="true"><span>user · -100</span><span class="is-ans">assistant</span><b>LOSS</b></div>`;
+      return `<div class="course-art" aria-hidden="true">
+        <svg viewBox="0 0 280 54" width="280" height="54">
+          <rect x="14" y="10" width="128" height="34" rx="2" class="em-box-hatch" />
+          <rect x="148" y="10" width="118" height="34" rx="2" class="em-box-ok" />
+          <line x1="145" y1="6" x2="145" y2="48" class="em-line-warm" stroke-width="2" />
+          <line x1="22" y1="20" x2="256" y2="20" class="em-line-ac" />
+          <line x1="256" y1="35" x2="152" y2="35" class="em-line-warm" stroke-width="1.8" />
+          <circle cx="149" cy="35" r="3.5" class="em-dot-warm" />
+          <text x="78" y="37" text-anchor="middle" class="em-mono-muted">−100 · grad=0</text>
+          <text x="206" y="31" text-anchor="middle" class="em-mono-ok">LOSS</text>
+        </svg>
+      </div>`;
     case 'rlhf':
-      return `<div class="course-art art-rlhf" aria-hidden="true"><b class="good">↑ y_w</b><div class="art-bars"><i style="--h:90%"></i><i style="--h:70%"></i><i style="--h:46%"></i><i style="--h:24%"></i></div><b class="bad">↓ y_l</b></div>`;
+      return `<div class="course-art" aria-hidden="true">
+        <svg viewBox="0 0 280 54" width="280" height="54">
+          <path d="M30 27 C86 27, 108 11, 188 11" class="em-line-ok" stroke-width="2.6" />
+          <path d="M30 27 C86 27, 108 18, 188 18" class="em-line-ok" stroke-width="1.6" opacity="0.8" />
+          <path d="M30 27 C86 27, 108 24, 188 24" class="em-line-ok" stroke-width="1" opacity="0.55" />
+          <path d="M30 27 C86 27, 108 32, 188 32" class="em-line-warm" stroke-width="0.9" opacity="0.55" />
+          <path d="M30 27 C86 27, 108 38, 188 38" class="em-line-warm" stroke-width="0.8" opacity="0.4" />
+          <path d="M30 27 C86 27, 108 44, 188 44" class="em-line-warm" stroke-width="0.7" opacity="0.3" />
+          <line x1="114" y1="27.5" x2="262" y2="27.5" class="em-line-muted" stroke-dasharray="3 2.5" />
+          <path d="M30 20 Q135 2, 232 10" class="em-line-plum" stroke-dasharray="4 3" />
+          <circle cx="30" cy="27" r="3.5" class="em-dot-plum" />
+          <text x="228" y="19" text-anchor="middle" class="em-mono-ok">↑ A&gt;0</text>
+          <text x="228" y="42" text-anchor="middle" class="em-mono-warm">↓ A&lt;0</text>
+        </svg>
+      </div>`;
     case 'inference':
-      return `<div class="course-art art-inference" aria-hidden="true"><b class="kv-shared">P1 共享</b><i>P4</i><i>P2</i><span>64 tok / block</span></div>`;
+      return `<div class="course-art" aria-hidden="true">
+        <svg viewBox="0 0 280 54" width="280" height="54">
+          <rect x="18" y="15" width="54" height="24" rx="2" class="em-box-ac" />
+          <text x="45" y="30" text-anchor="middle" class="em-mono-ac">P1 共享</text>
+          <path d="M72 22 C102 22, 108 15, 134 15" class="em-line-ac" />
+          <path d="M72 32 C102 32, 108 39, 134 39" class="em-line-ok" />
+          <rect x="134" y="7" width="34" height="16" rx="2" class="em-box-muted" /><text x="151" y="18" text-anchor="middle" class="em-mono-muted">P5</text>
+          <rect x="176" y="7" width="34" height="16" rx="2" class="em-box-muted" /><text x="193" y="18" text-anchor="middle" class="em-mono-muted">P2</text>
+          <rect x="134" y="31" width="34" height="16" rx="2" class="em-box-ok" /><text x="151" y="42" text-anchor="middle" class="em-mono-ok">P4</text>
+          <rect x="176" y="31" width="34" height="16" rx="2" class="em-box-ok" /><text x="193" y="42" text-anchor="middle" class="em-mono-ok">P9</text>
+          <text x="242" y="30" text-anchor="middle" class="em-mono-muted">64 tok</text>
+        </svg>
+      </div>`;
     default:
-      return `<div class="course-art art-frontier" aria-hidden="true">${Array.from({ length: 8 }, (_, i) => `<i class="${i % 4 === 3 ? 'qsa' : 'dlt'}"></i>`).join('')}<span>3:1 · 256E</span></div>`;
+      return `<div class="course-art" aria-hidden="true">
+        <svg viewBox="0 0 280 54" width="280" height="54">
+          <line x1="20" y1="36" x2="210" y2="36" class="em-line-ac" />
+          <path d="M68 32 Q100 10, 132 32" class="em-line-warm" />
+          <path d="M132 32 Q164 10, 196 32" class="em-line-warm" />
+          <path d="M68 31 Q132 2, 196 31" class="em-line-warm" stroke-dasharray="2.5 2.5" opacity="0.65" />
+          ${Array.from({ length: 12 }, (_, i) => {
+            const x = 20 + i * 16;
+            const isQ = (i + 1) % 4 === 0;
+            return isQ
+              ? `<polygon points="${x},30 ${x + 4},36 ${x},42 ${x - 4},36" class="em-dot-warm" />`
+              : `<line x1="${x}" y1="31" x2="${x}" y2="41" class="em-line-ac" />`;
+          }).join('')}
+          <text x="244" y="31" text-anchor="middle" class="em-mono-warm">3 : 1</text>
+          <text x="244" y="43" text-anchor="middle" class="em-mono-muted">256→8</text>
+        </svg>
+      </div>`;
   }
 }
 
@@ -236,30 +314,32 @@ function homeMarkup() {
   const hasResume = completed.size > 0 || (resumeLesson && resumeLesson.id !== firstLessonId);
   const compactLabs = experiments.filter(x => !['rl-algo', 'qwen4', 'frontier'].includes(x.id));
 
-  return `<section class="hero-band">
-    <div class="hero-copy">
-      <span class="hero-issue"><i aria-hidden="true"></i>EDITION 7.0 · 6 PARTS · ${content.lessons.length} CHAPTERS · UPSTREAM ${esc(content.upstream?.commit || '96de892')}</span>
-      <h1>从 <em>Token</em> 到推理引擎，<br/>把大模型彻底读透。</h1>
-      <p class="hero-lead">以 64M MiniMind-3 真实 PyTorch 源码为骨架，融合直觉类比、手算账本与 12 个交互实验，一气贯通分词、Transformer 预训练、SFT、RLHF、vLLM 生产部署与 Qwen4 前沿架构。</p>
-      <div class="hero-actions">
-        <a class="button primary" href="${navTo(resumeLesson.id)}">${icon('book')}${hasResume ? `继续阅读 §${esc(resumeLesson.number)}` : '开始阅读 §1.1'} ${icon('arrow')}</a>
-        <a class="button ghost" href="#/labs">${icon('flask')}探索 ${labCount} 个实验室</a>
-        <a class="button ghost" href="#/training">${icon('gpu')}GPU 实训实录</a>
+  return `<section class="hero-broadsheet">
+    <div class="hero-masthead-row">
+      <div class="hero-copy">
+        <span class="hero-issue"><i aria-hidden="true"></i>EDITION 8.0 · 6 PARTS · ${content.lessons.length} CHAPTERS · UPSTREAM ${esc(content.upstream?.commit || '96de892')}</span>
+        <h1>从 <span class="token-type" tabindex="0" title="MiniMind-3 真实 BPE 切分：To #1671 · k #110 · en #327"><span class="tt-piece"><b>To</b><sub>1671</sub></span><span class="tt-piece"><b>k</b><sub>110</sub></span><span class="tt-piece"><b>en</b><sub>327</sub></span></span> 到推理引擎，<br/>把大模型彻底读透。</h1>
       </div>
-      <div class="hero-metrics" aria-label="手册规模概览">
-        <div><strong>${content.lessons.length}</strong><span>精编章节 · ~${totalCharsK}k 字</span></div>
-        <div><strong>${labCount}</strong><span>浏览器交互实验室</span></div>
-        <div><strong>${srcCount}</strong><span>同步 Python 源码</span></div>
-        <div><strong>${completed.size}/${content.lessons.length}</strong><span>本机阅读进度</span></div>
+      <div class="hero-aside">
+        <p class="hero-lead">以 64M MiniMind-3 真实 PyTorch 源码为骨架，融合直觉类比、手算账本与 12 个交互实验，一气贯通分词、Transformer 预训练、SFT、RLHF、vLLM 部署与 Qwen4 前沿架构。</p>
+        <div class="hero-actions">
+          <a class="button primary" href="${navTo(resumeLesson.id)}">${icon('book')}${hasResume ? `继续阅读 §${esc(resumeLesson.number)}` : '开始阅读 §1.1'} ${icon('arrow')}</a>
+          <a class="button ghost" href="#/labs">${icon('flask')}${labCount} 个实验室</a>
+          <a class="button ghost" href="#/training">${icon('gpu')}GPU 实录</a>
+        </div>
+        <div class="hero-metrics-inline" aria-label="手册规模概览">
+          <span><strong>${content.lessons.length}</strong> 精编章节 (~${totalCharsK}k 字)</span>
+          <i>·</i>
+          <span><strong>${labCount}</strong> 交互实验</span>
+          <i>·</i>
+          <span><strong>${srcCount}</strong> Python 源码</span>
+          <i>·</i>
+          <span><strong>${completed.size}/${content.lessons.length}</strong> 已读</span>
+        </div>
       </div>
     </div>
-    <div class="hero-specimen">
-      <div class="specimen-plate-bar">
-        <span>PLATE 01 · <b>INTERACTIVE DATAFLOW</b></span>
-        <span>切换 4 种机制 · 点击逐步演示</span>
-      </div>
-      <div id="neural-hero">${neuralSceneMarkup()}</div>
-    </div>
+
+    <div class="hero-instrument" id="neural-hero">${neuralSceneMarkup()}</div>
   </section>
 
   <nav class="pipeline-ribbon" aria-label="六篇全链路快速导航">
@@ -275,28 +355,32 @@ function homeMarkup() {
   <section class="home-section">
     <div class="section-heading">
       <div class="section-heading-left">
-        <span class="eyebrow">CURRICULUM · PARTS I – VI</span>
+        <span class="eyebrow">CURRICULUM SPECIMENS · FIG. 02 – 07</span>
         <h2>六大篇完整学习路径</h2>
         <p>由浅入深编排为 6 篇 ${content.lessons.length} 节均衡长文，所有历史 61 条 <code>#/read/n-*</code> 书签自动重定向。</p>
       </div>
       <a class="text-button" href="${navTo(firstLessonId)}">从 §1.1 开始 ${icon('arrow')}</a>
     </div>
     <div class="course-grid">
-      ${content.groups.map(g => {
+      ${content.groups.map((g, gIdx) => {
         const ls = content.lessons.filter(l => l.group === g.id);
         const doneCount = ls.filter(l => completed.has(l.id)).length;
         const pct = ls.length ? Math.round((doneCount / ls.length) * 100) : 0;
         const totalMin = ls.reduce((s, l) => s + (l.minutes || 5), 0);
+        const figNo = `FIG. ${String(gIdx + 2).padStart(2, '0')}`;
         return `<article class="course-card course-${esc(g.id)}">
           <div class="course-top-row">
-            <span class="course-number">PART ${esc(g.number)} · ${esc(g.roman)}</span>
-            <span class="course-count-chip ${doneCount === ls.length && ls.length ? 'is-done' : ''}">${doneCount > 0 ? `${doneCount}/${ls.length} 已读` : `${ls.length} 节 · ~${totalMin} 分钟`}</span>
+            <span class="course-number">${figNo} · PART ${esc(g.roman)}</span>
+            <span class="course-count-chip ${doneCount === ls.length && ls.length ? 'is-done' : ''}">${doneCount > 0 ? `${doneCount}/${ls.length} 已读` : `${ls.length} 节 · ~${totalMin}m`}</span>
+          </div>
+          <div class="course-title-band">
+            <span class="course-numeral" aria-hidden="true">${esc(g.number)}</span>
+            <div class="course-info">
+              <h3><a href="${navTo(ls[0].id)}">${esc(g.title)}</a></h3>
+              <p>${esc(g.description)}</p>
+            </div>
           </div>
           ${partSketch(g.id)}
-          <div class="course-info">
-            <h3><a href="${navTo(ls[0].id)}">${esc(g.title)}</a></h3>
-            <p>${esc(g.description)}</p>
-          </div>
           <ul class="course-chapters">
             ${ls.map(l => `<li><a href="${navTo(l.id)}"><span class="ch-num">§${esc(l.number)}</span><span class="ch-title">${esc(l.title)}</span><i class="ch-dot ${completed.has(l.id) ? 'is-done' : ''}" aria-hidden="true"></i></a></li>`).join('')}
           </ul>
@@ -368,9 +452,9 @@ function homeMarkup() {
   </section>
 
   <section class="home-section">
-    <div class="colab-banner" id="home-colab-banner">
+    <div class="colab-banner has-reg-marks" id="home-colab-banner">
       <div class="colab-banner-main">
-        <span class="colab-badge" data-banner-badge>GOOGLE COLAB GPU · FLIGHT RECORDER</span>
+        <span class="colab-badge" data-banner-badge>FIG. 08 · GOOGLE COLAB GPU FLIGHT RECORDER</span>
         <h3>四阶段真实训练实录：Pretrain → SFT → DPO → RLVR</h3>
         <p data-banner-desc>基于本仓库真实 PyTorch 源码与 HuggingFace MiniMind 数据集，100% 读取自实测 JSON 日志，同步对比 Token-level 与 GSPO 序列级比率偏离。</p>
       </div>
@@ -547,7 +631,13 @@ function readerMarkup(id, redirectedFrom = '') {
       ${redirectedFrom ? `<div class="redirect-notice" role="status"><span>已从历史链接 <code>#/read/${esc(redirectedFrom)}</code> 自动跳转至 V7 精编章节 <code>§${esc(lesson.number)}</code>。</span></div>` : ''}
 
       <header class="reader-heading">
-        <span class="reader-kicker">PART ${esc(group.number)} · ${esc(group.roman)} / SECTION ${esc(lesson.number)}</span>
+        <div class="reader-head-top">
+          <div>
+            <span class="reader-kicker">PART ${esc(group.number)} · ${esc(group.roman)} / SECTION ${esc(lesson.number)}</span>
+            <span class="reader-kicker-sub">${esc(group.subtitle || group.title)}</span>
+          </div>
+          <span class="reader-sec-numeral" aria-hidden="true">§${esc(lesson.number)}</span>
+        </div>
         <h1>${esc(lesson.title)}</h1>
         ${lesson.subtitle ? `<p class="reader-subtitle">${esc(lesson.subtitle)}</p>` : ''}
         <div class="reader-meta-row">
@@ -561,7 +651,7 @@ function readerMarkup(id, redirectedFrom = '') {
         </div>
       </header>
 
-      ${lesson.takeaways?.length ? `<section class="takeaways-card" aria-label="本节核心要点">
+      ${lesson.takeaways?.length ? `<section class="takeaways-card has-reg-marks" aria-label="本节核心要点">
         <div class="takeaways-title">${icon('bookmark')}<span>本节要点 · KEY TAKEAWAYS</span></div>
         <ul>${lesson.takeaways.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
       </section>` : ''}
@@ -575,7 +665,10 @@ function readerMarkup(id, redirectedFrom = '') {
         ${icon('arrow')}
       </a>` : ''}
 
-      <div class="prose">${markdownToHTML(lesson.markdown)}</div>
+      <div class="prose-rail-wrap">
+        <div class="prose-conductor" id="prose-conductor" aria-hidden="true"><i></i></div>
+        <div class="prose">${markdownToHTML(lesson.markdown)}</div>
+      </div>
 
       <div class="lesson-complete">
         <div>
@@ -833,13 +926,16 @@ async function decorateReader(version) {
   }
 
   const meterBar = document.querySelector('#read-meter > i');
+  const conductorBar = document.querySelector('#prose-conductor > i');
   const tocLinks = tocNav ? [...tocNav.querySelectorAll('a')] : [];
   const setActiveToc = idx => tocLinks.forEach((a, i) => a.classList.toggle('active', i === idx));
   if (tocLinks.length) setActiveToc(0);
 
   const onScroll = () => {
     const total = document.documentElement.scrollHeight - innerHeight;
-    if (meterBar) meterBar.style.width = `${total > 0 ? Math.min(100, Math.max(0, (scrollY / total) * 100)) : 0}%`;
+    const pct = total > 0 ? Math.min(100, Math.max(0, (scrollY / total) * 100)) : 0;
+    if (meterBar) meterBar.style.width = `${pct}%`;
+    if (conductorBar) conductorBar.style.height = `${pct}%`;
     if (headings.length) {
       let active = 0;
       for (let i = 0; i < headings.length; i += 1) {

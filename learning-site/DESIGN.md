@@ -1,6 +1,6 @@
 ---
-name: MiniMind 学习手册 V7.0
-description: 现代技术出版物 / 科学标本（Editorial Specimen）风格，明暗双主题，31 篇精编双轨教程与 12 个交互实验室。
+name: MiniMind 学习手册 V8.0
+description: 瑞士科学铜版仪器（Swiss Copperplate Scientific Instrument）风格，暖象牙/暖炭黑双主题，1200×410 全景四态 SVG 仪器、31 篇精编双轨教程与 12 个交互实验室。
 colors:
   light:
     bg: "#faf8f4"
@@ -33,13 +33,13 @@ typography:
   prose: "16px / 1.88"
 ---
 
-# Design System: MiniMind 学习手册 V7.0
+# Design System: MiniMind 学习手册 V8.0
 
 ## Overview
 
-**Creative North Star: "现代技术出版物（Distill × Stripe Press × Anthropic Research）"**
+**Creative North Star: "瑞士科学铜版仪器（Distill × Stripe Press × Ciechanowski × Anthropic Research）"**
 
-V7.0 彻底重构了视觉样式、章节编排与内容体系：将原先 7 层叠加的历史 CSS（`~2,781` 行）收敛为 `src/styles/` 下 **5 个模块化样式表**（构建后 `126 KB` / `21.7 KB gzip`），去掉霓虹发光与硬暗色边框，改以**暖象牙纸面（默认浅色）**与**暖炭黑（深色）**配合克制的细线（hairline rules）和衬线标题呈现。
+V8.0 在 V7.0 暖象牙/暖炭黑双主题与 5 模块 CSS 架构基础上，经 Antigravity 与 `claude-opus-5-5` 两轮评审定稿：拆掉首页「左文右卡」玻璃盒，升级为**杂志封面报头（含 `Token` 真实 BPE 活字下标）+ 全宽无框 `1200×410` 四态铜版全景 SVG 仪器（`FIG. 01A–D`）**，并以「印刷准星 `+` / 45° 铜版斜纹 / `FIG. NN` 图号 / 双细线标本卡 / 阅读页左缘注墨流线」作为贯穿全站的统一图形母题（Motif）。
 
 ## CSS Architecture (`src/styles/`)
 
