@@ -12,6 +12,7 @@ import { mountTransformerLab, mountQkvLab, mountMhaGqaLab } from './labs-transfo
 import { mountChatTemplateLab, mountLoraLab, mountPagedAttnLab, mountVramBudgetLab } from './labs-v9.js';
 import { mountFlashAttnLab, mountParallel3dLab, mountScalingLawLab, mountSpecDecodeLab } from './labs-v10.js';
 import { mountTrainingView } from './training-view.js';
+import { injectLabOutcome } from './lab-outcomes.js';
 
 export const labStages = [
   { id: 'core',       roman: 'I',   title: '分词与 Transformer 核心', sub: 'PART 01–02 · 从字节编码到 QKV、多头与 RoPE' },
@@ -36,16 +37,16 @@ export const experiments = [
   { id: 'vram-budget',   stage: 'pretrain',  no: '19', isNew: true, title: '训练与推理显存账本堆积仪', short: '显存账本', tag: 'VRAM / ADAMW / OOM', description: '对比 MiniMind 至 Qwen4 在不同精度与 GPU 下的显存堆积塔与 OOM 红线。', lesson: 'c-02-6' },
   // Stage III · 对话微调与高效适配 (3)
   { id: 'chat-template', stage: 'sft',       no: '16', isNew: true, title: 'Chat Template & Tool Call 拼装器', short: '对话模板', tag: 'CHATML / #1–#26 / OBS', description: '实时看 JSON 对话编译成真实控制符流，并标注 tool_response 的 −100 掩码。', lesson: 'c-03-2' },
-  { id: 'labels',        stage: 'sft',       no: '04', title: '题目不评分，答案才评分', short: 'SFT 评分区域', tag: 'LABELS / LOSS', description: '沿错位 1 格对角走廊，观察 −100 梯度闸门如何挡住题目反传。', lesson: 'c-03-3' },
+  { id: 'labels',        stage: 'sft',       no: '04', title: '题目不评分，答案才评分', short: 'SFT 评分区域', tag: 'LABELS / LOSS', description: '沿错位 1 格对角对齐，看 −100 屏蔽线如何只考核回答、不死记提问。', lesson: 'c-03-3' },
   { id: 'lora',          stage: 'sft',       no: '17', isNew: true, title: 'LoRA 低秩旁路与参数压缩仪', short: 'LoRA 低秩', tag: 'LOW-RANK / MERGE', description: '拖动秩 r 与 α 看冻结主干与 A/B 瓶颈动态缩放，一键切换推理期零延迟合并。', lesson: 'c-04-5' },
   // Stage IV · 偏好对齐与强化学习 (2)
   { id: 'dpo',           stage: 'align',     no: '08', title: 'DPO 怎样拉高好回答、压低坏回答？', short: 'DPO 偏好拉推', tag: 'RLHF / BRADLEY-TERRY', description: '偏好拔河拓扑联动损失/梯度双曲线，演示双降退化与 #829 掩码。', lesson: 'c-04-3' },
-  { id: 'rl-algo',       stage: 'align',     no: '09', title: 'PPO · GRPO · CISPO · GSPO 算法对照', short: 'RL 算法稳定性', tag: 'GRPO / CISPO / GSPO', description: 'G=6 实时优势桑基联动比率示波器，对比 Token 裁剪与序列几何平均。', lesson: 'c-04-4' },
+  { id: 'rl-algo',       stage: 'align',     no: '09', title: 'PPO · GRPO · CISPO · GSPO 算法对照', short: 'RL 算法稳定性', tag: 'GRPO / CISPO / GSPO', description: '同题 6 份答案分叉对比流联动比率曲线，直观对比不同强化学习算法的稳定性。', lesson: 'c-04-4' },
   // Stage V · 推理引擎、实训与前沿 (6)
-  { id: 'sampling',      stage: 'inference', no: '06', title: '温度与核采样，怎样选下一个字？', short: '采样解码', tag: 'TEMP / TOP-K / TOP-P', description: '五段式过滤漏斗：惩罚重排、Top-K 闸门、Top-P 核柱与随机抽样。', lesson: 'c-02-3' },
+  { id: 'sampling',      stage: 'inference', no: '06', title: '温度与核采样，怎样选下一个字？', short: '采样解码', tag: 'TEMP / TOP-K / TOP-P', description: '五段式过滤漏斗：惩罚重排、Top-K 截断、Top-P 核采样与随机抽样。', lesson: 'c-02-3' },
   { id: 'cache',         stage: 'inference', no: '05', title: '每写一个字，都重读全文？', short: 'KV Cache', tag: 'PREFILL / DECODE', description: '对比逐词复用与全量重算，实时追踪 O(n) vs O(n²) 与显存标尺。', lesson: 'c-05-5' },
   { id: 'paged-attn',    stage: 'inference', no: '18', isNew: true, title: 'vLLM PagedAttention 显存分页', short: 'KV 分页', tag: '64-TOK BLOCK / PREFIX', description: '对比传统连续预留碎片浪费 vs vLLM 块表映射与 Prefix Caching 前缀共享。', lesson: 'c-05-5' },
-  { id: 'qwen4',         stage: 'inference', no: '10', title: 'Qwen4-35B-A3B 混合架构与 256 专家路由', short: 'Qwen4 混合架构', tag: '3:1 HYBRID / 256E MOE', description: '可点击 40 层 3:1 全脊柱、256→8 扇形路由与 1M 显存缩放双曲线。', lesson: 'c-06-4' },
+  { id: 'qwen4',         stage: 'inference', no: '10', title: 'Qwen4-35B-A3B 混合架构与 256 专家路由', short: 'Qwen4 混合架构', tag: '3:1 HYBRID / 256E MOE', description: '可点击 40 层 3:1 混合主干、256 选 8 专家分工与 1M 显存缩放双曲线。', lesson: 'c-06-4' },
   { id: 'colab-run',     stage: 'inference', no: '11', title: 'Colab 四阶段真实训练曲线回放', short: 'Colab 实训回放', tag: 'REAL GPU TELEMETRY', description: '回放 Pretrain → SFT → DPO → RLVR 真实 GPU 指标、比率偏差与生成对比。', lesson: 'c-06-2' },
   { id: 'frontier',      stage: 'inference',  no: '12', title: '2026-12 全球开源模型前沿图谱', short: '开源前沿图谱', tag: 'AA INDEX v5.0.2', description: '全景散点 + Pareto 效率前沿 + 右侧标本卡，对比 19 个前沿开源模型。', lesson: 'c-06-5' },
   // Stage VI · 工业系统与扩展定律 (4)
@@ -397,7 +398,7 @@ function mountTokensLab(root) {
 
     // Stage top pill indicators
     const stageHeaders = [
-      { no: '01', title: '活字原文', sub: s.unit, x: 34 },
+      { no: '01', title: '原始文字', sub: s.unit, x: 34 },
       { no: '02', title: 'UTF-8 字节流', sub: `${bN} B`, x: 282 },
       { no: '03', title: isSpec ? '特殊标记直通' : 'BPE 贪心合并', sub: `${pN} tok`, x: 586 },
       { no: '04', title: '整段 UTF-8 解码', sub: '无损还原', x: 938 },
@@ -1179,8 +1180,8 @@ function mountLabelsLab(root) {
       <path d="${bwdRailD}" fill="none" class="inst-sft-bwd-rail" marker-end="url(#${uid}-arr-warm)" data-pulse="warm" data-p-count="2" data-p-speed="0.46" data-p-r="3.0" data-p-key="sft-gate" />
       <path d="${deadRailD}" fill="none" class="inst-sft-dead-rail" stroke-dasharray="3 4" />
       <line x1="${gateX.toFixed(1)}" y1="212" x2="${gateX.toFixed(1)}" y2="314" class="inst-gate-line" />
-      <rect x="${(gateX - 30).toFixed(1)}" y="310" width="60" height="17" rx="2" class="inst-gate-badge" />
-      <text x="${gateX.toFixed(1)}" y="321.5" text-anchor="middle" class="inst-gate-txt">−100 闸</text>
+      <rect x="${(gateX - 38).toFixed(1)}" y="310" width="76" height="17" rx="2" class="inst-gate-badge" />
+      <text x="${gateX.toFixed(1)}" y="321.5" text-anchor="middle" class="inst-gate-txt">−100 屏蔽</text>
       ${impact}
       <text x="94" y="300" text-anchor="end" class="inst-micro-warm" font-size="9.5">反向 grad</text>
       ${gateIdx >= 2 ? `<text x="${((x0 + gateX) / 2).toFixed(1)}" y="314" text-anchor="middle" class="inst-micro-muted">grad = 0 · 题目不产生预测惩罚</text>` : ''}
@@ -1697,7 +1698,7 @@ function mountSamplingLab(root) {
       ${plateChrome(uid, W, H, 'FIG. L06', 'DECODING FILTER FUNNEL · PENALTY → TEMPERATURE → TOP-K → TOP-P → SOFTMAX', { dividers: [228, 456, 636, 842], divTop: 68, divBot: 372, rightTag: doSample ? `保留 ${keptCount}/8 · H=${entropy.toFixed(2)} bit` : `GREEDY ARGMAX → 「${sorted[0].token}」` })}
       <text x="36" y="54" class="inst-col-no">01</text><text x="56" y="54" class="inst-col-title">原始 Logit <tspan class="inst-col-sub">zᵢ</tspan></text>
       <text x="246" y="54" class="inst-col-no">02</text><text x="266" y="54" class="inst-col-title">惩罚 &amp; ÷T <tspan class="inst-col-sub">重排</tspan></text>
-      <text x="472" y="54" class="inst-col-no">03</text><text x="492" y="54" class="inst-col-title">Top-K 闸门 <tspan class="inst-col-sub">${doSample ? (topK === 0 ? '关' : `K=${topK}`) : '跳过'}</tspan></text>
+      <text x="472" y="54" class="inst-col-no">03</text><text x="492" y="54" class="inst-col-title">Top-K 截断 <tspan class="inst-col-sub">${doSample ? (topK === 0 ? '关' : `K=${topK}`) : '跳过'}</tspan></text>
       <text x="652" y="54" class="inst-col-no">04</text><text x="672" y="54" class="inst-col-title">Top-P 核柱 <tspan class="inst-col-sub">${doSample ? `P=${topP.toFixed(2)}` : '跳过'}</tspan></text>
       <text x="860" y="54" class="inst-col-no">05</text><text x="880" y="54" class="inst-col-title">重归一化概率 <tspan class="inst-col-sub">Σ=100%</tspan></text>
       ${origMarkup}${wires12}${col2Markup}${col3Markup}${kGateLine}
@@ -2030,33 +2031,42 @@ function mountLrLab(root) {
 // =========================================================================
 export function mountLab(root, id) {
   if (!root) return () => {};
-  if (id === 'tokens') return mountTokensLab(root);
-  if (id === 'training') return mountTrainingLab(root);
-  if (id === 'attention') return mountAttentionLab(root);
-  if (id === 'labels') return mountLabelsLab(root);
-  if (id === 'cache') return mountCacheLab(root);
-  if (id === 'sampling') return mountSamplingLab(root);
-  if (id === 'lr') return mountLrLab(root);
-  if (id === 'dpo') return mountDpoLab(root);
-  if (id === 'rl-algo') return mountRlAlgoLab(root);
-  if (id === 'qwen4') return mountQwen4Lab(root);
-  if (id === 'frontier') return mountFrontierLab(root);
-  if (id === 'transformer') return mountTransformerLab(root);
-  if (id === 'qkv') return mountQkvLab(root);
-  if (id === 'mha-gqa') return mountMhaGqaLab(root);
-  if (id === 'chat-template') return mountChatTemplateLab(root);
-  if (id === 'lora') return mountLoraLab(root);
-  if (id === 'paged-attn') return mountPagedAttnLab(root);
-  if (id === 'vram-budget') return mountVramBudgetLab(root);
-  if (id === 'flash-attn') return mountFlashAttnLab(root);
-  if (id === 'parallel-3d') return mountParallel3dLab(root);
-  if (id === 'scaling-law') return mountScalingLawLab(root);
-  if (id === 'spec-decode') return mountSpecDecodeLab(root);
+  let stop = () => {};
   if (id === 'colab-run') {
     let alive = true, stopInner = () => {};
     root.innerHTML = '<div id="training-stage-root"><p class="v6-loading">正在读取训练报告…</p></div>';
-    mountTrainingView(root, () => alive).then(fn => { if (alive) stopInner = fn; else fn(); });
+    injectLabOutcome(root, id);
+    const stageEl = root.querySelector('#training-stage-root');
+    mountTrainingView(stageEl, () => alive).then(fn => { if (alive) stopInner = fn; else fn(); });
     return () => { alive = false; stopInner(); };
   }
-  return mountTokensLab(root);
+  const map = {
+    tokens: mountTokensLab,
+    training: mountTrainingLab,
+    attention: mountAttentionLab,
+    labels: mountLabelsLab,
+    cache: mountCacheLab,
+    sampling: mountSamplingLab,
+    lr: mountLrLab,
+    dpo: mountDpoLab,
+    'rl-algo': mountRlAlgoLab,
+    qwen4: mountQwen4Lab,
+    frontier: mountFrontierLab,
+    transformer: mountTransformerLab,
+    qkv: mountQkvLab,
+    'mha-gqa': mountMhaGqaLab,
+    'chat-template': mountChatTemplateLab,
+    lora: mountLoraLab,
+    'paged-attn': mountPagedAttnLab,
+    'vram-budget': mountVramBudgetLab,
+    'flash-attn': mountFlashAttnLab,
+    'parallel-3d': mountParallel3dLab,
+    'scaling-law': mountScalingLawLab,
+    'spec-decode': mountSpecDecodeLab,
+  };
+  const fn = map[id] || mountTokensLab;
+  const resolvedId = map[id] ? id : 'tokens';
+  stop = fn(root);
+  injectLabOutcome(root, resolvedId);
+  return stop;
 }

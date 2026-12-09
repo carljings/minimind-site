@@ -12,6 +12,51 @@ const W = 1200;
 const H = 410;
 const MAX_GEN = 3;
 
+import { renderOutcomeCardMarkup } from './lab-outcomes.js';
+
+const HERO_OUTCOMES = {
+  pretrain: {
+    badge: '阶段 1 · 训练后效果（效果示意）',
+    title: '预训练（Pretrain）之后：模型学会“接着往下写”，但还不会好好聊天',
+    glossary: '术语「自回归」听起来吓人，其实就是“文字接龙”：根据前面所有词猜出下一个最可能的词，再把这个词拼回末尾，继续猜下一个。',
+    input: '「中国的首都是」  /  「你好」',
+    beforeLabel: '训练前（随机权重）',
+    before: '完全乱码胡言（如「的啊走水#」），不懂任何语法、词语搭配或世界常识。',
+    afterLabel: '预训练后（会续写，不懂对话）',
+    after: '能顺畅续写「中国的首都是北京，历史悠久…」；但你发「你好」，它可能当成文章硬接「，今天天气不错，小明出门了」——分不清你在跟它对话。',
+  },
+  sft: {
+    badge: '阶段 2 · 训练后效果（效果示意）',
+    title: '对话微调（SFT）之后：分清“谁在问、自己怎么答”，不再僵硬续写',
+    glossary: '术语「−100 屏蔽线」就是把“用户提问”盖住不打分（PyTorch 约定 ignore_index=−100），模型照常读懂题目，但只考核“助手回答”部分，避免去学用户发问。',
+    input: '用户：「你好，请介绍一下自己」',
+    beforeLabel: '微调前（只会僵硬续写）',
+    before: '顺着你的句子继续写更多问题：「？你叫什么名字？今年几岁了？」，也不知道什么时候该停下来。',
+    afterLabel: '微调后（一问一答、主动停笔）',
+    after: '分清用户和助手角色，自然回答：「你好！我是 MiniMind，一个开源对话助手，请问有什么可以帮你？」，说完主动吐出 </s> 停止生成。',
+  },
+  rlhf: {
+    badge: '阶段 3 · 训练后效果（效果示意）',
+    title: '强化学习（RLHF / GRPO）之后：好答案更常出现，会分步检查少蒙错',
+    glossary: '旧称「桑基」只是画图方式（线越粗代表越鼓励）。GRPO 的白话做法就是：同一题让模型一次写 6 份草稿，高于平均分的加强、低于平均分的压低，优胜劣汰。',
+    input: '数学题：「6511 − 6758 = ?」（真值 −247）',
+    beforeLabel: '强化前（容易顺嘴蒙错）',
+    before: '虽然懂对话格式，但遇到计算或推理题容易随口猜错（如「−257」），很少主动验算符号和借位。',
+    afterLabel: '强化后（更准、更会推理与用工具）',
+    after: '答对的高分思路（如调用计算器、先比大小再借位）被不断放大，稳定得出「−247」，乱猜和格式崩坏被压低。',
+  },
+  qwen4: {
+    badge: '阶段 4 · 新架构效果（效果示意）',
+    title: '前沿混合架构之后：拥有大模型知识量，却只花小模型的显存和算力',
+    glossary: '「3:1 混合」指每 4 层大脑用 3 层快速扫读 + 1 层回头精读；「MoE 256 选 8」指 256 位专科老师里，每个字只请最相关的 8 位回答。',
+    input: '一次性读入整本书 / 超长代码库（最高 1M 字）',
+    beforeLabel: '传统稠密全注意力模型',
+    before: '每吐 1 个字都要唤醒 100% 参数，且每一层都要存完整历史笔记，文本一长显存飙升、推理又慢又贵。',
+    afterLabel: '3:1 混合 + MoE（以 Qwen4-35B-A3B 为例）',
+    after: '总知识量 35B，但每个字仅激活约 3B 参数、仅 1/4 层需存精读笔记；读长文不爆显存，兼顾聪明、省钱与高速。',
+  },
+};
+
 const esc = s => String(s ?? '')
   .replaceAll('&', '&amp;')
   .replaceAll('<', '&lt;')
@@ -354,36 +399,36 @@ const QWEN4_ROUTES = [
 
 const MODE_META = {
   pretrain: {
-    label: 'Pretrain · 自回归',
+    label: '1. 预训练 · 学会续写',
     fig: 'FIG. 01A',
-    sub: 'CONTINUOUS TRANSFORMER PIPELINE · 8 LAYERS · D=768 · V=6,400',
+    sub: 'PRETRAIN · NEXT-TOKEN PREDICTION · 8 LAYERS · D=768 · V=6,400',
     source: 'model/model_minimind.py',
     line: 128,
     lab: '#/lab/training',
     labName: '训练闭环实验',
   },
   sft: {
-    label: 'SFT · −100 闸门',
+    label: '2. 对话微调 · 只学回答',
     fig: 'FIG. 01B',
-    sub: 'BIDIRECTIONAL FLOW · IGNORE_INDEX = −100 GRADIENT GATE',
+    sub: 'SFT · READ PROMPT + ONLY GRADE ASSISTANT (IGNORE_INDEX = −100)',
     source: 'dataset/lm_dataset.py',
     line: 90,
     lab: '#/lab/labels',
     labName: 'SFT 掩码实验',
   },
   rlhf: {
-    label: 'RLHF · GRPO 桑基',
+    label: '3. 强化学习 · 优胜劣汰',
     fig: 'FIG. 01C',
-    sub: 'GROUP RELATIVE POLICY OPTIMIZATION · G=6 · NO CRITIC · KL TETHER',
+    sub: 'RLHF / GRPO · 6 DRAFTS COMPARE AGAINST GROUP MEAN · KL TETHER',
     source: 'trainer/train_grpo.py',
     line: 1,
     lab: '#/lab/rl-algo',
     labName: 'RL 算法工作台',
   },
   qwen4: {
-    label: 'Qwen4 · 3:1 混合',
+    label: '4. 前沿架构 · 省显存提速',
     fig: 'FIG. 01D',
-    sub: '30× GATED DELTANET + 10× QSA · L2 ENGRAM ~20.5B · 256E TOP-8',
+    sub: 'QWEN4-35B-A3B · 3 FAST + 1 FULL ATTENTION · 256 EXPERTS TOP-8',
     source: 'scripts/convert_model.py',
     line: 1,
     lab: '#/lab/qwen4',
@@ -545,7 +590,7 @@ function buildPretrainSvg(state) {
         ? `M ${attnRailX} ${yj - 6} C ${attnRailX + 54} ${yj - 22}, ${attnRailX + 54} ${yj + 22}, ${attnRailX} ${yj + 6}`
         : `M ${attnRailX} ${yj} Q ${cx} ${cy}, ${attnRailX + 2} ${qY}`;
       const lblX = j === qIdx ? attnRailX + 52 : attnRailX + bulge * 0.56 + 10;
-      const lblY = j === qIdx ? yj - 12 : cy + 3;
+      const lblY = j === qIdx ? yj + 16 : cy + 3;
       attnPaths.push(`<g class="inst-attn-edge">
         <path d="${d}" fill="none" stroke="url(#inst-arc-grad)" stroke-width="${sw.toFixed(2)}" stroke-opacity="${(0.26 + w * 0.72).toFixed(2)}" stroke-linecap="round" />
         ${w >= 0.14 || isTokFocus ? `<text x="${lblX.toFixed(1)}" y="${lblY.toFixed(1)}" class="inst-attn-lbl">${(w * 100).toFixed(0)}%</text>` : ''}
@@ -622,18 +667,18 @@ function buildPretrainSvg(state) {
   <!-- 顶部自回归回环弧 -->
   <g class="inst-return-group ${dimCls}">
     <path d="${returnPath}" fill="none" stroke="url(#inst-return-grad)" stroke-width="1.45" stroke-dasharray="5 4" marker-end="url(#inst-arr-accent)" data-pulse-path="return" />
-    <rect x="444" y="45" width="344" height="22" rx="11" class="inst-pill-bg" />
-    <text x="616" y="59.5" text-anchor="middle" class="inst-return-lbl">${canGen ? `自回归回环 · 点击右侧候选词飞回入口续写 (${state.genCount}/${MAX_GEN} 步)` : `已完成 ${MAX_GEN}/${MAX_GEN} 步续写 · 点「重置」或换句探索`}</text>
+    <rect x="406" y="45" width="420" height="22" rx="11" class="inst-pill-bg" />
+    <text x="616" y="59.5" text-anchor="middle" class="inst-return-lbl">${canGen ? `逐词接龙（自回归）· 点右侧候选词拼回末尾继续猜 (${state.genCount}/${MAX_GEN} 步)` : `已完成 ${MAX_GEN}/${MAX_GEN} 步续写 · 点「重置」或换句探索`}</text>
   </g>
 
   <!-- 六段栏头 -->
   <g class="inst-headers">
-    <text x="34"  y="102" class="inst-col-no">01</text><text x="53"  y="102" class="inst-col-title">活字 &amp; 768d 向量</text>
-    <text x="250" y="102" class="inst-col-no">02</text><text x="269" y="102" class="inst-col-title">因果注意力弧 <tspan class="inst-col-sub">(悬停词元)</tspan></text>
-    <text x="466" y="102" class="inst-col-no">03</text><text x="485" y="102" class="inst-col-title">L1–L8 残差流脊柱</text>
-    <text x="738" y="102" class="inst-col-no">04</text><text x="757" y="102" class="inst-col-title">lm_head 投影</text>
-    <text x="884" y="102" class="inst-col-no">05</text><text x="903" y="102" class="inst-col-title">Softmax · T=${temp.toFixed(1)}</text>
-    <text x="1131" y="156" text-anchor="middle" class="inst-col-no">06 出口</text>
+    <text x="34"  y="102" class="inst-col-no">01</text><text x="53"  y="102" class="inst-col-title">切词 → 数字向量</text>
+    <text x="250" y="102" class="inst-col-no">02</text><text x="269" y="102" class="inst-col-title">往前参考哪些词 <tspan class="inst-col-sub">(悬停)</tspan></text>
+    <text x="466" y="102" class="inst-col-no">03</text><text x="485" y="102" class="inst-col-title">8 层思考主干道</text>
+    <text x="738" y="102" class="inst-col-no">04</text><text x="757" y="102" class="inst-col-title">给全词表打分</text>
+    <text x="884" y="102" class="inst-col-no">05</text><text x="903" y="102" class="inst-col-title">转成概率 · T=${temp.toFixed(1)}</text>
+    <text x="1131" y="156" text-anchor="middle" class="inst-col-no">06 猜出的词</text>
   </g>
 
   <!-- ① 活字输入 + BPE ID + 14 格向量指纹热力柱 -->
@@ -668,8 +713,8 @@ function buildPretrainSvg(state) {
 
   <!-- ③ L1–L8 残差流脊柱 -->
   <g class="inst-col-spine ${dimCls}">
-    <text x="590" y="138" text-anchor="middle" class="inst-micro-accent">↑ GQA 注意力抽头 (8Q / 4KV · QK-Norm)</text>
-    <text x="590" y="330" text-anchor="middle" class="inst-micro-warm">↓ SwiGLU 前馈抽头 (d_ff = 2,432)</text>
+    <text x="590" y="138" text-anchor="middle" class="inst-micro-accent">↑ GQA 注意力分支（联系上下文 · 8Q/4KV）</text>
+    <text x="590" y="330" text-anchor="middle" class="inst-micro-warm">↓ SwiGLU 前馈分支（提取知识 · d_ff = 2,432）</text>
     <path d="${taperedBody}" class="inst-spine-fill" />
     ${spineStrands}
     ${layerXs.map((lx, i) => {
@@ -684,7 +729,7 @@ function buildPretrainSvg(state) {
         <text x="${lx.toFixed(1)}" y="${spineY - gqaH - 17}" text-anchor="middle" class="inst-tap-lbl">L${i + 1}</text>
       </g>`;
     }).join('')}
-    <text x="466" y="374" class="inst-micro-muted">${hoverLayer !== null ? `Layer ${hoverLayer + 1}/8 · RMSNorm → GQA → + → RMSNorm → SwiGLU` : '流束随层深增厚 · 形状恒为 [1, L, 768]'}</text>
+    <text x="466" y="374" class="inst-micro-muted">${hoverLayer !== null ? `第 ${hoverLayer + 1}/8 层 · RMSNorm → GQA → 残差相加 → SwiGLU` : '信息逐层叠加变丰富 · 形状 [1, L, 768]'}</text>
   </g>
 
   <!-- ④ lm_head top-6 + 长尾扇形投影 -->
@@ -740,8 +785,8 @@ function buildSftSvg(state) {
   ${plateChrome(MODE_META.sft.fig, MODE_META.sft.sub)}
 
   <!-- 顶部语义区标题 -->
-  <text x="${x0}" y="68" class="inst-col-title">提示与模板区（6 Tokens）· <tspan class="inst-micro-warm">labels = −100 屏蔽</tspan></text>
-  <text x="${gateX + 14}" y="68" class="inst-col-title">助手回答区（6 Tokens）· <tspan class="inst-micro-ok">计入 Cross-Entropy Loss</tspan></text>
+  <text x="${x0}" y="68" class="inst-col-title">用户提问与模板（6 词）· <tspan class="inst-micro-warm">不打分（labels = −100）</tspan></text>
+  <text x="${gateX + 14}" y="68" class="inst-col-title">助手回答区（6 词）· <tspan class="inst-micro-ok">只考核这里（算 Loss 改权重）</tspan></text>
 
   <!-- 左侧铜版斜纹 −100 压暗罩（视觉主角！） -->
   <rect x="${x0 - 8}" y="80" width="${gateX - x0 + 4}" height="228" rx="3" fill="url(#inst-hatch)" class="inst-sft-mask-zone" />
@@ -777,8 +822,8 @@ function buildSftSvg(state) {
   <g opacity="${bwdDim}">
     <path d="M ${endX} ${bwdRailY} L ${gateX + 12} ${bwdRailY}" fill="none" class="inst-sft-bwd-rail" marker-end="url(#inst-arr-warm)" data-pulse-path="sft-bwd" />
     <line x1="${gateX - 6}" y1="${bwdRailY}" x2="${x0}" y2="${bwdRailY}" class="inst-sft-dead-rail" stroke-dasharray="3 5" />
-    <text x="${endX}" y="${bwdRailY + 19}" text-anchor="end" class="inst-micro-warm">← 反向梯度 BACKWARD：仅右侧 6 格汇入梯度流，撞上 −100 闸门立即清零</text>
-    <text x="${x0}" y="${bwdRailY + 19}" class="inst-micro-muted">梯度已截断（题目不被死记硬背）</text>
+    <text x="${endX}" y="${bwdRailY + 19}" text-anchor="end" class="inst-micro-warm">← 反向改错 BACKWARD：只根据右侧 6 格调整权重，到「−100 屏蔽线」立即停止</text>
+    <text x="${x0}" y="${bwdRailY + 19}" class="inst-micro-muted">梯度已清零（不死记用户提问）</text>
     <!-- 撞击波纹（由 rAF 驱动缩放透明度） -->
     <g data-sft-impact transform="translate(${gateX + 2}, ${bwdRailY})" aria-hidden="true">
       <circle cx="0" cy="0" r="6" class="inst-impact-ring" />
@@ -788,11 +833,11 @@ function buildSftSvg(state) {
     </g>
   </g>
 
-  <!-- 物理铜版闸门竖墙 -->
+  <!-- 物理铜版屏蔽竖线 -->
   <g class="inst-gate-wall">
     <line x1="${gateX}" y1="74" x2="${gateX}" y2="312" class="inst-gate-line" />
-    <rect x="${gateX - 42}" y="181" width="84" height="22" rx="2" class="inst-gate-badge" />
-    <text x="${gateX}" y="195.5" text-anchor="middle" class="inst-gate-txt">−100 闸门</text>
+    <rect x="${gateX - 48}" y="181" width="96" height="22" rx="2" class="inst-gate-badge" />
+    <text x="${gateX}" y="195.5" text-anchor="middle" class="inst-gate-txt">−100 屏蔽线</text>
   </g>
 
   <!-- 底部 Colab T4 全量 SFT 实测失衡比例尺 -->
@@ -824,14 +869,14 @@ function buildGrpoSvg(state) {
 
   <!-- 唯一的一条 π_ref KL 虚线锚定弦（完全走栏头上方 y=55，零穿字） -->
   <path d="M 132 174 C 132 54, 240 54, 608 54 C 980 54, 1138 54, 1138 72" fill="none" class="inst-kl-tether" stroke-dasharray="6 4" marker-end="url(#inst-arr-accent)" />
-  <rect x="448" y="43" width="318" height="21" rx="10.5" class="inst-pill-bg" />
-  <text x="607" y="57" text-anchor="middle" class="inst-micro-accent">冻结参考模型 π_ref · 单条 KL 约束弦防跑偏</text>
+  <rect x="418" y="43" width="378" height="21" rx="10.5" class="inst-pill-bg" />
+  <text x="607" y="57" text-anchor="middle" class="inst-micro-accent">原模型 π_ref 牵引线（KL 约束 · 防止为刷分乱说话）</text>
 
   <!-- 栏头（位于 y=86，彻底避开上方 π_ref 弦） -->
   <text x="38"  y="86" class="inst-col-no">01 同题输入</text>
-  <text x="256" y="86" class="inst-col-no">02 并行采样 G=6</text>
-  <text x="438" y="86" class="inst-col-no">03 组内相对优势 Aᵢ = (rᵢ − μ) / σ</text>
-  <text x="876" y="86" class="inst-col-no">04 策略概率更新（无需 Critic）</text>
+  <text x="256" y="86" class="inst-col-no">02 写 6 份草稿</text>
+  <text x="438" y="86" class="inst-col-no">03 跟组均分对比打分 Aᵢ = (rᵢ − μ) / σ</text>
+  <text x="876" y="86" class="inst-col-no">04 好答案加权 / 差答案压低</text>
 
   <!-- ① 单一 Prompt 印模 -->
   <g>
@@ -846,7 +891,7 @@ function buildGrpoSvg(state) {
 
   <!-- 组均分水平虚线基准线（精确把 3 正 3 负隔开） -->
   <line x1="430" y1="${meanY}" x2="1158" y2="${meanY}" class="inst-mean-line" stroke-dasharray="4 4" />
-  <rect x="742" y="${meanY - 10}" width="110" height="20" rx="2" class="inst-pill-bg" />
+  <rect x="734" y="${meanY - 10}" width="126" height="20" rx="2" class="inst-pill-bg" />
   <text x="797" y="${meanY + 3.5}" text-anchor="middle" class="inst-micro-muted">μ = +0.50 · σ = 1.71</text>
 
   <!-- ② 1→6 桑基分叉 + ③ 轨迹卡 + ④ 优劣双向优势条 -->
@@ -946,8 +991,8 @@ function buildQwen4Svg(state) {
   ${plateChrome(MODE_META.qwen4.fig, MODE_META.qwen4.sub, [784])}
 
   <!-- 栏头 -->
-  <text x="42"  y="68" class="inst-col-no">01 40 层 3:1 混合脊柱（30 刻度点 + 10 QSA 检索弧）</text>
-  <text x="802" y="68" class="inst-col-no">02 MoE 稀疏路由（256 选 8）</text>
+  <text x="42"  y="68" class="inst-col-no">01 40 层大脑：3 层速读 + 1 层精读（重复 ×10 组）</text>
+  <text x="802" y="68" class="inst-col-no">02 专家分工（256 位只请 8 位）</text>
 
   <!-- 顶部放大镜：展开 1 个完整 4 层周期 (L1–L4) -->
   <g transform="translate(50, 82)">
@@ -1067,6 +1112,8 @@ export function neuralSceneMarkup() {
 
     <div class="inst-console" data-inst-console></div>
 
+    <div data-inst-outcome></div>
+
     <div class="inst-colophon">
       <span class="inst-honest-note">Token ID / 字节实测自 <code>model/tokenizer.json</code>（V=6,400），SFT 占比与 RLVR 题来自 Colab T4 实测；Attention 与 logits 为<strong>教学校准示意值</strong>。</span>
       <div class="inst-colophon-links">
@@ -1084,6 +1131,7 @@ export function mountNeuralScene(container) {
   const svg = shell.querySelector('[data-inst-svg]');
   const ctxEl = shell.querySelector('[data-inst-ctx]');
   const consoleEl = shell.querySelector('[data-inst-console]');
+  const outcomeEl = shell.querySelector('[data-inst-outcome]');
   const pauseBtn = shell.querySelector('[data-inst-pause]');
   const pauseIcon = shell.querySelector('[data-inst-pause-icon]');
   const pauseTxt = shell.querySelector('[data-inst-pause-txt]');
@@ -1126,14 +1174,14 @@ export function mountNeuralScene(container) {
       </div>`;
     } else if (state.mode === 'sft') {
       ctxEl.innerHTML = `<div class="inst-seg" role="group" aria-label="SFT 流向筛选">
-        <button type="button" data-sft-filter="both" aria-pressed="${state.sftFilter === 'both'}">双流对照</button>
-        <button type="button" data-sft-filter="fwd" aria-pressed="${state.sftFilter === 'fwd'}">仅前向</button>
-        <button type="button" data-sft-filter="bwd" aria-pressed="${state.sftFilter === 'bwd'}">仅反向</button>
+        <button type="button" data-sft-filter="both" aria-pressed="${state.sftFilter === 'both'}">读写对照</button>
+        <button type="button" data-sft-filter="fwd" aria-pressed="${state.sftFilter === 'fwd'}">只看读题</button>
+        <button type="button" data-sft-filter="bwd" aria-pressed="${state.sftFilter === 'bwd'}">只看改错</button>
       </div>`;
     } else if (state.mode === 'qwen4') {
       ctxEl.innerHTML = `<button type="button" class="inst-action-chip" data-inst-reroute>换词重路由 ↻</button>`;
     } else {
-      ctxEl.innerHTML = `<span class="inst-meta-pill">unbiased=False · 无 Critic 省 50% 显存</span>`;
+      ctxEl.innerHTML = `<span class="inst-meta-pill">组内互比 · 省掉单独裁判模型</span>`;
     }
   }
 
@@ -1162,13 +1210,13 @@ export function mountNeuralScene(container) {
       </div>`;
     } else if (state.mode === 'sft') {
       consoleEl.innerHTML = `<div class="inst-console-note">
-        <strong>为什么必须盖 <code>−100</code> 遮罩？</strong>
-        <span>PyTorch 交叉熵默认 <code>ignore_index=-100</code>。前向传播照常读完提问，反向传播则在闸门处把提问段梯度归零，只逼模型学好回答（含停笔符 <code>&lt;|im_end|&gt;</code>）。</span>
+        <strong>为什么提问要标 <code>−100</code>？</strong>
+        <span>PyTorch 交叉熵默认 <code>ignore_index=-100</code>。前向读题时照常看完提问，反向改错则在屏蔽线处把提问段梯度归零，只逼模型学好回答（含停笔符 <code>&lt;|im_end|&gt;</code>）。</span>
       </div>`;
     } else if (state.mode === 'rlhf') {
       consoleEl.innerHTML = `<div class="inst-console-note">
-        <strong>GRPO 如何省掉 Critic 网络？</strong>
-        <span>对同一道题并行采样 <code>G=6</code> 份回答，用组内均分 <code>μ</code> 当基线：高于均分（绿）拉高概率，低于均分（橙）压低概率，上方单条 <code>π_ref</code> 虚线弦防止为骗分而遗忘正常语言。</span>
+        <strong>怎么判断 6 份草稿谁好谁差？</strong>
+        <span>对同一道题一次生成 <code>G=6</code> 份回答，用这组平均分 <code>μ</code> 当及格线：高于均分（绿，线更粗）提高概率，低于均分（橙）压低概率；上方 <code>π_ref</code> 牵引线防止为了刷分乱说话。</span>
       </div>`;
     } else {
       consoleEl.innerHTML = `<div class="inst-console-note">
@@ -1243,6 +1291,7 @@ export function mountNeuralScene(container) {
     labLink.textContent = `深入${meta.labName} →`;
     buildContextControls();
     buildConsoleBar();
+    if (outcomeEl) outcomeEl.innerHTML = renderOutcomeCardMarkup(HERO_OUTCOMES[state.mode], 'hero');
     renderSvg();
   }
 
@@ -1345,6 +1394,7 @@ export function mountNeuralScene(container) {
     state.hoverLayer = null;
     buildContextControls();
     buildConsoleBar();
+    if (outcomeEl) outcomeEl.innerHTML = renderOutcomeCardMarkup(HERO_OUTCOMES[state.mode], 'hero');
     renderSvg();
   }
 

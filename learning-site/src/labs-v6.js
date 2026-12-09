@@ -334,7 +334,7 @@ export function mountRlAlgoLab(container) {
     </div>
     <div class="lp-sub-sheet">
       <div class="lp-sheet-head">
-        <span>拖动 G = 6 条回答得分 <code>rᵢ ∈ [−3, +3]</code>（实时驱动左侧桑基流粗细与优势 Aᵢ）</span>
+        <span>拖动 G = 6 条回答得分 <code>rᵢ ∈ [−3, +3]</code>（实时改变左侧连线粗细与优势分 Aᵢ）</span>
         <small data-rl-gsum></small>
       </div>
       <div class="lp-rl-sliders">
@@ -428,7 +428,7 @@ export function mountRlAlgoLab(container) {
 
     svg.innerHTML = `${plateDefs(uid)}
       ${plateChrome(uid, W, H, 'FIG. L09', 'GROUP RELATIVE SANKEY & IMPORTANCE RATIO OSCILLOSCOPE', { dividers: [488], divTop: 68, divBot: 392, rightTag: `|y|=${seqLen} tok · GSPO sᵢ=${gspoRatio.toFixed(4)}` })}
-      <text x="34" y="54" class="inst-col-no">01</text><text x="54" y="54" class="inst-col-title">G=6 组内相对优势桑基 <tspan class="inst-col-sub">(Aᵢ=(rᵢ−μ)/σ)</tspan></text>
+      <text x="34" y="54" class="inst-col-no">01</text><text x="54" y="54" class="inst-col-title">同题 6 份答案优劣对比 <tspan class="inst-col-sub">(Aᵢ=(rᵢ−μ)/σ)</tspan></text>
       <text x="506" y="54" class="inst-col-no">02</text><text x="526" y="54" class="inst-col-title">重要性比率示波器 <tspan class="inst-col-sub">(Token 级 rₜ vs GSPO 序列级 sᵢ)</tspan></text>
       <text x="34" y="75" class="inst-micro-muted">μ = ${mu.toFixed(2)} · σ = ${std.toFixed(2)}</text>
       <text x="470" y="75" text-anchor="end" class="${dead ? 'inst-micro-warm-bold' : 'inst-micro-ok'}">${dead ? '⚠ σ=0 零梯度' : '✓ 相对优势有效'}</text>
@@ -676,7 +676,7 @@ export function mountQwen4Lab(container) {
 
     svg.innerHTML = `${plateDefs(uid)}
       ${plateChrome(uid, W, H, 'FIG. L10', 'QWEN4-35B-A3B · 3:1 HYBRID ATTENTION · 256E TOP-8 MOE · 1M CONTEXT', { dividers: [{ x: 706, y1: 222, y2: 416 }], rightTag: `L${selectedLayer + 1}: ${isSelQsa ? 'QSA 稀疏' : 'DeltaNet 线性'}` })}
-      <text x="34" y="54" class="inst-col-no">01</text><text x="54" y="54" class="inst-col-title">40 层 3:1 混合注意力脊柱 <tspan class="inst-col-sub">(30× GatedDeltaNet 定长状态 + 10× QSA 稀疏检索 · 点击任意层)</tspan></text>
+      <text x="34" y="54" class="inst-col-no">01</text><text x="54" y="54" class="inst-col-title">40 层 3:1 混合主干 <tspan class="inst-col-sub">(30 层速读 + 10 层精读 QSA · 点击任意层)</tspan></text>
       <path d="M ${lx(0)} ${railY} L ${lx(39)} ${railY}" fill="none" class="inst-q4-rail" data-pulse="accent" data-p-count="3" data-p-speed="0.26" data-p-r="2.9" />
       ${qsaArcs}${layerTicks}
       <line x1="${lx(1)}" y1="${railY + 18}" x2="${lx(1)}" y2="177" class="inst-eng-drop" />

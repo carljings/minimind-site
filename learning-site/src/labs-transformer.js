@@ -315,7 +315,7 @@ export function mountTransformerLab(container) {
       <rect x="868" y="78" width="276" height="122" rx="3.5" class="lp-die-ok lp-is-active-ok" />
       <rect x="1062" y="86" width="72" height="16" rx="2" fill="var(--accent-ok)" />
       <text x="1098" y="97" text-anchor="middle" class="lp-badge-ink" font-size="7.8">主流 LLM</text>
-      <text x="1006" y="106" text-anchor="middle" class="inst-col-title" font-size="12">单向因果自回归解码器</text>
+      <text x="1006" y="106" text-anchor="middle" class="inst-col-title" font-size="12">单向逐词续写（自回归）</text>
       <text x="1006" y="120" text-anchor="middle" class="inst-micro-muted" font-size="8.5">下三角掩码 · 统一为「预测下一个词」</text>
       ${miniMat(974, 128, 'causal')}
       <path d="M 1070 158 C 1110 158, 1110 120, 1086 120" fill="none" stroke="var(--accent-ok)" stroke-width="1.6" stroke-dasharray="3 2" data-pulse="ok" data-p-speed="0.5" data-p-r="2.4" />
