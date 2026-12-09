@@ -1,5 +1,11 @@
 # 发布记录与更新方式
 
+## 2026-12-09 V10.0.4 动画标签中英双标 + RLHF (RL)「推理能力与超级审美」补强
+
+- 地址：<https://carljings.top/minimind/?v=10.0.4> · 当前版本：`/var/www/minimind/releases/20261209-1051-v10.0.4/`（可一键回滚至 `20261209-1034-v10.0.3`）。
+- 首页 4 个 Tab 统一采用中英双标：`1. 预训练 Pretrain · 续写` / `2. 对话微调 SFT · 回答` / `3. 强化学习 RLHF (RL) · 推理` / `4. 前沿架构 Qwen4 · 省显存`（[neural-scene.js](src/neural-scene.js)）。
+- 强化学习效果卡（首页 `HERO_OUTCOMES.rlhf` 与 `Lab 09` `LAB_OUTCOMES['rl-algo']`，[lab-outcomes.js](src/lab-outcomes.js)）补强「推理能力」并阐明这是大模型拉开差距的关键——高质量推理过程数据与严谨高质量 Code 代码可帮助模型顿悟“超级审美”，解决未见过的新问题。
+
 ## 2026-12-09 V10.0.3 全站 27 个动画白话化改写 +「训练前后效果对比」卡
 
 - 地址：<https://carljings.top/minimind/?v=10.0.3>（首页 4 态全景动画 + 全部 23 台独立/正文直嵌交互仪器）。

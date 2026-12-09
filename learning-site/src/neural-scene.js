@@ -16,37 +16,37 @@ import { renderOutcomeCardMarkup } from './lab-outcomes.js';
 
 const HERO_OUTCOMES = {
   pretrain: {
-    badge: '阶段 1 · 训练后效果（效果示意）',
+    badge: '阶段 1 · 预训练 Pretrain · 训练后效果（示意）',
     title: '预训练（Pretrain）之后：模型学会“接着往下写”，但还不会好好聊天',
     glossary: '术语「自回归」听起来吓人，其实就是“文字接龙”：根据前面所有词猜出下一个最可能的词，再把这个词拼回末尾，继续猜下一个。',
     input: '「中国的首都是」  /  「你好」',
     beforeLabel: '训练前（随机权重）',
     before: '完全乱码胡言（如「的啊走水#」），不懂任何语法、词语搭配或世界常识。',
-    afterLabel: '预训练后（会续写，不懂对话）',
+    afterLabel: 'Pretrain 后（会续写，不懂对话）',
     after: '能顺畅续写「中国的首都是北京，历史悠久…」；但你发「你好」，它可能当成文章硬接「，今天天气不错，小明出门了」——分不清你在跟它对话。',
   },
   sft: {
-    badge: '阶段 2 · 训练后效果（效果示意）',
+    badge: '阶段 2 · 对话微调 SFT · 训练后效果（示意）',
     title: '对话微调（SFT）之后：分清“谁在问、自己怎么答”，不再僵硬续写',
     glossary: '术语「−100 屏蔽线」就是把“用户提问”盖住不打分（PyTorch 约定 ignore_index=−100），模型照常读懂题目，但只考核“助手回答”部分，避免去学用户发问。',
     input: '用户：「你好，请介绍一下自己」',
-    beforeLabel: '微调前（只会僵硬续写）',
+    beforeLabel: 'SFT 前（只会僵硬续写）',
     before: '顺着你的句子继续写更多问题：「？你叫什么名字？今年几岁了？」，也不知道什么时候该停下来。',
-    afterLabel: '微调后（一问一答、主动停笔）',
+    afterLabel: 'SFT 后（一问一答、主动停笔）',
     after: '分清用户和助手角色，自然回答：「你好！我是 MiniMind，一个开源对话助手，请问有什么可以帮你？」，说完主动吐出 </s> 停止生成。',
   },
   rlhf: {
-    badge: '阶段 3 · 训练后效果（效果示意）',
-    title: '强化学习（RLHF / GRPO）之后：好答案更常出现，会分步检查少蒙错',
-    glossary: '旧称「桑基」只是画图方式（线越粗代表越鼓励）。GRPO 的白话做法就是：同一题让模型一次写 6 份草稿，高于平均分的加强、低于平均分的压低，优胜劣汰。',
-    input: '数学题：「6511 − 6758 = ?」（真值 −247）',
-    beforeLabel: '强化前（容易顺嘴蒙错）',
-    before: '虽然懂对话格式，但遇到计算或推理题容易随口猜错（如「−257」），很少主动验算符号和借位。',
-    afterLabel: '强化后（更准、更会推理与用工具）',
-    after: '答对的高分思路（如调用计算器、先比大小再借位）被不断放大，稳定得出「−247」，乱猜和格式崩坏被压低。',
+    badge: '阶段 3 · 强化学习 RLHF (RL) · 拉开差距的关键',
+    title: '强化学习（RLHF / RL）之后：涌现真正「推理能力」，能解决没见过的新问题',
+    glossary: 'RL 是当今顶尖模型拉开代差的核心阶段：同题生成 6 份草稿按结果打分，优胜劣汰。高质量推理过程数据与严谨优雅的 Code 代码，能帮模型顿悟出“超级审美”（辨别严谨与好坏的内在直觉），不再只是背题。（注：旧称「桑基」仅指连线粗细表示权重大小。）',
+    input: '数学 / 算法题：「6511 − 6758 = ?」或未见过的复杂编程需求',
+    beforeLabel: 'RL 前（靠记忆模仿、易蒙错）',
+    before: '懂对话格式，但主要停留在模仿训练语料：遇复杂计算易顺嘴猜错（如「−257」），遇没见过的新题往往卡壳或硬编。',
+    afterLabel: 'RL 后（强推理能力 + 顿悟“超级审美”）',
+    after: '学会拆解步骤、自我反思纠错与调用工具验算（稳出「−247」）；在好推理链与高质量代码反复打磨下，形成泛化判断力与“超级审美”，能举一反三解决从未见过的问题。',
   },
   qwen4: {
-    badge: '阶段 4 · 新架构效果（效果示意）',
+    badge: '阶段 4 · 前沿架构 Qwen4 · 新架构效果（示意）',
     title: '前沿混合架构之后：拥有大模型知识量，却只花小模型的显存和算力',
     glossary: '「3:1 混合」指每 4 层大脑用 3 层快速扫读 + 1 层回头精读；「MoE 256 选 8」指 256 位专科老师里，每个字只请最相关的 8 位回答。',
     input: '一次性读入整本书 / 超长代码库（最高 1M 字）',
@@ -399,7 +399,7 @@ const QWEN4_ROUTES = [
 
 const MODE_META = {
   pretrain: {
-    label: '1. 预训练 · 学会续写',
+    label: '1. 预训练 Pretrain · 续写',
     fig: 'FIG. 01A',
     sub: 'PRETRAIN · NEXT-TOKEN PREDICTION · 8 LAYERS · D=768 · V=6,400',
     source: 'model/model_minimind.py',
@@ -408,7 +408,7 @@ const MODE_META = {
     labName: '训练闭环实验',
   },
   sft: {
-    label: '2. 对话微调 · 只学回答',
+    label: '2. 对话微调 SFT · 回答',
     fig: 'FIG. 01B',
     sub: 'SFT · READ PROMPT + ONLY GRADE ASSISTANT (IGNORE_INDEX = −100)',
     source: 'dataset/lm_dataset.py',
@@ -417,7 +417,7 @@ const MODE_META = {
     labName: 'SFT 掩码实验',
   },
   rlhf: {
-    label: '3. 强化学习 · 优胜劣汰',
+    label: '3. 强化学习 RLHF (RL) · 推理',
     fig: 'FIG. 01C',
     sub: 'RLHF / GRPO · 6 DRAFTS COMPARE AGAINST GROUP MEAN · KL TETHER',
     source: 'trainer/train_grpo.py',
@@ -426,7 +426,7 @@ const MODE_META = {
     labName: 'RL 算法工作台',
   },
   qwen4: {
-    label: '4. 前沿架构 · 省显存提速',
+    label: '4. 前沿架构 Qwen4 · 省显存',
     fig: 'FIG. 01D',
     sub: 'QWEN4-35B-A3B · 3 FAST + 1 FULL ATTENTION · 256 EXPERTS TOP-8',
     source: 'scripts/convert_model.py',
