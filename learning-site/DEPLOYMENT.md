@@ -1,5 +1,15 @@
 # 发布记录与更新方式
 
+## 2026-12-09 V10.0.6 为 `§6.5` 第二节新增 3 张瑞士科普风宽幅插图（`1344×756`）
+
+- 直达地址：<https://carljings.top/minimind/#/read/c-06-5>（防缓存：<https://carljings.top/minimind/?v=10.0.6#/read/c-06-5>）。
+- 当前版本：`/var/www/minimind/releases/20261209-1132-v10.0.6/`（可一键回滚至 `20261209-1117-v10.0.5`）。
+- 使用内置 `image-generator` 按本站暖象牙 + 墨绿 + 陶土铜版配色绘制 3 张 `16:9` 高清信息图，归档至 `notes_images/` 并嵌入 [chapters/06-frontier/c-06-5.md](chapters/06-frontier/c-06-5.md) 第二节（支持点击放大灯箱与移动端自适应）：
+  1. `gap_fig1_leaderboard_pareto.jpg`（`571K`）：`AA v5.0.2` 双榜对照与 `12–18` 分差距全景；
+  2. `gap_fig2_rl_compute_bottleneck.jpg`（`599K`）：`Pretrain` 单次前向反向 vs `RLHF / RLVR` 单题并发 `G=8–64` 条超长推理链采样与三大算力/互联瓶颈；
+  3. `gap_fig3_distill_vs_supertaste.jpg`（`576K`）：离线蒸馏天花板（`70%–85%`）vs 一手推理过程 + 严谨 Code + 可验证 RLVR 沙箱飞轮顿悟「超级审美」。
+- 产物：`index-gzqXSVZB.js`（`2,071.18 kB` / `688.46 kB gzip`）；`105/105` `sha256sum -c` 通过，`0` 个 `._*`，`index.html` SHA-256 `bd78cd41d37309f9d446cffd4cfc3b9edc27612c2f5870e62a4ee51bcabb16a8`；三张图片 HTTPS 均 `200`，邻站哈希零变化。
+
 ## 2026-12-09 V10.0.5 `§6.5` 新增专题节「为什么国产模型霸榜开源前十，却难进综合总榜前十？」（`52` Mermaid / `~314k` 字）
 
 - 专题直链：<https://carljings.top/minimind/#/read/c-06-5>（防缓存：<https://carljings.top/minimind/?v=10.0.5#/read/c-06-5>）。
