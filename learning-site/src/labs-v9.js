@@ -1,8 +1,8 @@
 // V9.0 新增四台瑞士科学铜版全景 SVG 交互仪器：
-//   Lab 16 · FIG. L16 — Chat Template & Tool Call 控制符拼装器（真实 #1/#2/#21–#26 原子 ID）
-//   Lab 17 · FIG. L17 — LoRA 低秩旁路与参数压缩仪（精确 GQA 768/384 维度 + 推理期合并动画）
-//   Lab 18 · FIG. L18 — vLLM PagedAttention 显存分页与 Prefix Caching 前缀共享（64 tok/block）
-//   Lab 19 · FIG. L19 — 训练与推理显存账本堆积仪（多模型 / 多 GPU / OOM 红线）
+//   Lab 09 · FIG. L09 — Chat Template & Tool Call 控制符拼装器（真实 #1/#2/#21–#26 原子 ID）
+//   Lab 11 · FIG. L11 — LoRA 低秩旁路与参数压缩仪（精确 GQA 768/384 维度 + 推理期合并动画）
+//   Lab 16 · FIG. L16 — vLLM PagedAttention 显存分页与 Prefix Caching 前缀共享（64 tok/block）
+//   Lab 08 · FIG. L08 — 训练与推理显存账本堆积仪（多模型 / 多 GPU / OOM 红线）
 // 零内联事件（严格 CSP 兼容），零生僻 Unicode 下标字符，共享 src/svg-plate.js。
 
 import {
@@ -11,7 +11,7 @@ import {
 } from './svg-plate.js';
 
 // =========================================================================
-// LAB 16 · FIG. L16 — Chat Template & Tool Call 控制符拼装器
+// LAB 09 · FIG. L09 — Chat Template & Tool Call 控制符拼装器
 // =========================================================================
 export function mountChatTemplateLab(container) {
   const uid = nextPlateUid('cht');
@@ -260,7 +260,7 @@ export function mountChatTemplateLab(container) {
     }).join('');
 
     svg.innerHTML = `${plateDefs(uid)}
-      ${plateChrome(uid, W, H, 'FIG. L16', 'CHATML TEMPLATE SERIALIZATION · CONTROL TOKENS & OBSERVATION MASK', { dividers: [414], divTop: 64, divBot: 356, rightTag: `${n} 条消息 · ${ctrlCount} 枚原子控制符` })}
+      ${plateChrome(uid, W, H, 'FIG. L09', 'CHATML TEMPLATE SERIALIZATION · CONTROL TOKENS & OBSERVATION MASK', { dividers: [414], divTop: 64, divBot: 356, rightTag: `${n} 条消息 · ${ctrlCount} 枚原子控制符` })}
       <text x="34" y="54" class="inst-col-no">01</text><text x="54" y="54" class="inst-col-title">结构化 JSON 对话消息 <tspan class="inst-col-sub">(messages[])</tspan></text>
       <text x="434" y="54" class="inst-col-no">02</text><text x="454" y="54" class="inst-col-title">apply_chat_template() 扁平词元流 <tspan class="inst-col-sub">${showMask ? '· 斜纹 = −100 忽略（含 tool_response！）' : '· 按控制符类型着色'}</tspan></text>
       ${rowsMarkup}
@@ -322,7 +322,7 @@ export function mountChatTemplateLab(container) {
 }
 
 // =========================================================================
-// LAB 17 · FIG. L17 — LoRA 低秩旁路与参数压缩仪
+// LAB 11 · FIG. L11 — LoRA 低秩旁路与参数压缩仪
 // =========================================================================
 const RANKS = [1, 2, 4, 8, 16, 32, 64];
 const ALPHAS = [4, 8, 16, 32, 64];
@@ -439,7 +439,7 @@ export function mountLoraLab(container) {
     `;
 
     svg.innerHTML = `${plateDefs(uid)}
-      ${plateChrome(uid, W, H, 'FIG. L17', `LOW-RANK ADAPTATION (LORA) · ${merged ? 'MERGED FOR ZERO-LATENCY INFERENCE' : 'h = W₀x + (α/r)·B(Ax)'}`, { dividers: [834], divTop: 64, divBot: 378, rightTag: `r=${r} · α=${alpha} · 仅训 ${pct.toFixed(2)}%` })}
+      ${plateChrome(uid, W, H, 'FIG. L11', `LOW-RANK ADAPTATION (LORA) · ${merged ? 'MERGED FOR ZERO-LATENCY INFERENCE' : 'h = W₀x + (α/r)·B(Ax)'}`, { dividers: [834], divTop: 64, divBot: 378, rightTag: `r=${r} · α=${alpha} · 仅训 ${pct.toFixed(2)}%` })}
       <text x="34" y="54" class="inst-col-no">01</text><text x="54" y="54" class="inst-col-title">单层线性投影旁路（以 q_proj [768×768] 为例）</text>
       <text x="854" y="54" class="inst-col-no">02</text><text x="874" y="54" class="inst-col-title">8 层参数与优化器账本</text>
 
@@ -511,7 +511,7 @@ export function mountLoraLab(container) {
 }
 
 // =========================================================================
-// LAB 18 · FIG. L18 — vLLM PagedAttention 显存分页与 Prefix Caching
+// LAB 16 · FIG. L16 — vLLM PagedAttention 显存分页与 Prefix Caching
 // =========================================================================
 export function mountPagedAttnLab(container) {
   const uid = nextPlateUid('pga');
@@ -708,7 +708,7 @@ export function mountPagedAttnLab(container) {
     const wastePct = ((tailFrag + resWaste) / totCap * 100).toFixed(1);
 
     svg.innerHTML = `${plateDefs(uid)}
-      ${plateChrome(uid, W, H, 'FIG. L18', `VLLM PAGEDATTENTION · ${isPaged ? '64-TOK NON-CONTIGUOUS BLOCKS' : 'STATIC CONTIGUOUS RESERVATION'}`, { dividers: [392, 608], divTop: 64, divBot: 338, rightTag: `碎片+预留浪费 ${wastePct}%${isPaged && prefixCache ? ` · Prefix 省 ${savedByPrefix} 块` : ''}` })}
+      ${plateChrome(uid, W, H, 'FIG. L16', `VLLM PAGEDATTENTION · ${isPaged ? '64-TOK NON-CONTIGUOUS BLOCKS' : 'STATIC CONTIGUOUS RESERVATION'}`, { dividers: [392, 608], divTop: 64, divBot: 338, rightTag: `碎片+预留浪费 ${wastePct}%${isPaged && prefixCache ? ` · Prefix 省 ${savedByPrefix} 块` : ''}` })}
       <text x="34" y="54" class="inst-col-no">01</text><text x="54" y="54" class="inst-col-title">逻辑请求序列 <tspan class="inst-col-sub">(128 sys + 正文)</tspan></text>
       <text x="412" y="54" class="inst-col-no">02</text><text x="432" y="54" class="inst-col-title">页表 Block Table</text>
       <text x="696" y="54" class="inst-col-no">03</text><text x="716" y="54" class="inst-col-title">GPU 物理 KV 显存池 <tspan class="inst-col-sub">(24 块 × 64 tok = 1,536 tok)</tspan></text>
@@ -771,7 +771,7 @@ export function mountPagedAttnLab(container) {
 }
 
 // =========================================================================
-// LAB 19 · FIG. L19 — 训练与推理显存账本堆积仪（多模型 / GPU OOM 红线）
+// LAB 08 · FIG. L08 — 训练与推理显存账本堆积仪（多模型 / GPU OOM 红线）
 // =========================================================================
 const VRAM_MODELS = {
   mm64:  { name: 'MiniMind-3 (64M)', paramsB: 0.0639, engramB: 0, layers: 8, kvHeads: 4, headDim: 96, hidden: 768, qsaRatio: 1 },
@@ -946,7 +946,7 @@ export function mountVramBudgetLab(container) {
 
     const headroom = gpu.gb - curTotal;
     svg.innerHTML = `${plateDefs(uid)}
-      ${plateChrome(uid, W, H, 'FIG. L19', `VRAM MEMORY BUDGET · ${mode === 'train' ? 'TRAINING (ADAMW)' : 'INFERENCE (VLLM)'} · ${m.name.toUpperCase()}`, { dividers: [540], divTop: 64, divBot: 380, rightTag: isOom ? `⚠ OOM 超出 ${Math.abs(headroom).toFixed(1)} GiB` : `✓ 余量 ${headroom.toFixed(1)} GiB` })}
+      ${plateChrome(uid, W, H, 'FIG. L08', `VRAM MEMORY BUDGET · ${mode === 'train' ? 'TRAINING (ADAMW)' : 'INFERENCE (VLLM)'} · ${m.name.toUpperCase()}`, { dividers: [540], divTop: 64, divBot: 380, rightTag: isOom ? `⚠ OOM 超出 ${Math.abs(headroom).toFixed(1)} GiB` : `✓ 余量 ${headroom.toFixed(1)} GiB` })}
       <text x="34" y="54" class="inst-col-no">01</text><text x="54" y="54" class="inst-col-title">显存堆积塔 vs GPU 红线 <tspan class="inst-col-sub">(GiB)</tspan></text>
       <text x="562" y="54" class="inst-col-no">02</text><text x="582" y="54" class="inst-col-title">分项显存账本 <tspan class="inst-col-sub">(较 BF16 未优化基线省 ${savePct}%)</tspan></text>
       ${isOom ? `<rect x="86" y="${pT}" width="424" height="${Math.max(0, oomY - pT).toFixed(1)}" fill="url(#${uid}-hatch-warm)" opacity="0.45" />` : ''}

@@ -1,8 +1,8 @@
 /* V7.0 Interactive Workbenches:
  * 1. Lab Catalog (#/labs) & Single Lab Header (#/lab/:id)
  * 2. 3D Neural Specimen Scene (src/neural-scene.js)
- * 3. Labs 01–07 Instrument Panels (src/labs.js)
- * 4. Labs 08–12 V6 Workbenches (src/labs-v6.js)
+ * 3. Core 7 Instrument Panels (src/labs.js)
+ * 4. V6 Workbenches (src/labs-v6.js · Labs 12/13/18/19)
  * 5. Colab GPU Flight Recorder (src/training-view.js)
  * 6. Python Source Browser (src/source-view.js)
  */
@@ -1249,7 +1249,7 @@
 }
 
 /* ==========================================================================
-   3. Labs 01–07 Instrument Panels (src/labs.js)
+   3. Core 7 Instrument Panels (src/labs.js)
    ========================================================================== */
 .lab-panel {
   position: relative;
@@ -1410,7 +1410,7 @@
 .lab-panel .detail-table td:first-child { color: var(--accent-ok); font-weight: 600; }
 .lab-panel .detail-table td:nth-child(3) { color: var(--accent); }
 
-/* Lab 02: Training pipeline */
+/* Lab 06: Training pipeline */
 .lab-panel .pipeline-board { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; padding: 24px 0; }
 .lab-panel .pipeline-node {
   position: relative;
@@ -1464,7 +1464,7 @@
   text-underline-offset: 3px;
 }
 
-/* Lab 03: Causal Attention heatmap */
+/* Lab 05: Causal Attention heatmap */
 .lab-panel .attention-layout { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(230px, 1fr); gap: 28px; align-items: start; margin: 24px 0; }
 .lab-panel .heatmap-wrap { overflow-x: auto; max-width: 100%; padding-bottom: 4px; }
 .lab-panel .heatmap { display: grid; grid-template-columns: 54px repeat(6, minmax(36px, 1fr)); gap: 5px; min-width: 318px; }
@@ -1504,7 +1504,7 @@ html[data-theme="dark"] .lab-panel .heat-cell { color: #f2f5f4; }
 .lab-panel .attention-bar code { flex: 0 0 46px; color: var(--muted); font-size: 11px; text-align: right; }
 .lab-panel .attention-detail .sum-label { margin-top: 18px; color: var(--accent); font-size: 12px; font-weight: 600; }
 
-/* Lab 04: SFT Label Mask */
+/* Lab 10: SFT Label Mask */
 .lab-panel .segmented { display: inline-flex; flex-wrap: wrap; gap: 3px; padding: 3px; border: 1px solid var(--rule); border-radius: var(--radius-sm); background: var(--surface-subtle); }
 .lab-panel .segmented button { min-height: 34px; padding: 5px 14px; border: 1px solid transparent; border-radius: var(--radius-xs); color: var(--muted); font-size: 12.5px; font-weight: 500; transition: color 0.16s ease, background-color 0.16s ease; }
 .lab-panel .segmented button:hover { color: var(--ink); }
@@ -1529,7 +1529,7 @@ html[data-theme="dark"] .lab-panel .heat-cell { color: #f2f5f4; }
 .lab-panel .prediction-arrow { color: var(--muted); font-size: 12px; white-space: nowrap; }
 .lab-panel .score-status { color: var(--accent-ok); font-size: 13px; font-weight: 600; }
 
-/* Lab 05: KV Cache */
+/* Lab 15: KV Cache */
 .lab-panel .cache-board { padding: 16px 0 12px; }
 .lab-panel .cache-track { display: grid; grid-template-columns: 80px minmax(0, 1fr); gap: 16px; align-items: center; margin: 15px 0; }
 .lab-panel .track-label { color: var(--muted); font-size: 12px; }
@@ -1561,7 +1561,7 @@ html[data-theme="dark"] .lab-panel .heat-cell { color: #f2f5f4; }
 .lab-panel .memory-result strong small { color: var(--muted); font-size: 14px; }
 .lab-panel .memory-result > span { color: var(--muted); font-family: var(--mono); font-size: 11px; overflow-wrap: anywhere; }
 
-/* Lab 06: Sampling Decoder */
+/* Lab 14: Sampling Decoder */
 .sampling-layout { display: grid; grid-template-columns: minmax(220px, 0.82fr) minmax(0, 1.35fr); gap: 22px; margin: 22px 0; align-items: start; }
 .sampling-controls { display: flex; flex-direction: column; gap: 14px; padding: 16px; border: 1px solid var(--rule); border-radius: var(--radius-md); background: var(--bg); }
 .sampling-controls label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--ink); }
@@ -1597,7 +1597,7 @@ html[data-theme="dark"] .lab-panel .heat-cell { color: #f2f5f4; }
 .lr-stats span { display: block; margin-top: 4px; color: var(--muted); font-size: 11px; }
 
 /* ==========================================================================
-   4. Labs 08–12 Workbenches (src/labs-v6.js)
+   4. V6 Workbenches (src/labs-v6.js · Labs 12/13/18/19)
    ========================================================================== */
 .v6-lab { display: flex; flex-direction: column; gap: 16px; }
 .v6-lab-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
@@ -1711,7 +1711,7 @@ html[data-theme="dark"] .lab-panel .heat-cell { color: #f2f5f4; }
   gap: 16px;
 }
 
-/* Lab 08: DPO */
+/* Lab 12: DPO */
 .v6-tug { display: flex; flex-direction: column; gap: 6px; padding-top: 6px; }
 .v6-tug-row { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 11.5px; gap: 8px; flex-wrap: wrap; }
 .v6-tug-row .good { color: var(--accent-ok); font-weight: 600; }
@@ -1728,7 +1728,7 @@ html[data-theme="dark"] .lab-panel .heat-cell { color: #f2f5f4; }
 .v6-pair-cols > div.bad { border-color: var(--accent-warm-border); background: var(--accent-warm-soft); }
 .v6-pair-cols small { display: block; font-family: var(--mono); font-size: 10px; color: var(--muted); margin-bottom: 3px; }
 
-/* Lab 09: RL Algo */
+/* Lab 13: RL Algo */
 .v6-vram-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
 .v6-vram-strip > div { padding: 12px 14px; border-radius: var(--radius-md); border: 1px solid var(--rule); background: var(--bg); display: flex; flex-direction: column; gap: 2px; }
 .v6-vram-strip > div.is-hi { border-color: var(--accent-border); background: var(--accent-soft); }
@@ -1759,7 +1759,7 @@ html[data-theme="dark"] .lab-panel .heat-cell { color: #f2f5f4; }
 .v6-ratio-stats b.ok { color: var(--accent-ok); }
 .v6-ratio-stats b.warn { color: var(--accent-warm); }
 
-/* Lab 10: Qwen4 Hybrid */
+/* Lab 18: Qwen4 Hybrid */
 .v6-spec-banner { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
 .v6-spec-banner > div { padding: 10px 12px; border-radius: var(--radius-sm); border: 1px solid var(--rule); background: var(--bg); min-width: 0; }
 .v6-spec-banner span { display: block; font-size: 10.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -1809,7 +1809,7 @@ html[data-theme="dark"] .lab-panel .heat-cell { color: #f2f5f4; }
 .v6-ef-bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-ok)); transition: width 0.22s ease; }
 .v6-effort-box p { font-size: 12.5px; color: var(--muted); line-height: 1.6; }
 
-/* Lab 12: Frontier Open-Weights */
+/* Lab 19: Frontier Open-Weights */
 .v6-frontier-top { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(260px, 1fr); gap: 16px; }
 .fb-group { cursor: pointer; }
 .fb-open { fill: color-mix(in srgb, var(--accent) 28%, transparent); stroke: var(--accent); stroke-width: 1.5; }

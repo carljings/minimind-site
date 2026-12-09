@@ -1,7 +1,7 @@
 // V8.2 新增三台 Transformer 基础铜版全景 SVG 交互仪器：
-//   Lab 13 · FIG. L13 — Transformer 架构全景：Decoder Block（Pre/Post-Norm）、三大家族与 RoPE 二维旋转
-//   Lab 14 · FIG. L14 — Q / K / V 矩阵投影与缩放点积手算（d_k=4 精确算术 + ÷√d_k 饱和对照）
-//   Lab 15 · FIG. L15 — 多头注意力：MHA · GQA · MQA 与 Concat + W_o 跨头融合
+//   Lab 02 · FIG. L02 — Transformer 架构全景：Decoder Block（Pre/Post-Norm）、三大家族与 RoPE 二维旋转
+//   Lab 03 · FIG. L03 — Q / K / V 矩阵投影与缩放点积手算（d_k=4 精确算术 + ÷√d_k 饱和对照）
+//   Lab 04 · FIG. L04 — 多头注意力：MHA · GQA · MQA 与 Concat + W_o 跨头融合
 // 零内联事件（严格 CSP 兼容），共享 src/svg-plate.js 铜版印刷语法与 rAF 脉冲驱动。
 
 import {
@@ -10,7 +10,7 @@ import {
 } from './svg-plate.js';
 
 // =========================================================================
-// LAB 13 · FIG. L13 — Transformer Block 全解剖 × 三大家族 × RoPE 旋转相位
+// LAB 02 · FIG. L02 — Transformer Block 全解剖 × 三大家族 × RoPE 旋转相位
 // =========================================================================
 const BLOCK_STEPS = [
   {
@@ -174,7 +174,7 @@ export function mountTransformerLab(container) {
     const mlpW = pBarW - attnW; // 76.0%
 
     svg.innerHTML = `${plateDefs(uid)}
-      ${plateChrome(uid, W, H, 'FIG. L13A', `MINIMIND DECODER BLOCK · ${isPre ? 'PRE-NORM (MODERN LLM)' : 'POST-NORM (2017 ORIGINAL)'}`, { dividers: [684], divTop: 64, divBot: 332, rightTag: '7,374,528 PARAMS / LAYER' })}
+      ${plateChrome(uid, W, H, 'FIG. L02A', `MINIMIND DECODER BLOCK · ${isPre ? 'PRE-NORM (MODERN LLM)' : 'POST-NORM (2017 ORIGINAL)'}`, { dividers: [684], divTop: 64, divBot: 332, rightTag: '7,374,528 PARAMS / LAYER' })}
       <text x="36" y="54" class="inst-col-no">SUB-BLOCK 01</text><text x="128" y="54" class="inst-col-title">Self-Attention <tspan class="inst-col-sub">(唯一跨 Token 交流通道 · 占 24.0% 参数)</tspan></text>
       <text x="702" y="54" class="inst-col-no">SUB-BLOCK 02</text><text x="794" y="54" class="inst-col-title">SwiGLU FeedForward <tspan class="inst-col-sub">(逐 Token 独立消化 · 占 76.0% 参数)</tspan></text>
 
@@ -289,7 +289,7 @@ export function mountTransformerLab(container) {
     }).join('');
 
     svg.innerHTML = `${plateDefs(uid)}
-      ${plateChrome(uid, W, H, 'FIG. L13B', 'TRANSFORMER THREE FAMILIES & 2017 → 2026 ARCHITECTURAL EVOLUTION', { dividers: [{ x: 404, y1: 62, y2: 248 }, { x: 796, y1: 62, y2: 248 }] })}
+      ${plateChrome(uid, W, H, 'FIG. L02B', 'TRANSFORMER THREE FAMILIES & 2017 → 2026 ARCHITECTURAL EVOLUTION', { dividers: [{ x: 404, y1: 62, y2: 248 }, { x: 796, y1: 62, y2: 248 }] })}
       <text x="42" y="56" class="inst-col-no">01</text><text x="64" y="56" class="inst-col-title">Encoder-Decoder <tspan class="inst-col-sub">(2017 原论文 / T5)</tspan></text>
       <rect x="44" y="84" width="124" height="112" rx="3" class="lp-die-accent" />
       <text x="106" y="106" text-anchor="middle" class="inst-col-title" font-size="11.5">Encoder</text>
@@ -375,7 +375,7 @@ export function mountTransformerLab(container) {
 
     const qRel = rot(q0, diff * th);
     svg.innerHTML = `${plateDefs(uid)}
-      ${plateChrome(uid, W, H, 'FIG. L13C', 'ROTARY POSITION EMBEDDING (ROPE) · RELATIVE ANGLE INVARIANCE', { dividers: [390, 780], divTop: 64, divBot: 368, rightTag: `m−n = ${diff >= 0 ? '+' : ''}${diff} · dot = ${dot.toFixed(4)}` })}
+      ${plateChrome(uid, W, H, 'FIG. L02C', 'ROTARY POSITION EMBEDDING (ROPE) · RELATIVE ANGLE INVARIANCE', { dividers: [390, 780], divTop: 64, divBot: 368, rightTag: `m−n = ${diff >= 0 ? '+' : ''}${diff} · dot = ${dot.toFixed(4)}` })}
       ${drawDial(206, 218, 92, [{ vec: qm, tone: 'accent', lbl: `R(${posM})q`, lblCls: 'inst-micro-accent' }], `01 · Query 旋转 m·θ`, `m=${posM} · ${(posM * th * 180 / Math.PI).toFixed(0)}°`, q0)}
       <text x="206" y="344" text-anchor="middle" class="inst-micro-accent">R(${posM})q = (${qm[0].toFixed(3)}, ${qm[1].toFixed(3)})</text>
 
@@ -487,7 +487,7 @@ export function mountTransformerLab(container) {
 }
 
 // =========================================================================
-// LAB 14 · FIG. L14 — Q / K / V 矩阵投影与缩放点积 4 维精确手算
+// LAB 03 · FIG. L03 — Q / K / V 矩阵投影与缩放点积 4 维精确手算
 // =========================================================================
 const QKV_TOKENS = ['我', '喜欢', '吃', '苹果'];
 const QKV_DIMS = ['主体', '情感', '动作', '实体'];
@@ -716,7 +716,7 @@ export function mountQkvLab(container) {
     }).join('');
 
     svg.innerHTML = `${plateDefs(uid)}
-      ${plateChrome(uid, W, H, 'FIG. L14', 'SCALED DOT-PRODUCT ATTENTION · SOFTMAX((Q·Kᵀ)/√d_k + MASK)·V', { dividers: [250, 504, 688, 894], divTop: 66, divBot: 382, rightTag: `Q=「${QKV_TOKENS[qIdx]}」 · d_k=${dk}${useScale ? ' (已缩放)' : ' (未缩放)'}` })}
+      ${plateChrome(uid, W, H, 'FIG. L03', 'SCALED DOT-PRODUCT ATTENTION · SOFTMAX((Q·Kᵀ)/√d_k + MASK)·V', { dividers: [250, 504, 688, 894], divTop: 66, divBot: 382, rightTag: `Q=「${QKV_TOKENS[qIdx]}」 · d_k=${dk}${useScale ? ' (已缩放)' : ' (未缩放)'}` })}
       ${hdrs}${col1}${col2}${col3}${col4}
       <rect x="708" y="348" width="170" height="24" rx="2.5" fill="${saturated ? 'var(--accent-warm-soft)' : 'var(--accent-ok-soft)'}" stroke="${saturated ? 'var(--accent-warm)' : 'var(--accent-ok-border)'}" />
       <text x="793" y="363.5" text-anchor="middle" class="${saturated ? 'inst-micro-warm-bold' : 'inst-micro-ok-bold'}" font-size="8.5">${saturated ? `⚠ 饱和 (Top1=${(topP * 100).toFixed(0)}%) 梯度萎缩` : `✓ Σ α = 1.000 · 梯度健康`}</text>
@@ -803,7 +803,7 @@ export function mountQkvLab(container) {
 }
 
 // =========================================================================
-// LAB 15 · FIG. L15 — 多头注意力：MHA · GQA · MQA 与 Concat + W_o 融合
+// LAB 04 · FIG. L04 — 多头注意力：MHA · GQA · MQA 与 Concat + W_o 融合
 // =========================================================================
 const MHA_TOKENS = ['小明', '买', '了', '苹果', '，', '它', '很甜']; // Query = 「它」 (idx 5)
 const HEAD_DEFS = [
@@ -978,7 +978,7 @@ export function mountMhaGqaLab(container) {
     }).join('');
 
     svg.innerHTML = `${plateDefs(uid)}
-      ${plateChrome(uid, W, H, 'FIG. L15', `MULTI-HEAD ATTENTION · ${mode.toUpperCase()} (8Q:${kvCount}KV) · CONCAT & O_PROJ (W_o)`, { dividers: [262, 502, 888], divTop: 64, divBot: 398, rightTag: `KV 权重 ${gm.kvParam} · 32K=${gm.kvMb} MiB (${gm.save})` })}
+      ${plateChrome(uid, W, H, 'FIG. L04', `MULTI-HEAD ATTENTION · ${mode.toUpperCase()} (8Q:${kvCount}KV) · CONCAT & O_PROJ (W_o)`, { dividers: [262, 502, 888], divTop: 64, divBot: 398, rightTag: `KV 权重 ${gm.kvParam} · 32K=${gm.kvMb} MiB (${gm.save})` })}
       <text x="34" y="54" class="inst-col-no">01</text><text x="54" y="54" class="inst-col-title">768d 切片 <tspan class="inst-col-sub">→ 8×96d</tspan></text>
       <text x="280" y="54" class="inst-col-no">02</text><text x="300" y="54" class="inst-col-title">repeat_kv (×${gm.rep}) <tspan class="inst-col-sub">共享映射</tspan></text>
       <text x="520" y="54" class="inst-col-no">03</text><text x="540" y="54" class="inst-col-title">Query=「它」多头弧线视场 <tspan class="inst-col-sub">${selHead === -1 ? '(4 组代表头叠加)' : `(H${selHead + 1} · ${HEAD_DEFS[selHead].role})`}</tspan></text>

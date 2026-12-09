@@ -1,4 +1,4 @@
-// V8.1 交互实验室套件（Labs 01–07）— 瑞士科学铜版全景 SVG 交互仪器
+// V8.1 交互实验室套件（基础 7 台：Lab 01 / 05 / 06 / 07 / 10 / 14 / 15）— 瑞士科学铜版全景 SVG 交互仪器
 // 所有动画共享 src/svg-plate.js 的双线框、十字准星、45° 斜纹与 getPointAtLength rAF 脉冲。
 // 诚实声明：Token ID 与 UTF-8 字节 100% 实测自 model/tokenizer.json（6,400 词表）；
 //          形状、采样规则与学习率公式对齐项目真实源码；教学注意力分数与 Logit 明确标注。
@@ -19,36 +19,36 @@ export const labStages = [
   { id: 'pretrain',   roman: 'II',  title: '预训练闭环与显存',        sub: 'PART 02 · 前向反向、学习率退火与显存账本' },
   { id: 'sft',        roman: 'III', title: '对话微调与高效适配',      sub: 'PART 03–04 · ChatML 协议、−100 掩码与 LoRA' },
   { id: 'align',      roman: 'IV',  title: '偏好对齐与强化学习',      sub: 'PART 04 · DPO 偏好拉推与 GRPO/CISPO/GSPO' },
-  { id: 'inference',  roman: 'V',   title: '推理引擎、实训与前沿',    sub: 'PART 05–06 · 采样、KV 分页、Qwen4 与真实 T4 曲线' },
+  { id: 'inference',  roman: 'V',   title: '推理引擎、实训与前沿',    sub: 'PART 05–06 · 采样、KV 分页、真实 T4 曲线与 Qwen4' },
   { id: 'industrial', roman: 'VI',  title: '工业系统与扩展定律',      sub: 'PART 07 · FlashAttention、3D/EP 并行、Scaling Law 与投机解码' },
 ];
 
-// 按真实教学先后顺序排列（保留原 no 编号与 id 路由，确保全站跨章引用零断链）
+// 按真实教学先后顺序严格连续编号（01–23）；路由保持语义 #/lab/<id> 不变，确保跨章引用零断链
 export const experiments = [
   // Stage I · 分词与 Transformer 核心 (5)
   { id: 'tokens',        stage: 'core',      no: '01', title: '一个汉字，几个 Token？', short: 'Token 拆解', tag: 'UTF-8 / BPE', description: '把词句拆到字节与特殊标记，再沿铜版连线亲手拼回去。', lesson: 'c-01-2' },
-  { id: 'transformer',   stage: 'core',      no: '13', title: 'Transformer 架构全景与 RoPE 旋转', short: 'Block 与 RoPE', tag: 'DECODER / PRE-NORM / ROPE', description: '解剖单层 Block、对比 Pre/Post-Norm 与三大家族，拖动 m/n 验证 RoPE 相对旋转。', lesson: 'c-02-0' },
-  { id: 'qkv',           stage: 'core',      no: '14', title: 'Q / K / V 矩阵投影与缩放点积手算', short: 'QKV 点积手算', tag: 'QKV / SOFTMAX / √d_k', description: '4 维精确小数逐步演算 Q·Kᵀ → ÷√d_k → Softmax → ×V，对比不缩放饱和与 x·xᵀ。', lesson: 'c-02-0' },
-  { id: 'mha-gqa',       stage: 'core',      no: '15', title: '多头注意力：MHA · GQA · MQA', short: '多头与 GQA', tag: 'MHA / GQA / MQA / W_O', description: '切换 8Q:8KV / 8Q:4KV / 8Q:1KV，看 768d 切片、repeat_kv、8 头弧线与 W_o 融合。', lesson: 'c-02-0' },
-  { id: 'attention',     stage: 'core',      no: '03', title: '当前位置，能看见谁？', short: '因果注意力', tag: 'CAUSAL ATTENTION', description: '联动下三角掩码矩阵与贝塞尔因果弧，实时调节 √d_k 锐度。', lesson: 'c-02-2' },
+  { id: 'transformer',   stage: 'core',      no: '02', title: 'Transformer 架构全景与 RoPE 旋转', short: 'Block 与 RoPE', tag: 'DECODER / PRE-NORM / ROPE', description: '解剖单层 Block、对比 Pre/Post-Norm 与三大家族，拖动 m/n 验证 RoPE 相对旋转。', lesson: 'c-02-0' },
+  { id: 'qkv',           stage: 'core',      no: '03', title: 'Q / K / V 矩阵投影与缩放点积手算', short: 'QKV 点积手算', tag: 'QKV / SOFTMAX / √d_k', description: '4 维精确小数逐步演算 Q·Kᵀ → ÷√d_k → Softmax → ×V，对比不缩放饱和与 x·xᵀ。', lesson: 'c-02-0' },
+  { id: 'mha-gqa',       stage: 'core',      no: '04', title: '多头注意力：MHA · GQA · MQA', short: '多头与 GQA', tag: 'MHA / GQA / MQA / W_O', description: '切换 8Q:8KV / 8Q:4KV / 8Q:1KV，看 768d 切片、repeat_kv、8 头弧线与 W_o 融合。', lesson: 'c-02-0' },
+  { id: 'attention',     stage: 'core',      no: '05', title: '当前位置，能看见谁？', short: '因果注意力', tag: 'CAUSAL ATTENTION', description: '联动下三角掩码矩阵与贝塞尔因果弧，实时调节 √d_k 锐度。', lesson: 'c-02-2' },
   // Stage II · 预训练闭环与显存 (3)
-  { id: 'training',      stage: 'pretrain',  no: '02', title: '一次预测，怎样变成学习', short: '训练闭环', tag: 'FORWARD / BACKWARD', description: '沿前向与反向双轨闭环，观察张量形状、梯度回传与参数更新。', lesson: 'c-02-4' },
+  { id: 'training',      stage: 'pretrain',  no: '06', title: '一次预测，怎样变成学习', short: '训练闭环', tag: 'FORWARD / BACKWARD', description: '沿前向与反向双轨闭环，观察张量形状、梯度回传与参数更新。', lesson: 'c-02-4' },
   { id: 'lr',            stage: 'pretrain',  no: '07', title: 'Warmup 与余弦退火，学习率怎么走？', short: '学习率调度', tag: 'WARMUP / COSINE', description: '对照上游 get_lr()，联动余弦退火曲线与实时 cos(θ) 相位圆。', lesson: 'c-02-5' },
-  { id: 'vram-budget',   stage: 'pretrain',  no: '19', isNew: true, title: '训练与推理显存账本堆积仪', short: '显存账本', tag: 'VRAM / ADAMW / OOM', description: '对比 MiniMind 至 Qwen4 在不同精度与 GPU 下的显存堆积塔与 OOM 红线。', lesson: 'c-02-6' },
+  { id: 'vram-budget',   stage: 'pretrain',  no: '08', isNew: true, title: '训练与推理显存账本堆积仪', short: '显存账本', tag: 'VRAM / ADAMW / OOM', description: '对比 MiniMind 至 Qwen4 在不同精度与 GPU 下的显存堆积塔与 OOM 红线。', lesson: 'c-02-6' },
   // Stage III · 对话微调与高效适配 (3)
-  { id: 'chat-template', stage: 'sft',       no: '16', isNew: true, title: 'Chat Template & Tool Call 拼装器', short: '对话模板', tag: 'CHATML / #1–#26 / OBS', description: '实时看 JSON 对话编译成真实控制符流，并标注 tool_response 的 −100 掩码。', lesson: 'c-03-2' },
-  { id: 'labels',        stage: 'sft',       no: '04', title: '题目不评分，答案才评分', short: 'SFT 评分区域', tag: 'LABELS / LOSS', description: '沿错位 1 格对角对齐，看 −100 屏蔽线如何只考核回答、不死记提问。', lesson: 'c-03-3' },
-  { id: 'lora',          stage: 'sft',       no: '17', isNew: true, title: 'LoRA 低秩旁路与参数压缩仪', short: 'LoRA 低秩', tag: 'LOW-RANK / MERGE', description: '拖动秩 r 与 α 看冻结主干与 A/B 瓶颈动态缩放，一键切换推理期零延迟合并。', lesson: 'c-04-5' },
+  { id: 'chat-template', stage: 'sft',       no: '09', isNew: true, title: 'Chat Template & Tool Call 拼装器', short: '对话模板', tag: 'CHATML / #1–#26 / OBS', description: '实时看 JSON 对话编译成真实控制符流，并标注 tool_response 的 −100 掩码。', lesson: 'c-03-2' },
+  { id: 'labels',        stage: 'sft',       no: '10', title: '题目不评分，答案才评分', short: 'SFT 评分区域', tag: 'LABELS / LOSS', description: '沿错位 1 格对角对齐，看 −100 屏蔽线如何只考核回答、不死记提问。', lesson: 'c-03-3' },
+  { id: 'lora',          stage: 'sft',       no: '11', isNew: true, title: 'LoRA 低秩旁路与参数压缩仪', short: 'LoRA 低秩', tag: 'LOW-RANK / MERGE', description: '拖动秩 r 与 α 看冻结主干与 A/B 瓶颈动态缩放，一键切换推理期零延迟合并。', lesson: 'c-04-5' },
   // Stage IV · 偏好对齐与强化学习 (2)
-  { id: 'dpo',           stage: 'align',     no: '08', title: 'DPO 怎样拉高好回答、压低坏回答？', short: 'DPO 偏好拉推', tag: 'RLHF / BRADLEY-TERRY', description: '偏好拔河拓扑联动损失/梯度双曲线，演示双降退化与 #829 掩码。', lesson: 'c-04-3' },
-  { id: 'rl-algo',       stage: 'align',     no: '09', title: 'PPO · GRPO · CISPO · GSPO 算法对照', short: 'RL 算法稳定性', tag: 'GRPO / CISPO / GSPO', description: '同题 6 份答案分叉对比流联动比率曲线，直观对比不同强化学习算法的稳定性。', lesson: 'c-04-4' },
+  { id: 'dpo',           stage: 'align',     no: '12', title: 'DPO 怎样拉高好回答、压低坏回答？', short: 'DPO 偏好拉推', tag: 'RLHF / BRADLEY-TERRY', description: '偏好拔河拓扑联动损失/梯度双曲线，演示双降退化与 #829 掩码。', lesson: 'c-04-3' },
+  { id: 'rl-algo',       stage: 'align',     no: '13', title: 'PPO · GRPO · CISPO · GSPO 算法对照', short: 'RL 算法稳定性', tag: 'GRPO / CISPO / GSPO', description: '同题 6 份答案分叉对比流联动比率曲线，直观对比不同强化学习算法的稳定性。', lesson: 'c-04-4' },
   // Stage V · 推理引擎、实训与前沿 (6)
-  { id: 'sampling',      stage: 'inference', no: '06', title: '温度与核采样，怎样选下一个字？', short: '采样解码', tag: 'TEMP / TOP-K / TOP-P', description: '五段式过滤漏斗：惩罚重排、Top-K 截断、Top-P 核采样与随机抽样。', lesson: 'c-02-3' },
-  { id: 'cache',         stage: 'inference', no: '05', title: '每写一个字，都重读全文？', short: 'KV Cache', tag: 'PREFILL / DECODE', description: '对比逐词复用与全量重算，实时追踪 O(n) vs O(n²) 与显存标尺。', lesson: 'c-05-5' },
-  { id: 'paged-attn',    stage: 'inference', no: '18', isNew: true, title: 'vLLM PagedAttention 显存分页', short: 'KV 分页', tag: '64-TOK BLOCK / PREFIX', description: '对比传统连续预留碎片浪费 vs vLLM 块表映射与 Prefix Caching 前缀共享。', lesson: 'c-05-5' },
-  { id: 'qwen4',         stage: 'inference', no: '10', title: 'Qwen4-35B-A3B 混合架构与 256 专家路由', short: 'Qwen4 混合架构', tag: '3:1 HYBRID / 256E MOE', description: '可点击 40 层 3:1 混合主干、256 选 8 专家分工与 1M 显存缩放双曲线。', lesson: 'c-06-4' },
-  { id: 'colab-run',     stage: 'inference', no: '11', title: 'Colab 四阶段真实训练曲线回放', short: 'Colab 实训回放', tag: 'REAL GPU TELEMETRY', description: '回放 Pretrain → SFT → DPO → RLVR 真实 GPU 指标、比率偏差与生成对比。', lesson: 'c-06-2' },
-  { id: 'frontier',      stage: 'inference',  no: '12', title: '2026-12 全球开源模型前沿图谱', short: '开源前沿图谱', tag: 'AA INDEX v5.0.2', description: '全景散点 + Pareto 效率前沿 + 右侧标本卡，对比 19 个前沿开源模型。', lesson: 'c-06-5' },
+  { id: 'sampling',      stage: 'inference', no: '14', title: '温度与核采样，怎样选下一个字？', short: '采样解码', tag: 'TEMP / TOP-K / TOP-P', description: '五段式过滤漏斗：惩罚重排、Top-K 截断、Top-P 核采样与随机抽样。', lesson: 'c-02-3' },
+  { id: 'cache',         stage: 'inference', no: '15', title: '每写一个字，都重读全文？', short: 'KV Cache', tag: 'PREFILL / DECODE', description: '对比逐词复用与全量重算，实时追踪 O(n) vs O(n²) 与显存标尺。', lesson: 'c-05-5' },
+  { id: 'paged-attn',    stage: 'inference', no: '16', isNew: true, title: 'vLLM PagedAttention 显存分页', short: 'KV 分页', tag: '64-TOK BLOCK / PREFIX', description: '对比传统连续预留碎片浪费 vs vLLM 块表映射与 Prefix Caching 前缀共享。', lesson: 'c-05-5' },
+  { id: 'colab-run',     stage: 'inference', no: '17', title: 'Colab 四阶段真实训练曲线回放', short: 'Colab 实训回放', tag: 'REAL GPU TELEMETRY', description: '回放 Pretrain → SFT → DPO → RLVR 真实 GPU 指标、比率偏差与生成对比。', lesson: 'c-06-2' },
+  { id: 'qwen4',         stage: 'inference', no: '18', title: 'Qwen4-35B-A3B 混合架构与 256 专家路由', short: 'Qwen4 混合架构', tag: '3:1 HYBRID / 256E MOE', description: '可点击 40 层 3:1 混合主干、256 选 8 专家分工与 1M 显存缩放双曲线。', lesson: 'c-06-4' },
+  { id: 'frontier',      stage: 'inference',  no: '19', title: '2026-12 全球开源模型前沿图谱', short: '开源前沿图谱', tag: 'AA INDEX v5.0.2', description: '全景散点 + Pareto 效率前沿 + 右侧标本卡，对比 19 个前沿开源模型。', lesson: 'c-06-5' },
   // Stage VI · 工业系统与扩展定律 (4)
   { id: 'flash-attn',    stage: 'industrial', no: '20', isNew: true, title: 'GPU Roofline 与 FlashAttention 分块仪', short: 'FlashAttn / Roofline', tag: 'SRAM TILING / ONLINE SOFTMAX', description: '推演 4×4 SRAM 分块与 Online Softmax 重标定，切换 H100/A100/4090/T4 屋顶线。', lesson: 'c-07-1' },
   { id: 'parallel-3d',   stage: 'industrial', no: '21', isNew: true, title: 'ZeRO / FSDP 与 3D / EP 分布式切分仪', short: '3D / EP 并行', tag: 'ZERO-3 / TP / PP / EP', description: '切换 7B–671B MoE 与 4–64 卡，对比单卡静态显存分片与集合通信脉冲。', lesson: 'c-07-2' },
@@ -161,7 +161,7 @@ const TOKEN_SAMPLES = {
   },
 };
 
-// Lab 02: 8 步训练闭环（对齐项目真实源码）
+// Lab 06: 8 步训练闭环（对齐项目真实源码）
 const PIPELINE = [
   { name: '读入文本', shape: 'JSONL · str', glyph: 'jsonl', text: '从 text 字段读取原文。下一 Token 的监督答案就藏在原文错开一位的位置里。', code: 'sample = self.samples[index]', file: 'dataset/lm_dataset.py', line: 51 },
   { name: 'Token 化', shape: '[32, 340]', glyph: 'ids', text: '文字变成 Token ID，加入 BOS / EOS，再把同一批样本用 PAD 补齐到相同长度。', code: 'input_ids = tokens + [pad_id] * padding', file: 'dataset/lm_dataset.py', line: 54 },
@@ -173,7 +173,7 @@ const PIPELINE = [
   { name: 'AdamW 更新', shape: 'accum=8 → step', glyph: 'opt', text: '每累积 8 个 micro-batch 或在 epoch 末尾（step == iters，上游 #868 修复）裁剪梯度并更新参数，等效 Batch 256。', code: 'if step % args.accumulation_steps == 0 or step == iters:\n    scaler.step(optimizer)\n    optimizer.zero_grad(set_to_none=True)', file: 'trainer/train_pretrain.py', line: 40 },
 ];
 
-// Lab 03: 因果注意力双预设
+// Lab 05: 因果注意力双预设
 const ATTN_PRESETS = {
   story: {
     label: '教学短句：小明把苹果放进冰箱。',
@@ -191,7 +191,7 @@ const ATTN_PRESETS = {
   },
 };
 
-// Lab 06: 采样候选（标明 6,400 词表单词 ID 或双词说明，严守数据诚实）
+// Lab 14: 采样候选（标明 6,400 词表单词 ID 或双词说明，严守数据诚实）
 const SAMPLE_CANDIDATES = [
   { token: '北京', logit: 4.8, seen: false, note: '#5412' },
   { token: '首都', logit: 3.9, seen: true,  note: '2 tok' },
@@ -548,7 +548,7 @@ function mountTokensLab(root) {
 }
 
 // =========================================================================
-// LAB 02 · FIG. L02 — 8 步前向/反向训练闭环铜版仪器
+// LAB 06 · FIG. L06 — 8 步前向/反向训练闭环铜版仪器
 // =========================================================================
 function miniTensorGlyph(kind, x, y) {
   if (kind === 'jsonl') {
@@ -719,7 +719,7 @@ function mountTrainingLab(root) {
     </g>`;
 
     svg.innerHTML = `${plateDefs(uid)}
-      ${plateChrome(uid, W, H, 'FIG. L02', 'CLOSED-LOOP TRAINING CIRCUIT · FORWARD (01→06) · BACKWARD (07→08)', { rightTag: `STEP ${String(step + 1).padStart(2, '0')} / 08` })}
+      ${plateChrome(uid, W, H, 'FIG. L06', 'CLOSED-LOOP TRAINING CIRCUIT · FORWARD (01→06) · BACKWARD (07→08)', { rightTag: `STEP ${String(step + 1).padStart(2, '0')} / 08` })}
       <text x="56" y="68" class="inst-col-no">FORWARD TRACK · 前向传播（计算预测与交叉熵损失）</text>
       <text x="1144" y="68" text-anchor="end" class="inst-micro-muted">Batch = 32 · Seq = 340 · D = 768</text>
       <line x1="56" y1="76" x2="1144" y2="76" stroke="var(--rule)" stroke-dasharray="2 3" />
@@ -794,7 +794,7 @@ function mountTrainingLab(root) {
 }
 
 // =========================================================================
-// LAB 03 · FIG. L03 — 因果注意力（下三角掩码 × 贝塞尔弧 × Softmax 联动）
+// LAB 05 · FIG. L05 — 因果注意力（下三角掩码 × 贝塞尔弧 × Softmax 联动）
 // =========================================================================
 function mountAttentionLab(root) {
   const uid = nextPlateUid('att');
@@ -962,7 +962,7 @@ function mountAttentionLab(root) {
     }).join('');
 
     svg.innerHTML = `${plateDefs(uid)}
-      ${plateChrome(uid, W, H, 'FIG. L03', 'CAUSAL SELF-ATTENTION · LOWER-TRIANGULAR MASK & BEZIER FIELD', { dividers: [436, 836], divTop: 68, divBot: 374, rightTag: `Q = 「${pr.tokens[selected]}」 · ${selected + 1}/${N} 可见` })}
+      ${plateChrome(uid, W, H, 'FIG. L05', 'CAUSAL SELF-ATTENTION · LOWER-TRIANGULAR MASK & BEZIER FIELD', { dividers: [436, 836], divTop: 68, divBot: 374, rightTag: `Q = 「${pr.tokens[selected]}」 · ${selected + 1}/${N} 可见` })}
       <text x="34" y="54" class="inst-col-no">01</text><text x="54" y="54" class="inst-col-title">下三角因果矩阵 <tspan class="inst-col-sub">(Q↓ / K→ · 点击任意行)</tspan></text>
       <text x="456" y="54" class="inst-col-no">02</text><text x="476" y="54" class="inst-col-title">贝塞尔因果弧视场 <tspan class="inst-col-sub">(脉冲：Key → Query)</tspan></text>
       <text x="856" y="54" class="inst-col-no">03</text><text x="876" y="54" class="inst-col-title">Softmax 权重分布 <tspan class="inst-col-sub">(τ=${scaleT.toFixed(2)})</tspan></text>
@@ -1037,7 +1037,7 @@ function mountAttentionLab(root) {
 }
 
 // =========================================================================
-// LAB 04 · FIG. L04 — SFT 评分区域与错位 1 格 −100 梯度闸门
+// LAB 10 · FIG. L10 — SFT 评分区域与错位 1 格 −100 梯度闸门
 // =========================================================================
 function mountLabelsLab(root) {
   const uid = nextPlateUid('lbl');
@@ -1163,7 +1163,7 @@ function mountLabelsLab(root) {
     const okW = tapeW - ignW;
 
     svg.innerHTML = `${plateDefs(uid)}
-      ${plateChrome(uid, W, H, 'FIG. L04', 'NEXT-TOKEN SHIFT ALIGNMENT & IGNORE_INDEX = −100 GRADIENT GATE', { rightTag: `MODE: ${mode.toUpperCase()} · ${scoredCnt}/14 计入 LOSS` })}
+      ${plateChrome(uid, W, H, 'FIG. L10', 'NEXT-TOKEN SHIFT ALIGNMENT & IGNORE_INDEX = −100 GRADIENT GATE', { rightTag: `MODE: ${mode.toUpperCase()} · ${scoredCnt}/14 计入 LOSS` })}
       <text x="104" y="62" class="inst-micro-accent">前向 Attention 轨 · 题目与答案全部可读（仅 PAD 遮罩）</text>
       <text x="1149" y="62" text-anchor="end" class="inst-micro-muted">点击任意词块直接对齐检查</text>
       <path d="${fwdRailD}" fill="none" class="inst-sft-fwd-rail" marker-end="url(#${uid}-arr-accent)" data-pulse="accent" data-p-count="3" data-p-speed="0.28" data-p-r="2.9" />
@@ -1245,7 +1245,7 @@ function mountLabelsLab(root) {
 }
 
 // =========================================================================
-// LAB 05 · FIG. L05 — KV Cache 复用轨 + O(n)/O(n²) 实时曲线 + 显存标尺
+// LAB 15 · FIG. L15 — KV Cache 复用轨 + O(n)/O(n²) 实时曲线 + 显存标尺
 // =========================================================================
 function mountCacheLab(root) {
   const uid = nextPlateUid('kvc');
@@ -1405,7 +1405,7 @@ function mountCacheLab(root) {
     const gapPoly = ptsOff.slice(0, step + 1).concat(ptsOn.slice(0, step + 1).reverse()).map(p => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ');
 
     svg.innerHTML = `${plateDefs(uid)}
-      ${plateChrome(uid, W, H, 'FIG. L05', 'KV CACHE REUSE TOPOLOGY · PREFILL & AUTOREGRESSIVE DECODE', { dividers: [824], divTop: 68, divBot: 382, rightTag: cached ? `KV ON · 已省 ${saved} 次前向` : `KV OFF · 重复算 ${saved} 次` })}
+      ${plateChrome(uid, W, H, 'FIG. L15', 'KV CACHE REUSE TOPOLOGY · PREFILL & AUTOREGRESSIVE DECODE', { dividers: [824], divTop: 68, divBot: 382, rightTag: cached ? `KV ON · 已省 ${saved} 次前向` : `KV OFF · 重复算 ${saved} 次` })}
       <text x="34" y="54" class="inst-col-no">01</text><text x="54" y="54" class="inst-col-title">输入 → 投影 → 显存 KV 槽位 <tspan class="inst-col-sub">(${isPrefill ? 'Prefill 首次建表' : cached ? 'Decode 仅算最右 1 词' : 'Decode 浪费重算全部前文'})</tspan></text>
       <text x="846" y="54" class="inst-col-no">02</text><text x="866" y="54" class="inst-col-title">累计前向次数 <tspan class="inst-col-sub">O(n) vs O(n²)</tspan></text>
       <text x="102" y="${yIn + 23}" text-anchor="end" class="inst-micro-muted">当前前缀</text>
@@ -1500,7 +1500,7 @@ function mountCacheLab(root) {
 }
 
 // =========================================================================
-// LAB 06 · FIG. L06 — 五段式采样过滤漏斗（惩罚重排 / Top-K / Top-P / 抽样）
+// LAB 14 · FIG. L14 — 五段式采样过滤漏斗（惩罚重排 / Top-K / Top-P / 抽样）
 // =========================================================================
 function mountSamplingLab(root) {
   const uid = nextPlateUid('smp');
@@ -1695,7 +1695,7 @@ function mountSamplingLab(root) {
     }).join('');
 
     svg.innerHTML = `${plateDefs(uid)}
-      ${plateChrome(uid, W, H, 'FIG. L06', 'DECODING FILTER FUNNEL · PENALTY → TEMPERATURE → TOP-K → TOP-P → SOFTMAX', { dividers: [228, 456, 636, 842], divTop: 68, divBot: 372, rightTag: doSample ? `保留 ${keptCount}/8 · H=${entropy.toFixed(2)} bit` : `GREEDY ARGMAX → 「${sorted[0].token}」` })}
+      ${plateChrome(uid, W, H, 'FIG. L14', 'DECODING FILTER FUNNEL · PENALTY → TEMPERATURE → TOP-K → TOP-P → SOFTMAX', { dividers: [228, 456, 636, 842], divTop: 68, divBot: 372, rightTag: doSample ? `保留 ${keptCount}/8 · H=${entropy.toFixed(2)} bit` : `GREEDY ARGMAX → 「${sorted[0].token}」` })}
       <text x="36" y="54" class="inst-col-no">01</text><text x="56" y="54" class="inst-col-title">原始 Logit <tspan class="inst-col-sub">zᵢ</tspan></text>
       <text x="246" y="54" class="inst-col-no">02</text><text x="266" y="54" class="inst-col-title">惩罚 &amp; ÷T <tspan class="inst-col-sub">重排</tspan></text>
       <text x="472" y="54" class="inst-col-no">03</text><text x="492" y="54" class="inst-col-title">Top-K 截断 <tspan class="inst-col-sub">${doSample ? (topK === 0 ? '关' : `K=${topK}`) : '跳过'}</tspan></text>

@@ -497,7 +497,7 @@ function homeMarkup() {
     </div>
     <div class="spotlight-grid">
       <a href="#/lab/rl-algo" class="spotlight-lab">
-        <div class="spotlight-head"><span>${icon('spark')}LAB 09 · RLHF 对照</span>${icon('arrow')}</div>
+        <div class="spotlight-head"><span>${icon('spark')}LAB 13 · RLHF 对照</span>${icon('arrow')}</div>
         <div class="spot-visual spot-rl" aria-hidden="true">
           ${[86, 66, 40, 30, 18, 12].map((h, i) => `<i class="${i < 3 ? 'pos' : 'neg'}" style="--h:${h}%"></i>`).join('')}
           <b class="spot-line">GSPO sᵢ ≈ 1.000</b>
@@ -507,7 +507,7 @@ function homeMarkup() {
         <span class="spot-cta">打开 RL 稳定性工作台 ${icon('arrow')}</span>
       </a>
       <a href="#/lab/qwen4" class="spotlight-lab">
-        <div class="spotlight-head"><span>${icon('orbit')}LAB 10 · QWEN4-35B-A3B</span>${icon('arrow')}</div>
+        <div class="spotlight-head"><span>${icon('orbit')}LAB 18 · QWEN4-35B-A3B</span>${icon('arrow')}</div>
         <div class="spot-visual spot-q4" aria-hidden="true">
           ${Array.from({ length: 32 }, (_, i) => `<i class="${[2, 7, 11, 15, 19, 22, 27, 30].includes(i) ? 'on' : (i % 4 === 3 ? 'qsa' : '')}"></i>`).join('')}
         </div>
@@ -516,7 +516,7 @@ function homeMarkup() {
         <span class="spot-cta">打开 Qwen4 架构工作台 ${icon('arrow')}</span>
       </a>
       <a href="#/lab/frontier" class="spotlight-lab">
-        <div class="spotlight-head"><span>${icon('trend')}LAB 12 · AA INDEX v5.0.2</span>${icon('arrow')}</div>
+        <div class="spotlight-head"><span>${icon('trend')}LAB 19 · AA INDEX v5.0.2</span>${icon('arrow')}</div>
         <div class="spot-visual spot-fr" aria-hidden="true">
           <svg viewBox="0 0 220 52">
             <line x1="8" y1="10" x2="212" y2="10" stroke="currentColor" stroke-dasharray="3 3" opacity="0.3" />
@@ -875,7 +875,7 @@ function labIndexMarkup() {
         </div>
       </section>`;
     }).join('')}
-    <p class="page-footnote">所有实验均在浏览器本地运行。保留原有 <code>L01–L23</code> 图号与 <code>#/lab/&lt;id&gt;</code> 路径以保证跨章引用零断链；教学示意值均已明确标注。</p>
+    <p class="page-footnote">所有实验均在浏览器本地运行。全部 23 台仪器已按课程教学顺序连续编号（<code>01–23</code> / <code>FIG. L01–L23</code>），语义路径 <code>#/lab/&lt;id&gt;</code> 保持不变；教学示意值均已明确标注。</p>
   </div>`;
 }
 

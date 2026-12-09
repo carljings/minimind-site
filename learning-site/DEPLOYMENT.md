@@ -1,5 +1,13 @@
 # 发布记录与更新方式
 
+## 2026-12-09 V10.0.7 全部 23 台实验室按教学顺序统一重编为连续 `01–23`（路由零断链）
+
+- 直达地址：<https://carljings.top/minimind/#/lab/tokens> · <https://carljings.top/minimind/#/labs>（防缓存：<https://carljings.top/minimind/?v=10.0.7#/lab/tokens>）。
+- 当前版本：`/var/www/minimind/releases/20261209-1550-v10.0.7/`（可一键回滚至 `20261209-1132-v10.0.6`）。
+- 解决 `#/lab/*` 顶部切换栏与 `#/labs` 总览页虽按教学顺序排列但 `no` 编号沿用历史新增序号（`01 · 13 · 14 · 15 · 03 · 02 …`）的问题；全站保持语义路由 `#/lab/<id>` 不变，并将 `Stage V` 的 `Colab 实训回放` 调至 `Qwen4` 之前（使第 6 篇同步按 `L17 → L18 → L19` 递增）。
+- 全站 33 个文件（`src/labs*.js`、`src/main.js`、`src/training-view.js`、`src/styles/interactive.css` 及全部 38 章内 **69/69** 条 `[Lab XX](#/lab/<id>)` 链接、全部 `FIG. L01–L23` SVG 图号与独立文本）完成原子单遍映射：`13→02`、`14→03`、`15→04`、`03→05`、`02→06`、`19→08`、`16→09`、`04→10`、`17→11`、`08→12`、`09→13`、`06→14`、`05→15`、`18→16`、`11→17`、`10→18`、`12→19`（`01`、`07`、`20–23` 不变）。
+- 产物：`index-CAN5gADw.js`（`2,071.24 kB` / `688.47 kB gzip`）；`105/105` `sha256sum -c` 通过，`0` 个 `._*`，`index.html` SHA-256 `92a83c838c8415418fe3e3747c1c711dbce02b3b6e36e04aeb374ad0f9209057`；邻站哈希零变化。
+
 ## 2026-12-09 V10.0.6 为 `§6.5` 第二节新增 3 张瑞士科普风宽幅插图（`1344×756`）
 
 - 直达地址：<https://carljings.top/minimind/#/read/c-06-5>（防缓存：<https://carljings.top/minimind/?v=10.0.6#/read/c-06-5>）。

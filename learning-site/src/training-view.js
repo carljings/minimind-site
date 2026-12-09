@@ -1,4 +1,4 @@
-// Colab 四阶段真实训练实录 · GPU 飞行记录仪（#/training 与 Lab 11 共用）
+// Colab 四阶段真实训练实录 · GPU 飞行记录仪（#/training 与 Lab 17 共用）
 // 所有曲线、显存、耗时、比率尖峰与生成文本均 100% 读取自 data/training-run.json，零伪造数据。
 
 const base = import.meta.env.BASE_URL;

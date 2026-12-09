@@ -1,4 +1,4 @@
-// V8.1 交互实验室套件（Labs 08 · 09 · 10 · 12）— 瑞士科学铜版全景 SVG 交互仪器
+// V8.1 交互实验室套件（Labs 12 · 13 · 18 · 19）— 瑞士科学铜版全景 SVG 交互仪器
 // 全部在浏览器本地计算，严格遵守 Nginx CSP（零内联事件），并显式区分真实参数与教学示意值。
 
 import {
@@ -35,7 +35,7 @@ function wrapSvgText(text, maxUnits = 34, maxLines = 4) {
 }
 
 // =========================================================================
-// LAB 08 · FIG. L08 — DPO 偏好拔河拓扑 × 损失/梯度双曲线
+// LAB 12 · FIG. L12 — DPO 偏好拔河拓扑 × 损失/梯度双曲线
 // =========================================================================
 export function mountDpoLab(container) {
   const uid = nextPlateUid('dpo');
@@ -152,7 +152,7 @@ export function mountDpoLab(container) {
     const fillW = clamp(winProb * barW, 8, barW - 8);
 
     svg.innerHTML = `${plateDefs(uid)}
-      ${plateChrome(uid, W, H, 'FIG. L08', 'DIRECT PREFERENCE OPTIMIZATION · TUG-OF-WAR & LOSS/GRADIENT CURVES', { dividers: [436, 932], divTop: 68, divBot: 374, rightTag: collapseWarn ? '⚠ 双降退化警告' : `β=${beta.toFixed(2)} · m=${margin >= 0 ? '+' : ''}${margin.toFixed(2)}` })}
+      ${plateChrome(uid, W, H, 'FIG. L12', 'DIRECT PREFERENCE OPTIMIZATION · TUG-OF-WAR & LOSS/GRADIENT CURVES', { dividers: [436, 932], divTop: 68, divBot: 374, rightTag: collapseWarn ? '⚠ 双降退化警告' : `β=${beta.toFixed(2)} · m=${margin >= 0 ? '+' : ''}${margin.toFixed(2)}` })}
       <text x="34" y="54" class="inst-col-no">01</text><text x="54" y="54" class="inst-col-title">隐式奖励拔河拓扑 <tspan class="inst-col-sub">(r = β·Δlog π)</tspan></text>
       <text x="456" y="54" class="inst-col-no">02</text><text x="476" y="54" class="inst-col-title">损失与梯度权重双曲线 <tspan class="inst-col-sub">(斜率 = −σ(−m))</tspan></text>
       <text x="952" y="54" class="inst-col-no">03</text><text x="972" y="54" class="inst-col-title">实时读数 <tspan class="inst-col-sub">BRADLEY-TERRY</tspan></text>
@@ -280,7 +280,7 @@ export function mountDpoLab(container) {
 }
 
 // =========================================================================
-// LAB 09 · FIG. L09 — PPO · GRPO · CISPO · GSPO 桑基 × 比率示波器
+// LAB 13 · FIG. L13 — PPO · GRPO · CISPO · GSPO 桑基 × 比率示波器
 // =========================================================================
 export function mountRlAlgoLab(container) {
   const uid = nextPlateUid('rla');
@@ -427,7 +427,7 @@ export function mountRlAlgoLab(container) {
     const rawProdStr = Math.abs(rawSum) > 8 ? (rawSum > 0 ? '>10³ (溢出)' : '<10⁻³ (归零)') : Math.exp(rawSum).toFixed(2);
 
     svg.innerHTML = `${plateDefs(uid)}
-      ${plateChrome(uid, W, H, 'FIG. L09', 'GROUP RELATIVE SANKEY & IMPORTANCE RATIO OSCILLOSCOPE', { dividers: [488], divTop: 68, divBot: 392, rightTag: `|y|=${seqLen} tok · GSPO sᵢ=${gspoRatio.toFixed(4)}` })}
+      ${plateChrome(uid, W, H, 'FIG. L13', 'GROUP RELATIVE SANKEY & IMPORTANCE RATIO OSCILLOSCOPE', { dividers: [488], divTop: 68, divBot: 392, rightTag: `|y|=${seqLen} tok · GSPO sᵢ=${gspoRatio.toFixed(4)}` })}
       <text x="34" y="54" class="inst-col-no">01</text><text x="54" y="54" class="inst-col-title">同题 6 份答案优劣对比 <tspan class="inst-col-sub">(Aᵢ=(rᵢ−μ)/σ)</tspan></text>
       <text x="506" y="54" class="inst-col-no">02</text><text x="526" y="54" class="inst-col-title">重要性比率示波器 <tspan class="inst-col-sub">(Token 级 rₜ vs GSPO 序列级 sᵢ)</tspan></text>
       <text x="34" y="75" class="inst-micro-muted">μ = ${mu.toFixed(2)} · σ = ${std.toFixed(2)}</text>
@@ -533,7 +533,7 @@ export function mountRlAlgoLab(container) {
 }
 
 // =========================================================================
-// LAB 10 · FIG. L10 — Qwen4-35B-A3B 40 层 3:1 全脊柱 × 256→8 路由 × 1M 显存
+// LAB 18 · FIG. L18 — Qwen4-35B-A3B 40 层 3:1 全脊柱 × 256→8 路由 × 1M 显存
 // =========================================================================
 export function mountQwen4Lab(container) {
   const uid = nextPlateUid('qw4');
@@ -675,7 +675,7 @@ export function mountQwen4Lab(container) {
     const wedge = `${xK(4).toFixed(1)},${yGb(fullAt(4)).toFixed(1)} ${xK(ctxK).toFixed(1)},${yGb(fullNow).toFixed(1)} ${xK(ctxK).toFixed(1)},${yGb(hybNow).toFixed(1)} ${xK(4).toFixed(1)},${yGb(hybAt(4)).toFixed(1)}`;
 
     svg.innerHTML = `${plateDefs(uid)}
-      ${plateChrome(uid, W, H, 'FIG. L10', 'QWEN4-35B-A3B · 3:1 HYBRID ATTENTION · 256E TOP-8 MOE · 1M CONTEXT', { dividers: [{ x: 706, y1: 222, y2: 416 }], rightTag: `L${selectedLayer + 1}: ${isSelQsa ? 'QSA 稀疏' : 'DeltaNet 线性'}` })}
+      ${plateChrome(uid, W, H, 'FIG. L18', 'QWEN4-35B-A3B · 3:1 HYBRID ATTENTION · 256E TOP-8 MOE · 1M CONTEXT', { dividers: [{ x: 706, y1: 222, y2: 416 }], rightTag: `L${selectedLayer + 1}: ${isSelQsa ? 'QSA 稀疏' : 'DeltaNet 线性'}` })}
       <text x="34" y="54" class="inst-col-no">01</text><text x="54" y="54" class="inst-col-title">40 层 3:1 混合主干 <tspan class="inst-col-sub">(30 层速读 + 10 层精读 QSA · 点击任意层)</tspan></text>
       <path d="M ${lx(0)} ${railY} L ${lx(39)} ${railY}" fill="none" class="inst-q4-rail" data-pulse="accent" data-p-count="3" data-p-speed="0.26" data-p-r="2.9" />
       ${qsaArcs}${layerTicks}
@@ -768,7 +768,7 @@ export function mountQwen4Lab(container) {
 }
 
 // =========================================================================
-// LAB 12 · FIG. L12 — 2026-12 全球开源模型前沿图谱 + Pareto 效率前沿
+// LAB 19 · FIG. L19 — 2026-12 全球开源模型前沿图谱 + Pareto 效率前沿
 // =========================================================================
 export function mountFrontierLab(container) {
   const uid = nextPlateUid('frt');
@@ -962,7 +962,7 @@ export function mountFrontierLab(container) {
     const onFrontier = paretoSet.has(cur.name);
 
     svg.innerHTML = `${plateDefs(uid)}
-      ${plateChrome(uid, W, H, 'FIG. L12', 'OPEN-WEIGHT FRONTIER ATLAS · AA INTELLIGENCE INDEX v5.0.2', { dividers: [842], divTop: 68, divBot: 404, rightTag: `显示 ${shown.length}/19 · 2026-12-06` })}
+      ${plateChrome(uid, W, H, 'FIG. L19', 'OPEN-WEIGHT FRONTIER ATLAS · AA INTELLIGENCE INDEX v5.0.2', { dividers: [842], divTop: 68, divBot: 404, rightTag: `显示 ${shown.length}/19 · 2026-12-06` })}
       <text x="34" y="54" class="inst-col-no">01</text><text x="54" y="54" class="inst-col-title">智能度 vs ${esc(xm.label)} <tspan class="inst-col-sub">(气泡面积 ∝ 总参数量 · 点击锁定)</tspan></text>
       <text x="862" y="54" class="inst-col-no">02</text><text x="882" y="54" class="inst-col-title">选中模型标本卡 <tspan class="inst-col-sub">${onFrontier ? '★ PARETO 前沿' : 'SPECIMEN'}</tspan></text>
       <rect x="${pL}" y="${pT}" width="${pw}" height="${Math.max(0, yOf(62) - pT).toFixed(1)}" fill="url(#${uid}-hatch)" opacity="0.45" />
