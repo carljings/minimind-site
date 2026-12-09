@@ -1,5 +1,12 @@
 # 发布记录与更新方式
 
+## 2026-12-09 V10.0.5 `§6.5` 新增专题节「为什么国产模型霸榜开源前十，却难进综合总榜前十？」（`52` Mermaid / `~314k` 字）
+
+- 专题直链：<https://carljings.top/minimind/#/read/c-06-5>（防缓存：<https://carljings.top/minimind/?v=10.0.5#/read/c-06-5>）。
+- 当前版本：`/var/www/minimind/releases/20261209-1117-v10.0.5/`（可一键回滚至 `20261209-1051-v10.0.4`）。
+- 在 [chapters/06-frontier/c-06-5.md](chapters/06-frontier/c-06-5.md) 紧接 `AA v5.0.2` 榜单对照后新增 **第二节**（原二/三/四节顺延为三/四/五节，并修正收官段 `37 → 38 篇`）：先厘清「开放权重前十（国产占 `8/10`）」与「全模型综合总榜（闭源天花板 `59–65` vs `Kimi K3.1 Pro` `47`，差 `12–18` 分）」口径，再围绕 **① 算力/互联与 RL 海量 Rollout 采样吞吐、② 一手高质量推理过程数据与严谨 Code 稀缺（“超级审美”与蒸馏天花板）、③ 可验证 RL 沙箱与真实交互回流飞轮、④ 商业路线与极致性价比分化** 四大维度展开，配套新增 `FIG. 6.5.1` Mermaid 因果图、四维对照总表与入行能力启示；同步在 [chapters/07-industrial/c-07-3.md](chapters/07-industrial/c-07-3.md) 补充互链。
+- 产物：`index-C1jnK3If.js`（`2,070.69 kB` / `688.22 kB gzip`）、`index-BT76XiF1.css`（`169.03 kB` / `28.23 kB gzip`）；`102/102` `sha256sum -c` 通过，`0` 个 `._*`，`index.html` SHA-256 `2b8da505f3750737cc5dda19227dda5ef8b491b7eadcafca08f7fff56972f606`；`0` 原始 `$`、`0` 断链、`61/61` 旧链接重定向、`学习笔记.md` 零改动、11 份 `dataset/*.jsonl` 完好。
+
 ## 2026-12-09 V10.0.4 动画标签中英双标 + RLHF (RL)「推理能力与超级审美」补强
 
 - 地址：<https://carljings.top/minimind/?v=10.0.4> · 当前版本：`/var/www/minimind/releases/20261209-1051-v10.0.4/`（可一键回滚至 `20261209-1034-v10.0.3`）。
