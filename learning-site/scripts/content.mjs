@@ -67,8 +67,8 @@ const groups = [
     roman: 'V',
     title: '推理引擎与生产部署',
     short: '推理与部署',
-    subtitle: '揭开 safetensors 与 vLLM 高并发服务的引擎盖',
-    description: '从权重加载与显存规划、Prefill/Decode 双阶段、无状态 Session 路由到 PagedAttention 排障。',
+    subtitle: '揭开 vLLM 机房服务与本地 PC 分层加速的引擎盖',
+    description: '从权重加载与显存规划、Prefill/Decode、Session 路由、PagedAttention 排障到个人电脑部署与 Strata/Magnitude 加速。',
     icon: 'server',
   },
   {

@@ -1,5 +1,18 @@
 # 发布记录与更新方式
 
+## 2026-12-10 V10.0.8 新增 `§5.6 本地电脑部署小模型与 Strata / Magnitude 加速`（`39` 章 / `~326k` 字 / `53` Mermaid）
+
+- 直达地址：<https://carljings.top/minimind/#/read/c-05-6>（防缓存：<https://carljings.top/minimind/?v=10.0.8r2#/read/c-05-6>）。
+- 当前版本：`/var/www/minimind/releases/20261210-0856-v10.0.8r2/`（可一键回滚至 `20261209-1550-v10.0.7`）。
+- 与本地 `Claude Opus 5.5` 联审结构与口径，基于 `2026-12-09` GitHub API 一手仓库与设计文档新增 [chapters/05-inference/c-05-6.md](chapters/05-inference/c-05-6.md)（`11,157` 字 / 约 `21 min` / 1 张 Mermaid 30 秒选型决策树 `FIG. 5.6.1`）：
+  - 覆盖 4-bit 显存速算账本、Mac 统一内存 vs PC 独显对比，以及 `Ollama`（`189.8k ★`）、`LM Studio`、`mlx-lm`（`7.9k ★`）、`llama.cpp`（`138.4k ★`）开箱命令与 MiniMind-3 导出指引；
+  - 用并行延迟公式 `tok/s = E[每步净产出 Token 数] ÷ max(T_vram, T_ram, T_ssd_exposed) + T_launch` 拆解 Decode 瓶颈；
+  - 深度解析 **`Niko1221/Strata`**（`58.8k ★` · C++ · MIT · 异构调度派：VRAM 自适应热专家缓存、RAM 锁页由 CPU 原地 AVX 并发算冷专家、原生 MTP / Prompt Lookup 投机解码、8,192 块预填充，以及 `EXPDEC` / `DISJOINT_EXPERT_CACHE` / `STRATA_DMA_BATCH`）与 **`magnitudedev/magnitude`**（`14.8k ★` · Rust · Apache-2.0 · 端侧编译派：`Seismic` 按芯片 × 模型编译调优 Kernel、GPU/RAM/SSD 只读直读 I/O 跨层预测预取、自动配对 Drafter 与并发 Agent 弹性 KV 池）；双方 README 实测数据均标注「厂商口径，未独立复现，不可脱离口径横比」；
+  - 新增 4 个高频避坑真相（Dense vs MoE、跨引擎 `tok/s` 口径、投机解码与超低比特量化精度折损、只读流式不磨损 SSD）。
+- 配套新增 2 张 `1344×756`（`16:9`）暖象牙瑞士科普风宽幅信息图（[local_fig1_three_tier_kitchen.jpg](../notes_images/local_fig1_three_tier_kitchen.jpg) 含第 3 层 3 枚胶囊 Pillow 3× 局部无损字体重绘、[local_fig2_toks_formula_engines.jpg](../notes_images/local_fig2_toks_formula_engines.jpg)）。
+- 同步更新 `§5.5` 尾链、[scripts/content.mjs](scripts/content.mjs) 第 05 篇简介、`§6.5`/`§7.6` 与根目录 `README.md` 章节数（`38 → 39` 章）。
+- 产物：`index-CCze7A2j.js`（`2,113.32 kB` / `703.11 kB gzip`）；`107/107` `sha256sum -c` 通过，`0` 个 `._*`，`index.html` SHA-256 `f4e0ee2bd4d032f2084dd3c2b50fe10a8aec0b098382d8cb24c733a174f2d64c`；`74/74` 条 `Lab XX` 链接零错配、`0` 原始 `$`、`0` 外露 `**`、`61/61` 旧链接重定向、`学习笔记.md` 零改动。
+
 ## 2026-12-09 V10.0.7 全部 23 台实验室按教学顺序统一重编为连续 `01–23`（路由零断链）
 
 - 直达地址：<https://carljings.top/minimind/#/lab/tokens> · <https://carljings.top/minimind/#/labs>（防缓存：<https://carljings.top/minimind/?v=10.0.7#/lab/tokens>）。
