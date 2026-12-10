@@ -71,6 +71,7 @@ const OSS_REPO_URL = 'https://github.com/carljings/minimind-site';
 const OSS_AUTHOR_URL = 'https://github.com/carljings';
 const UPSTREAM_REPO_URL = 'https://github.com/jingyaogong/minimind';
 const NANOVLLM_SITE_URL = 'https://carljings.top/nanovllm/';
+const GOV_LLM_SITE_URL = 'https://carljings.top/gov-llm/';
 
 function twinStarBannerMarkup() {
   return `<aside class="twinstar-banner has-reg-marks" aria-label="双子星姊妹站 Nano-vLLM">
@@ -85,6 +86,23 @@ function twinStarBannerMarkup() {
     </div>
     <div class="twinstar-actions">
       <a class="button primary" href="${NANOVLLM_SITE_URL}" target="_blank" rel="noopener noreferrer">前往 Nano-vLLM 推理站 ${icon('external')}</a>
+    </div>
+  </aside>`;
+}
+
+function govDeployBannerMarkup() {
+  return `<aside class="twinstar-banner is-gov has-reg-marks" aria-label="配套实战站 政务私有化大模型部署方案">
+    <div class="twinstar-copy">
+      <span class="twinstar-kicker"><i></i>PRODUCTION COMPANION · 机房私有化 × 合规部署实战</span>
+      <h3>要落地政企 / 政务机房私有化？去配套站「政务大模型部署方案」</h3>
+      <p><strong>MiniMind</strong> 讲透底层原理与个人 PC 折腾；<strong>政务私有化大模型部署方案（v5.4）</strong> 聚焦断网离线入库、昇腾 / 国产 GPU 显存与 DDR4 算账、单机与双机专池实操（<code>§3.4–§3.5</code>）、试验栈隔离与等保 / 密评 / <code>TC260-004</code> 治理。</p>
+    </div>
+    <div class="twinstar-meta">
+      <div><span>方案规模</span><strong>18 章 · v5.4</strong></div>
+      <div><span>配套工具</span><strong>9 个算账/演示</strong></div>
+    </div>
+    <div class="twinstar-actions">
+      <a class="button" href="${GOV_LLM_SITE_URL}" target="_blank" rel="noopener noreferrer">前往政务部署方案 ${icon('external')}</a>
     </div>
   </aside>`;
 }
@@ -169,6 +187,7 @@ root.innerHTML = `<div class="app-shell">
         <a href="#/training" data-nav="training">GPU 实训 <span class="nav-pill-count is-live">T4</span></a>
         <a href="#/source" data-nav="source">源码 <span class="nav-pill-count">${srcCount}</span></a>
         <a class="masthead-sister" href="${NANOVLLM_SITE_URL}" target="_blank" rel="noopener noreferrer" title="训练 × 推理双子星姊妹站：Nano-vLLM 1,450 行推理引擎源码精讲">↗ Nano-vLLM</a>
+        <a class="masthead-sister is-gov" href="${GOV_LLM_SITE_URL}" target="_blank" rel="noopener noreferrer" title="配套实战站：政务私有化大模型部署方案 v5.4（18 章 · 含离线单机/双机部署与合规划账）">↗ 政务部署</a>
       </nav>
       <div class="masthead-right" id="masthead-right">
         <button type="button" class="search-trigger" id="search-trigger" aria-label="全文搜索（${isMac ? '⌘K' : 'Ctrl+K'}）" aria-haspopup="dialog">
@@ -185,6 +204,7 @@ root.innerHTML = `<div class="app-shell">
     <a href="#/training" data-nav="training">GPU 实训</a>
     <a href="#/source" data-nav="source">源码 (${srcCount})</a>
     <a href="${NANOVLLM_SITE_URL}" target="_blank" rel="noopener noreferrer">↗ Nano-vLLM</a>
+    <a href="${GOV_LLM_SITE_URL}" target="_blank" rel="noopener noreferrer">↗ 政务部署</a>
     <a class="mobile-nav-oss" href="${OSS_REPO_URL}" target="_blank" rel="noopener noreferrer">★ 开源</a>
   </nav>
   <main id="content" tabindex="-1"></main>
@@ -196,6 +216,7 @@ root.innerHTML = `<div class="app-shell">
         <a href="${OSS_AUTHOR_URL}" target="_blank" rel="noopener noreferrer">@carljings</a>
         <a href="${UPSTREAM_REPO_URL}" target="_blank" rel="noopener noreferrer">上游 MiniMind</a>
         <a href="${NANOVLLM_SITE_URL}" target="_blank" rel="noopener noreferrer">Nano-vLLM 推理站 ${icon('external')}</a>
+        <a href="${GOV_LLM_SITE_URL}" target="_blank" rel="noopener noreferrer">政务部署方案 ${icon('external')}</a>
         <a href="#/read/c-07-6">同类开源项目</a>
         <a href="${base}learning-notes.md" download="MiniMind学习笔记.md">下载原始笔记</a>
         <a href="#/source">源码浏览器</a>
@@ -580,7 +601,10 @@ function homeMarkup() {
   </section>
 
   <section class="home-section">
-    ${twinStarBannerMarkup()}
+    <div class="companion-stack">
+      ${twinStarBannerMarkup()}
+      ${govDeployBannerMarkup()}
+    </div>
   </section>
 
   <section class="home-section home-oss-section">
@@ -1076,6 +1100,7 @@ function readerMarkup(id, redirectedFrom = '') {
         <a class="toc-labs" href="#/training">${icon('gpu')}Colab GPU 实训</a>
         <a class="toc-labs" href="#/source">${icon('code')}源码浏览器 (${srcCount})</a>
         <a class="toc-labs" href="${NANOVLLM_SITE_URL}" target="_blank" rel="noopener noreferrer">${icon('external')}Nano-vLLM 推理站</a>
+        <a class="toc-labs" href="${GOV_LLM_SITE_URL}" target="_blank" rel="noopener noreferrer">${icon('external')}政务部署方案</a>
       </div>
     </aside>
   </div>`;

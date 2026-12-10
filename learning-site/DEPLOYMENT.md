@@ -1,5 +1,12 @@
 # 发布记录与更新方式
 
+## 2026-12-10 V10.0.9 三站闭环：接入「政务大模型部署方案 (`gov-llm`)」全站双向互链
+
+- 地址：<https://carljings.top/minimind/>（防缓存：<https://carljings.top/minimind/?v=10.0.9>）· 配套政务站：<https://carljings.top/gov-llm/>（同步升级至 `v2.9`）。
+- 当前版本：`/var/www/minimind/releases/20261210-0910-v10.0.9/`（可一键回滚至 `20261210-0856-v10.0.8r2`）。
+- 保留 `§5.6` 本地 PC / Strata / Magnitude 专题在 `MiniMind` 单源维护，并在顶栏（`28px` 陶土色虚线胶囊 `↗ 政务部署`，`1440×900` 留白 `51.11px`、`1280×800` 留白 `16.00px`）、移动端导航、首页 `.companion-stack` 叠排配套横幅（[src/main.js](src/main.js) / [src/styles/layout.css](src/styles/layout.css)）、阅读器右侧 TOC 底部、页脚，以及 [c-05-5.md](chapters/05-inference/c-05-5.md) / [c-05-6.md](chapters/05-inference/c-05-6.md) 正文补齐直链，正式打通 `MiniMind ↔ Nano-vLLM ↔ 政务部署方案` 三站闭环。
+- 产物：`index-v3qZ1H8V.js`（`2,115.66 kB`）、`index-DK1r0q5d.css`（`169.89 kB`）；`107/107` `sha256sum -c` 通过，`0` 个 `._*`，`index.html` SHA-256 `655b1fb48ec74fea88e6ca1e20a44d2c603400f82cf6180e76d76d0829032082`。
+
 ## 2026-12-10 V10.0.8 新增 `§5.6 本地电脑部署小模型与 Strata / Magnitude 加速`（`39` 章 / `~326k` 字 / `53` Mermaid）
 
 - 直达地址：<https://carljings.top/minimind/#/read/c-05-6>（防缓存：<https://carljings.top/minimind/?v=10.0.8r2#/read/c-05-6>）。
